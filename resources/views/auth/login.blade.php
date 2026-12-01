@@ -108,14 +108,6 @@
 
         </form>
 
-        <!-- AKSES DEMO -->
-        <div class="quick-access">
-
-            <p>Uji Coba Cepat Hak Akses Demo:</p>
-
-            
-
-        </div>
 
         <!-- DAFTAR -->
         <div class="register">
