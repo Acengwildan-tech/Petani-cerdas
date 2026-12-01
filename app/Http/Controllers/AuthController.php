@@ -11,54 +11,76 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user()->role);
+        }
+
         return view('auth.login');
     }
 
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|string',
             'password' => 'required',
         ]);
 
-        $credentials =$request->only('email', 'password');
+        $loginField = User::where('username',$request->email)->exists()
+            ? 'username'
+            : 'email';
 
-        if (Auth::attempt($credentials)) {$request->session()->regenerate();
+        $credentials = [
+            $loginField =>$request->email,
+            'password' => $request->password,
+        ];
 
-            return redirect()->intended('/dashboard');
+        if (Auth::attempt($credentials)) {$user = Auth::user();
+
+            if ($user->status !== 'Aktif') {
+                Auth::logout();
+                return back()->with('error', 'Akun Anda dinonaktifkan oleh Admin.');
+            }
+
+            $request->session()->regenerate();
+
+            return $this->redirectByRole($user->role);
         }
 
         return back()
-            ->with('error', 'Email atau password salah!')
+            ->with('error', 'Username/Email atau password salah!')
             ->onlyInput('email');
-    }
-
-    public function showRegister()
-    {
-        return view('auth.register');
     }
 
     public function register(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
-            'role' => 'required|in:petani,penyuluh',
+            'username' => [
+                'required',
+                'string',
+                'max:100',
+                'regex:/^[a-zA-Z0-9._-]+@petanicerdas\.id$/',
+                'unique:users,username',
+            ],
+            'password' => 'required|min:4',
+        ], [
+            'username.regex' => 'Username harus menggunakan format nama@petanicerdas.id (contoh: dedi@petanicerdas.id).',
+            'username.unique' => 'Username sudah dipakai, silakan gunakan nama lain.',
         ]);
 
         $user = User::create([
             'name' => $request->name,
-            'email' => $request->email,
+            'username' => strtolower($request->username),
+            'email' => strtolower($request->username),
             'password' => Hash::make($request->password),
-            'role' => $request->role,
+            'role' => 'petani',
             'plan' => 'free',
             'status' => 'Aktif',
         ]);
 
         Auth::login($user);$request->session()->regenerate();
 
-        return redirect('/dashboard');
+        return redirect()->route('petani.dashboard');
     }
 
     public function logout(Request $request)
@@ -67,6 +89,15 @@ class AuthController extends Controller
 
         $request->session()->invalidate();$request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()->route('login');
+    }
+
+    private function redirectByRole(string $role)
+    {
+        return match ($role) {
+            'admin' => redirect()->route('admin.dashboard'),
+            'penyuluh' => redirect()->route('penyuluh.dashboard'),
+            default => redirect()->route('petani.dashboard'),
+        };
     }
 }

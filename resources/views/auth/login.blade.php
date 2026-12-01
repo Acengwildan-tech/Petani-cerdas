@@ -9,6 +9,50 @@
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 
     <style>
+        /* GAYA IKON MATA SHOW/HIDE PASSWORD */
+        .password-field-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-field-wrapper input {
+            width: 100%;
+            padding-right: 40px !important;
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-password-btn:hover {
+            color: #16a34a;
+        }
+
+        .toggle-password-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* GAYA MODAL POP-UP REGISTER */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -153,7 +197,7 @@
         <h1>PETANI <span>CERDAS</span></h1>
 
         <p class="subtitle">
-            Sistem Informasi Pertanian Presisi Terintegrasi IoT & Berlangganan
+            Sistem Informasi Pertanian Presisi Terintegrasi IoT &amp; Berlangganan
         </p>
 
         <!-- PESAN ERROR LOGIN -->
@@ -163,7 +207,7 @@
             </div>
         @endif
 
-        @if($errors->any() && !$errors->has('name') && !$errors->has('username'))
+        @if($errors->any() and !$errors->hasAny(['name', 'username', 'password']))
             <div class="alert">
                 {{ $errors->first() }}
             </div>
@@ -197,7 +241,7 @@
             <div class="form-group">
                 <label>Password</label>
 
-                <div class="input-box">
+                <div class="input-box" style="position: relative;">
                     <svg viewBox="0 0 24 24">
                         <rect x="5" y="10" width="14" height="11" rx="2"/>
                         <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
@@ -205,10 +249,23 @@
 
                     <input
                         type="password"
+                        id="loginPassword"
                         name="password"
                         placeholder="Masukkan password..."
+                        style="padding-right: 38px;"
                         required
                     >
+
+                    <button type="button" class="toggle-password-btn" onclick="togglePassword('loginPassword', this)" aria-label="Lihat Password">
+                        <svg class="eye-open" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="eye-closed" viewBox="0 0 24 24" style="display: none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -236,14 +293,14 @@
 </div>
 
 <!-- MODAL POP-UP DAFTAR AKUN PETANI BARU -->
-<div id="registerModal" class="modal-overlay {{ ($errors->has('name') || $errors->has('username')) ? 'active' : '' }}" onclick="closeModalOnBackdrop(event)">
+<div id="registerModal" class="modal-overlay {{ $errors->hasAny(['name', 'username', 'password']) ? 'active' : '' }}" onclick="closeModalOnBackdrop(event)">
     <div class="modal-card">
         <div class="modal-header">
             <h2>Daftar Akun Petani Baru</h2>
             <button type="button" class="modal-close" onclick="closeRegisterModal()">&times;</button>
         </div>
 
-        @if ($errors->has('name') || $errors->has('username'))
+        @if ($errors->hasAny(['name', 'username', 'password']))
             <div class="modal-alert">
                 {{ $errors->first() }}
             </div>
@@ -259,12 +316,32 @@
 
             <div class="modal-group">
                 <label>Username</label>
-                <input type="text" name="username" placeholder="Contoh: dedi_tani" value="{{ old('username') }}" required>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Contoh: dedi@petanicerdas.id"
+                    value="{{ old('username') }}"
+                    pattern="[a-zA-Z0-9._-]+@petanicerdas\.id"
+                    title="Username harus diakhiri dengan @petanicerdas.id (contoh: dedi@petanicerdas.id)"
+                    required
+                >
             </div>
 
             <div class="modal-group">
                 <label>Password</label>
-                <input type="password" name="password" placeholder="Buat password..." required>
+                <div class="password-field-wrapper">
+                    <input type="password" id="registerPassword" name="password" placeholder="Buat password..." required>
+                    <button type="button" class="toggle-password-btn" onclick="togglePassword('registerPassword', this)" aria-label="Lihat Password">
+                        <svg class="eye-open" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="eye-closed" viewBox="0 0 24 24" style="display: none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="modal-submit">
@@ -275,6 +352,22 @@
 </div>
 
 <script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const eyeOpen = button.querySelector('.eye-open');
+        const eyeClosed = button.querySelector('.eye-closed');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            eyeOpen.style.display = 'none';
+            eyeClosed.style.display = 'block';
+        } else {
+            input.type = 'password';
+            eyeOpen.style.display = 'block';
+            eyeClosed.style.display = 'none';
+        }
+    }
+
     function openRegisterModal() {
         document.getElementById('registerModal').classList.add('active');
     }
