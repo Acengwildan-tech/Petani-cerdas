@@ -41,19 +41,35 @@ Route::middleware('auth')->group(function () {
         return view('penyuluh.petani-binaan');
     })->name('penyuluh.binaan');
 
-    Route::get('/penyuluh/rekomendasi', function () {
+    // Halaman Riwayat Anjuran (menggunakan view riwayat_anjuran.blade.php)
+    Route::get('/penyuluh/riwayat-anjuran', function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
-        return view('penyuluh.rekomendasi');
-    })->name('penyuluh.rekomendasi');
+        return view('penyuluh.riwayat_anjuran');
+    })->name('penyuluh.riwayat_anjuran');
 
-    Route::post('/penyuluh/rekomendasi', function (Request $request) {
+    // CRUD Riwayat Anjuran (Create, Update, Delete)
+    Route::post('/penyuluh/riwayat-anjuran', function (Request $request) {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
         return app(PenyuluhDashboardController::class)->storeRekomendasi($request);
     })->name('rekomendasi.store');
+
+    Route::put('/penyuluh/riwayat-anjuran/{id}', function (Request $request, $id) {
+        if (Auth::user()->role !== 'penyuluh') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
+        }
+        return app(PenyuluhDashboardController::class)->updateRekomendasi($request, $id);
+    })->name('rekomendasi.update');
+
+    Route::delete('/penyuluh/riwayat-anjuran/{id}', function ($id) {
+        if (Auth::user()->role !== 'penyuluh') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
+        }
+        return app(PenyuluhDashboardController::class)->destroyRekomendasi($id);
+    })->name('rekomendasi.destroy');
 
     Route::get('/admin/dashboard', function () {
         if (Auth::user()->role !== 'admin') {

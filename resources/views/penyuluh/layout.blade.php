@@ -61,16 +61,16 @@
           Petani Binaan
         </a>
 
-        <a href="{{ route('penyuluh.rekomendasi') }}"
-           class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm transition {{ request()->routeIs('penyuluh.rekomendasi') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium' }}">
+        <a href="{{ route('penyuluh.riwayat_anjuran') }}"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm transition {{ request()->routeIs('penyuluh.riwayat_anjuran') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium' }}">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
           </svg>
-          Rekomendasi & Dosis
+          Riwayat Anjuran
         </a>
       </nav>
 
-      <!-- Profil & Logout Kanan -->
+      <!-- Profil & Button Logout Kanan -->
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
           <div class="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-center">
@@ -85,7 +85,13 @@
         @if (Route::has('logout'))
           <form method="POST" action="{{ route('logout') }}" class="ml-1">
             @csrf
-            <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 transition">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-semibold transition shadow-2xs cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+              </svg>
               Keluar
             </button>
           </form>
@@ -93,6 +99,13 @@
       </div>
 
     </div>
+
+    <!-- Menu Navigasi Mobile -->
+    <nav class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around bg-slate-50/70 text-xs">
+      <a href="{{ route('penyuluh.dashboard') }}" class="px-2.5 py-1.5 rounded-md {{ request()->routeIs('penyuluh.dashboard') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Dashboard</a>
+      <a href="{{ route('penyuluh.binaan') }}" class="px-2.5 py-1.5 rounded-md {{ request()->routeIs('penyuluh.binaan') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Petani Binaan</a>
+      <a href="{{ route('penyuluh.riwayat_anjuran') }}" class="px-2.5 py-1.5 rounded-md {{ request()->routeIs('penyuluh.riwayat_anjuran') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Riwayat Anjuran</a>
+    </nav>
   </header>
 
   <!-- MAIN CONTENT -->

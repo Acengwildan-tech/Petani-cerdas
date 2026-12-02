@@ -88,12 +88,12 @@
     </a>
 
     <!-- Kartu 3 -->
-    <a href="{{ route('penyuluh.rekomendasi') }}" class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs hover:border-blue-300 transition flex flex-col justify-between">
+    <a href="{{ route('penyuluh.riwayat_anjuran') }}" class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs hover:border-blue-300 transition flex flex-col justify-between">
       <div class="flex items-start justify-between">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Agenda Pemupukan Terdekat</p>
           <p class="text-3xl font-bold text-slate-900 mt-2">{{ $agendaPupuk }} Jadwal</p>
-          <p class="text-xs font-medium text-blue-600 mt-1">Beri Anjuran Dosis →</p>
+          <p class="text-xs font-medium text-blue-600 mt-1">Lihat Riwayat Anjuran →</p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

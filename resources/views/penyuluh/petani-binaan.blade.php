@@ -119,7 +119,7 @@
               <td class="py-3.5 px-3 text-xs font-medium text-slate-700">{{ $item['estimasi_panen'] }}</td>
               <td class="py-3.5 px-3 text-right">
                 <a
-                  href="{{ route('penyuluh.rekomendasi', ['petani' => $item['petani'], 'lahan' => $item['blok'] . ' - ' . $item['komoditas']]) }}"
+                  href="{{ route('penyuluh.riwayat_anjuran', ['petani' => $item['petani'], 'lahan' => $item['blok'] . ' - ' . $item['komoditas']]) }}"
                   class="inline-block px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition shadow-2xs"
                 >
                   + Beri Catatan
