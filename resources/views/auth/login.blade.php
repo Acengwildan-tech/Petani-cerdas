@@ -180,17 +180,9 @@
 
     <div class="login-card">
 
-        <!-- LOGO DAUN -->
+        <!-- LOGO PETANI CERDAS -->
         <div class="logo">
-            <svg viewBox="0 0 24 24">
-                <path d="M20 3C11 3 5 6 5 13C5 16 7 18 10 18C17 18 20 11 20 3Z"
-                      fill="white"/>
-                <path d="M4 21C7 15 11 11 17 8"
-                      stroke="white"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      fill="none"/>
-            </svg>
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
         </div>
 
         <!-- JUDUL -->
