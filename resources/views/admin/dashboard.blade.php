@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -49,19 +48,23 @@ body {
 }
 
 .brand-logo {
-    width: 60px;
-    height: 60px;
-    background: #12a653;
-    border-radius: 15px;
+    width: 54px;
+    height: 54px;
+    background: #ffffff;
+    border: 1px solid #e6f2ec;
+    border-radius: 14px;
+    padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
 }
 
-.brand-logo svg {
-    width: 38px;
-    height: 38px;
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .brand-text h3 {
@@ -650,13 +653,8 @@ select {
     }
 
     .brand-logo {
-        width: 48px;
-        height: 48px;
-    }
-
-    .brand-logo svg {
-        width: 32px;
-        height: 32px;
+        width: 46px;
+        height: 46px;
     }
 
     .hero {
@@ -737,15 +735,7 @@ select {
 
     <div class="brand">
         <div class="brand-logo">
-            <svg viewBox="0 0 48 48">
-                <path d="M39 7C20 7 9 15 9 28c0 7 5 11 11 11C34 39 39 22 39 7Z"
-                      fill="white"/>
-                <path d="M12 37C18 27 25 21 34 15"
-                      stroke="#12a653"
-                      stroke-width="2.2"
-                      fill="none"
-                      stroke-linecap="round"/>
-            </svg>
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
         </div>
 
         <div class="brand-text">
@@ -917,7 +907,7 @@ select {
 </main>
 
 <footer class="footer">
-    <span>© 2025 Petani Cerdas. All Rights Reserved.</span>
+    <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
     <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
 </footer>
 
@@ -932,15 +922,7 @@ select {
 
     <div class="brand">
         <div class="brand-logo">
-            <svg viewBox="0 0 48 48">
-                <path d="M39 7C20 7 9 15 9 28c0 7 5 11 11 11C34 39 39 22 39 7Z"
-                      fill="white"/>
-                <path d="M12 37C18 27 25 21 34 15"
-                      stroke="#12a653"
-                      stroke-width="2.2"
-                      fill="none"
-                      stroke-linecap="round"/>
-            </svg>
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
         </div>
 
         <div class="brand-text">
@@ -1088,15 +1070,7 @@ select {
 
     <div class="brand">
         <div class="brand-logo">
-            <svg viewBox="0 0 48 48">
-                <path d="M39 7C20 7 9 15 9 28c0 7 5 11 11 11C34 39 39 22 39 7Z"
-                      fill="white"/>
-                <path d="M12 37C18 27 25 21 34 15"
-                      stroke="#12a653"
-                      stroke-width="2.2"
-                      fill="none"
-                      stroke-linecap="round"/>
-            </svg>
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
         </div>
 
         <div class="brand-text">
