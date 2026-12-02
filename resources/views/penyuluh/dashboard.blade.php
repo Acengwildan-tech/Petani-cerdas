@@ -14,7 +14,7 @@
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #F4F7F6; }
   </style>
-</head>
+</head> 
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
   @php
