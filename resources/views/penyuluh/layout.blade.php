@@ -28,10 +28,8 @@
       
       <!-- Brand Logo -->
       <a href="{{ route('penyuluh.dashboard') }}" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-sm">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 21c.5-4.5 2.5-8 7-10M9 18c6.218 0 10.5-3.288 11-12V4h-4.014c-9 0-11.986 4-12 9 0 1 0 3 2 5h3z"/>
-          </svg>
+        <div class="w-11 h-11 rounded-xl bg-white border border-emerald-100 p-1 flex items-center justify-center shadow-2xs overflow-hidden shrink-0">
+          <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-full h-full object-contain">
         </div>
         <div>
           <div class="flex items-center gap-1 tracking-tight">

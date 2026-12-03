@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -32,7 +31,7 @@ body {
 .navbar {
     width: 100%;
     height: 78px;
-    background: #ffffff;
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -44,21 +43,28 @@ body {
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
 }
 
 .brand-logo {
-    width: 44px;
-    height: 44px;
-    background: #12a653;
-    color: white;
-    border-radius: 10px;
+    width: 54px;
+    height: 54px;
+    background: #ffffff;
+    border: 1px solid #e6f2ec;
+    border-radius: 14px;
+    padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
-    font-weight: bold;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .brand-text h3 {
@@ -297,7 +303,6 @@ body {
     background: #078441;
 }
 
-/* TABLE */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -510,7 +515,6 @@ select {
     margin-bottom: 20px;
 }
 
-/* STATUS DATABASE */
 .database-info {
     background: #f7f9fc;
     border-radius: 10px;
@@ -546,7 +550,6 @@ select {
     font-weight: 700;
 }
 
-/* TOMBOL DATABASE */
 .database-actions {
     display: flex;
     align-items: center;
@@ -618,7 +621,7 @@ select {
 /* =========================
    RESPONSIVE
 ========================= */
-@media(max-width:900px) {
+@media(max-width: 900px) {
     .navbar {
         flex-wrap: wrap;
         height: auto;
@@ -638,7 +641,7 @@ select {
     }
 }
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
     .admin-info,
     .notification {
         display: none;
@@ -647,6 +650,11 @@ select {
     .container,
     .footer {
         width: 94%;
+    }
+
+    .brand-logo {
+        width: 46px;
+        height: 46px;
     }
 
     .hero {
@@ -701,6 +709,11 @@ select {
         width: 100%;
     }
 
+    .management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
     .footer {
         flex-direction: column;
         gap: 9px;
@@ -712,16 +725,18 @@ select {
 
 <body>
 
-{{-- ===================================
+{{-- ======================================
      HALAMAN 1: PENGGUNA & LANGGANAN
-=================================== --}}
+====================================== --}}
 
 @if(request('halaman', 'pengguna') === 'pengguna')
 
 <header class="navbar">
 
     <div class="brand">
-        <div class="brand-logo">↗</div>
+        <div class="brand-logo">
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+        </div>
 
         <div class="brand-text">
             <h3>PETANI CERDAS</h3>
@@ -737,7 +752,6 @@ select {
 
     <div class="admin">
         <span class="notification">♧</span>
-
         <div class="admin-avatar">AS</div>
 
         <div class="admin-info">
@@ -799,7 +813,6 @@ select {
         </div>
 
         <div class="table-container">
-
             <table>
 
                 <thead>
@@ -886,9 +899,7 @@ select {
                     </tr>
 
                 </tbody>
-
             </table>
-
         </div>
 
     </section>
@@ -896,21 +907,23 @@ select {
 </main>
 
 <footer class="footer">
-    <span>© 2025 Petani Cerdas. All Rights Reserved.</span>
+    <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
     <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
 </footer>
 
 
-{{-- ===================================
+{{-- ======================================
      HALAMAN 2: HARDWARE IOT
-=================================== --}}
+====================================== --}}
 
 @elseif(request('halaman') === 'hardware')
 
 <header class="navbar">
 
     <div class="brand">
-        <div class="brand-logo">↗</div>
+        <div class="brand-logo">
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+        </div>
 
         <div class="brand-text">
             <h3>PETANI CERDAS</h3>
@@ -926,7 +939,6 @@ select {
 
     <div class="admin">
         <span class="notification">♧</span>
-
         <div class="admin-avatar">AS</div>
 
         <div class="admin-info">
@@ -990,8 +1002,7 @@ select {
                     id="device_id"
                     name="device_id"
                     value="IOT-MIL-001"
-                    placeholder="Masukkan ID perangkat"
-                >
+                    placeholder="Masukkan ID perangkat">
             </div>
 
             <div class="form-group">
@@ -1004,8 +1015,7 @@ select {
                     id="ip_address"
                     name="ip_address"
                     value="192.168.1.105"
-                    placeholder="Contoh: 192.168.1.105"
-                >
+                    placeholder="Contoh: 192.168.1.105">
             </div>
 
             <div class="calibration">
@@ -1018,8 +1028,7 @@ select {
                         id="dry_value"
                         name="dry_value"
                         value="50"
-                        placeholder="50"
-                    >
+                        placeholder="50">
                 </div>
 
                 <div class="form-group">
@@ -1030,8 +1039,7 @@ select {
                         id="ideal_value"
                         name="ideal_value"
                         value="75"
-                        placeholder="75"
-                    >
+                        placeholder="75">
                 </div>
 
             </div>
@@ -1052,16 +1060,18 @@ select {
 </footer>
 
 
-{{-- ===================================
+{{-- ======================================
      HALAMAN 3: LOG & DATABASE
-=================================== --}}
+====================================== --}}
 
 @elseif(request('halaman') === 'log')
 
 <header class="navbar">
 
     <div class="brand">
-        <div class="brand-logo">↗</div>
+        <div class="brand-logo">
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+        </div>
 
         <div class="brand-text">
             <h3>PETANI CERDAS</h3>
@@ -1077,7 +1087,6 @@ select {
 
     <div class="admin">
         <span class="notification">♧</span>
-
         <div class="admin-avatar">AS</div>
 
         <div class="admin-info">
@@ -1170,11 +1179,6 @@ select {
     <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
     <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
 </footer>
-
-
-{{-- ===================================
-     HALAMAN LAINNYA
-=================================== --}}
 
 @else
 
