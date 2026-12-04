@@ -3,12 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login - Petani Cerdas</title>
-
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-petani-cerdas.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* KONTAINER UTAMA 2 KOLOM */
+        .auth-container {
+            width: 100%;
+            max-width: 980px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            overflow: hidden;
+        }
+
+        /* PANEL KIRI: VISUAL & INFORMASI SISTEM */
+        .info-panel {
+            background: linear-gradient(155deg, #064e3b 0%, #047857 55%, #059669 100%);
+            color: #ffffff;
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            top: -80px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .info-panel::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -70px;
+            left: -60px;
+            pointer-events: none;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #d1fae5;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            width: fit-content;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            transition: background 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .info-content {
+            margin: 32px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge-iot {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6ee7b7;
+        }
+
+        .info-content h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .info-content p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #ecfdf5;
+            opacity: 0.92;
+            margin-bottom: 26px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 12px 14px;
+            border-radius: 14px;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon svg {
+            width: 17px;
+            height: 17px;
+            stroke: #ffffff;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .feature-text h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .feature-text span {
+            font-size: 0.76rem;
+            color: #d1fae5;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .info-footer {
+            font-size: 0.75rem;
+            color: #a7f3d0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* PANEL KANAN: FORM LOGIN */
+        .login-panel {
+            padding: 42px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .brand-header img {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+            padding: 3px;
+            background: #ffffff;
+        }
+
+        .brand-header h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-header h1 span {
+            color: #059669;
+        }
+
+        .brand-header p {
+            font-size: 0.76rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .welcome-text {
+            margin-bottom: 22px;
+        }
+
+        .welcome-text h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .welcome-text p {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .alert {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box > svg {
+            position: absolute;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            stroke: #64748b;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: none;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-box input:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+        }
+
         /* GAYA IKON MATA SHOW/HIDE PASSWORD */
         .password-field-wrapper {
             position: relative;
@@ -39,17 +343,88 @@
         }
 
         .toggle-password-btn:hover {
-            color: #16a34a;
+            color: #059669;
         }
 
         .toggle-password-btn svg {
-            width: 19px;
-            height: 19px;
+            width: 18px;
+            height: 18px;
             fill: none;
             stroke: currentColor;
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 6px;
+            padding: 13px 18px;
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .login-button:hover {
+            background: #047857;
+        }
+
+        .login-button:active {
+            transform: scale(0.99);
+        }
+
+        .login-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .register {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .register a {
+            color: #059669;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 820px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+            .info-panel {
+                display: none;
+            }
+            .login-panel {
+                padding: 34px 26px;
+            }
         }
 
         /* GAYA MODAL POP-UP REGISTER */
@@ -93,7 +468,7 @@
         }
 
         .modal-header h2 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #0f172a;
             margin: 0;
@@ -122,7 +497,7 @@
 
         .modal-group label {
             display: block;
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: #334155;
             margin-bottom: 6px;
@@ -134,23 +509,23 @@
             padding: 11px 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #0f172a;
             outline: none;
             transition: border-color 0.2s;
         }
 
         .modal-group input:focus {
-            border-color: #16a34a;
+            border-color: #059669;
         }
 
         .modal-submit {
             width: 100%;
             margin-top: 8px;
             padding: 13px;
-            background: #16a34a;
+            background: #059669;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
             border: none;
             border-radius: 12px;
@@ -159,7 +534,7 @@
         }
 
         .modal-submit:hover {
-            background: #15803d;
+            background: #047857;
         }
 
         .modal-alert {
@@ -168,7 +543,7 @@
             border: 1px solid #fecaca;
             padding: 10px 12px;
             border-radius: 10px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             margin-bottom: 16px;
             text-align: left;
         }
@@ -176,21 +551,83 @@
 </head>
 <body>
 
-<div class="login-wrapper">
+<div class="auth-container">
 
-    <div class="login-card">
+    <!-- PANEL KIRI: RINGKASAN FITUR & VISUAL -->
+    <div class="info-panel">
+        <a href="{{ url('/') }}" class="back-home">
+            &larr; Kembali ke Beranda
+        </a>
 
-        <!-- LOGO PETANI CERDAS -->
-        <div class="logo">
-            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+        <div class="info-content">
+            <div class="badge-iot">
+                <span class="badge-dot"></span>
+                Arduino Uno &bull; ESP8266 &bull; Sensor FC-28
+            </div>
+
+            <h2>Kendalikan Lahan Pertanian Secara Presisi</h2>
+            <p>
+                Masuk ke ruang kerja digital untuk memantau kelembapan tanah, mengatur penyiraman otomatis, dan menerima anjuran penyuluh lapangan.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Monitoring Kelembapan Real-Time</h4>
+                        <span>Target kelembapan ideal 75%–80% terpantau langsung dari lahan.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Kontrol Penyiraman 2 Jalur</h4>
+                        <span>Selang air bersih otomatis/manual serta selang pestisida aman.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Pendampingan Penyuluh</h4>
+                        <span>Rekomendasi pemupukan dan penanganan hama terintegrasi.</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- JUDUL -->
-        <h1>PETANI <span>CERDAS</span></h1>
+        <div class="info-footer">
+            &copy; {{ date('Y') }} Petani Cerdas &mdash; Sistem Informasi Pertanian Presisi
+        </div>
+    </div>
 
-        <p class="subtitle">
-            Sistem Informasi Pertanian Presisi Terintegrasi IoT &amp; Berlangganan
-        </p>
+    <!-- PANEL KANAN: FORM LOGIN -->
+    <div class="login-panel">
+        <div class="brand-header">
+            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+            <div>
+                <h1>PETANI <span>CERDAS</span></h1>
+                <p>Portal Akses Petani, Penyuluh &amp; Admin</p>
+            </div>
+        </div>
+
+        <div class="welcome-text">
+            <h3>Selamat Datang Kembali</h3>
+            <p>Silakan masuk menggunakan akun yang sudah terdaftar.</p>
+        </div>
 
         <!-- PESAN ERROR LOGIN -->
         @if(session('error'))
@@ -212,13 +649,11 @@
             <!-- USERNAME -->
             <div class="form-group">
                 <label>Username / Email</label>
-
                 <div class="input-box">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
                         <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>
                     </svg>
-
                     <input
                         type="text"
                         name="email"
@@ -232,22 +667,19 @@
             <!-- PASSWORD -->
             <div class="form-group">
                 <label>Password</label>
-
-                <div class="input-box" style="position: relative;">
+                <div class="input-box">
                     <svg viewBox="0 0 24 24">
                         <rect x="5" y="10" width="14" height="11" rx="2"/>
                         <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
                     </svg>
-
                     <input
                         type="password"
                         id="loginPassword"
                         name="password"
                         placeholder="Masukkan password..."
-                        style="padding-right: 38px;"
+                        style="padding-right: 40px;"
                         required
                     >
-
                     <button type="button" class="toggle-password-btn" onclick="togglePassword('loginPassword', this)" aria-label="Lihat Password">
                         <svg class="eye-open" viewBox="0 0 24 24">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -268,10 +700,8 @@
                     <path d="M15 12H3"/>
                     <path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
                 </svg>
-
                 Masuk ke Sistem
             </button>
-
         </form>
 
         <!-- DAFTAR -->
@@ -279,7 +709,6 @@
             Belum punya akun?
             <a href="javascript:void(0)" onclick="openRegisterModal()">Daftar Petani Baru</a>
         </div>
-
     </div>
 
 </div>

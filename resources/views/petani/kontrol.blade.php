@@ -5,37 +5,54 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- 1. Hero Banner (Konsisten dengan Mockup Proposal) -->
-    <div class="bg-gradient-to-r from-emerald-700 to-emerald-600 rounded-2xl p-6 sm:p-8 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div class="space-y-2 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-800/60 text-emerald-100 border border-emerald-500/30">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Lokasi Lahan: Blok A (Cabai Merah)
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Panel Kontrol & Kalibrasi IoT</h1>
-            <p class="text-sm text-emerald-100 leading-relaxed">
-                Konfigurasi ambang batas kelembapan sensor FC-28, uji koneksi modul Wi-Fi ESP8266, serta kendalikan saklar relay dua jalur secara jarak jauh.
-            </p>
-        </div>
+    <!-- 1. Hero Banner (Hijau Cerah + Siluet Daun Sama Persis dengan Penyuluh & Dashboard) -->
+    <div class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
+        <!-- Siluet Daun di Sisi Kanan -->
+        <svg class="pointer-events-none absolute right-6 -bottom-4 w-44 h-44 text-white/10" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+        </svg>
 
-        <div class="bg-emerald-800/50 border border-emerald-400/30 rounded-xl px-4 py-3 text-right shrink-0">
-            <span class="block text-[10px] uppercase tracking-wider text-emerald-200 font-semibold">Status Sistem IoT</span>
-            <div class="flex items-center gap-2 mt-1">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span class="text-sm font-semibold text-white">Terhubung (Online)</span>
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+            <div class="space-y-2.5 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-white border border-white/25">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    Lokasi Lahan: Blok A (Cabai Merah)
+                </span>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    Panel Kontrol &amp; Kalibrasi IoT
+                </h1>
+
+                <p class="text-sm text-emerald-50 leading-relaxed">
+                    Konfigurasi ambang batas kelembapan sensor FC-28, uji koneksi modul Wi-Fi ESP8266, serta kendalikan saklar relay dua jalur secara jarak jauh.
+                </p>
+            </div>
+
+            <!-- Kotak Status Monitoring IoT -->
+            <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-5 py-3.5 shrink-0">
+                <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Monitoring IoT</span>
+                <div class="flex items-center gap-2 mt-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span class="text-sm font-bold text-white">Terhubung (Online)</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- 2. Status Perangkat & Pengaturan Batas Kelembapan (Sesuai Mockup) -->
+    <!-- 2. Status Perangkat & Pengaturan Batas Kelembapan -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
             <div>
-                <h2 class="text-base font-bold text-slate-900">Status Perangkat & Sensor IoT</h2>
+                <h2 class="text-base font-bold text-slate-900">Status Perangkat &amp; Sensor IoT</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Konfigurasi nilai batas kelembapan dan uji coba respons saklar relay.</p>
             </div>
-            <button type="button" onclick="ujiPingPerangkat()" id="btn-ping" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-semibold border border-slate-200 transition cursor-pointer self-start sm:self-auto">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+            <button type="button" onclick="ujiPingPerangkat()" id="btn-ping" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0b9444] text-xs font-bold border border-emerald-200/70 transition cursor-pointer self-start sm:self-auto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                </svg>
                 Uji Ping Perangkat
             </button>
         </div>
@@ -43,19 +60,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             <!-- Kolom Kiri: Pengaturan Batas Kelembapan (Threshold) -->
-            <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-5">
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-5">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Pengaturan Batas Kelembapan (Threshold)</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Atur ambang batas otomatis untuk penyiraman air bersih (Jalur 1).</p>
                 </div>
 
                 <!-- Batas Bawah -->
-                <div class="space-y-2">
+                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
                     <div class="flex justify-between items-center text-xs">
                         <label for="slider-bawah" class="font-semibold text-slate-700">Batas Bawah (Pompa Nyala Otomatis)</label>
-                        <span id="label-bawah" class="font-bold text-emerald-600 text-sm">50%</span>
+                        <span id="label-bawah" class="font-extrabold text-[#0b9444] text-sm">50%</span>
                     </div>
-                    <input type="range" id="slider-bawah" min="20" max="65" value="50" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    <input type="range" id="slider-bawah" min="20" max="65" value="50" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
                     <div class="flex justify-between text-[11px] text-slate-400">
                         <span>20% (Sangat Kering)</span>
                         <span>65%</span>
@@ -63,56 +80,56 @@
                 </div>
 
                 <!-- Batas Atas -->
-                <div class="space-y-2">
+                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
                     <div class="flex justify-between items-center text-xs">
                         <label for="slider-atas" class="font-semibold text-slate-700">Batas Atas (Pompa Mati Otomatis)</label>
-                        <span id="label-atas" class="font-bold text-emerald-600 text-sm">75%</span>
+                        <span id="label-atas" class="font-extrabold text-[#0b9444] text-sm">75%</span>
                     </div>
-                    <input type="range" id="slider-atas" min="60" max="95" value="75" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    <input type="range" id="slider-atas" min="60" max="95" value="75" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
                     <div class="flex justify-between text-[11px] text-slate-400">
                         <span>60%</span>
                         <span>95% (Basah)</span>
                     </div>
                 </div>
 
-                <div class="pt-2 flex items-center justify-between gap-3">
-                    <span id="notif-threshold" class="text-xs font-medium text-emerald-600 hidden">Konfigurasi tersimpan ke perangkat!</span>
-                    <button type="button" onclick="simpanThreshold()" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-xs cursor-pointer">
+                <div class="pt-1 flex items-center justify-between gap-3">
+                    <span id="notif-threshold" class="text-xs font-semibold text-[#0b9444] hidden">✓ Konfigurasi tersimpan ke perangkat!</span>
+                    <button type="button" onclick="simpanThreshold()" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
                         Simpan Batas Sensor
                     </button>
                 </div>
             </div>
 
             <!-- Kolom Kanan: Uji Coba Ping Perangkat & Diagnostik Hardware -->
-            <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-4">
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-4">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Diagnostik Perangkat Keras</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Status komponen fisik yang terpasang pada panel kontrol lahan.</p>
                 </div>
 
-                <div class="space-y-3">
-                    <div class="bg-slate-50 border border-slate-100 rounded-lg px-4 py-3 flex justify-between items-center text-xs">
+                <div class="space-y-2.5">
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
                         <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno + ESP8266</span>
-                        <span id="status-mcu" class="font-bold text-emerald-600">CONNECTED (192.168.1.105)</span>
+                        <span id="status-mcu" class="font-bold text-[#0b9444]">CONNECTED (192.168.1.105)</span>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-100 rounded-lg px-4 py-3 flex justify-between items-center text-xs">
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
                         <span class="font-medium text-slate-700">Sensor Kelembapan Tanah</span>
-                        <span class="font-bold text-emerald-600">AKTIF (FC-28 Analog)</span>
+                        <span class="font-bold text-[#0b9444]">AKTIF (FC-28 Analog)</span>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-100 rounded-lg px-4 py-3 flex justify-between items-center text-xs">
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
                         <span class="font-medium text-slate-700">Modul Relay 2-Channel (5V)</span>
-                        <span class="font-bold text-emerald-600">READY</span>
+                        <span class="font-bold text-[#0b9444]">READY</span>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-100 rounded-lg px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Catu Daya & Step-Down LM2596</span>
-                        <span class="font-bold text-slate-700">DC 12V &rarr; 5.0V Stabil</span>
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-700">Catu Daya &amp; Step-Down LM2596</span>
+                        <span class="font-bold text-slate-800">DC 12V &rarr; 5.0V Stabil</span>
                     </div>
                 </div>
 
-                <p id="ping-result" class="text-[11px] text-slate-400 text-right">Latensi terakhir: 24 ms &bull; Terakhir dicek baru saja</p>
+                <p id="ping-result" class="text-[11px] text-slate-500 text-right">Latensi terakhir: 24 ms &bull; Terakhir dicek baru saja</p>
             </div>
 
         </div>
@@ -120,7 +137,7 @@
 
     <!-- 3. Kendali Saklar Relay Dua Jalur (Uji Respons & Kontrol Langsung) -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
-        <div class="mb-5">
+        <div class="mb-5 pb-4 border-b border-slate-100">
             <h2 class="text-base font-bold text-slate-900">Kendali Saklar Relay Dua Jalur</h2>
             <p class="text-xs text-slate-500 mt-0.5">Uji coba respons saklar relay secara langsung untuk masing-masing saluran aktuator.</p>
         </div>
@@ -128,46 +145,48 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             
             <!-- Jalur 1: Air Bersih -->
-            <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-start gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0">01</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#0b9444] font-bold text-xs flex items-center justify-center shrink-0">01</span>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">Jalur 1 &ndash; Penyiraman Air Bersih</h3>
-                            <p id="desc-threshold" class="text-xs text-slate-500">Kanal 1 (Relay A) &bull; Aktif otomatis di bawah 50% s/d 75%</p>
+                            <p id="desc-threshold" class="text-xs text-slate-500 mt-0.5">Kanal 1 (Relay A) &bull; Aktif otomatis di bawah 50% s/d 75%</p>
                         </div>
                     </div>
-                    <span id="badge-relay-1" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">MATI</span>
+                    <span id="badge-relay-1" class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0">MATI</span>
                 </div>
 
-                <div class="bg-slate-50 px-4 py-3 rounded-lg flex justify-between items-center">
+                <div class="bg-white border border-slate-200/80 px-4 py-3 rounded-xl flex justify-between items-center">
                     <span class="text-xs font-semibold text-slate-700">Mode Penyiraman Otomatis</span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="toggle-auto-kontrol" checked class="sr-only peer">
-                        <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0b9444]"></div>
                     </label>
                 </div>
 
-                <button type="button" id="btn-relay-1" onclick="toggleRelay1()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer">
+                <button type="button" id="btn-relay-1" onclick="toggleRelay1()" class="w-full py-2.5 px-4 bg-[#0b9444] hover:bg-[#097a38] text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer">
                     Nyalakan Pompa Air (Manual Override)
                 </button>
             </div>
 
             <!-- Jalur 2: Pestisida Hama -->
-            <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-start gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">02</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">02</span>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">Jalur 2 &ndash; Penyemprotan Pestisida</h3>
-                            <p class="text-xs text-slate-500">Kanal 2 (Relay B) &bull; Khusus Mode Manual demi keselamatan kerja</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Kanal 2 (Relay B) &bull; Khusus Mode Manual demi keselamatan kerja</p>
                         </div>
                     </div>
-                    <span id="badge-relay-2" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">MATI</span>
+                    <span id="badge-relay-2" class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0">MATI</span>
                 </div>
 
-                <div class="bg-amber-50 border border-amber-200/80 px-4 py-3 rounded-lg flex items-center gap-2.5 text-amber-800">
-                    <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div class="bg-amber-50 border border-amber-200/80 px-4 py-3 rounded-xl flex items-center gap-2.5 text-amber-800">
+                    <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
                     <span class="text-xs font-medium">Wajib konfirmasi keamanan sebelum mengaktifkan katup cairan pestisida.</span>
                 </div>
 
@@ -186,7 +205,9 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
         <div class="flex items-center gap-3 text-amber-600 mb-3">
             <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
             </div>
             <h3 class="text-lg font-bold text-slate-900">Peringatan Keamanan Penyemprotan</h3>
         </div>
@@ -217,7 +238,6 @@
         let bawah = parseInt(bawahSlider.value, 10);
         let atas = parseInt(atasSlider.value, 10);
 
-        // Pastikan batas atas selalu lebih tinggi minimal 10% dari batas bawah
         if (atas <= bawah + 5) {
             atas = bawah + 10;
             if (atas > 95) {
@@ -248,7 +268,7 @@
         setTimeout(() => {
             const ms = Math.floor(Math.random() * 18) + 16;
             statusMcu.textContent = 'CONNECTED (192.168.1.105)';
-            statusMcu.className = 'font-bold text-emerald-600';
+            statusMcu.className = 'font-bold text-[#0b9444]';
             pingResult.textContent = `Latensi terakhir: ${ms} ms • Respons ESP8266 normal`;
         }, 600);
     }
@@ -260,14 +280,14 @@
 
         if (relay1Aktif) {
             badge.textContent = 'MENYALA';
-            badge.className = 'px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-[11px] font-bold';
+            badge.className = 'px-2.5 py-1 rounded-md bg-emerald-100 text-[#0b9444] text-[11px] font-bold shrink-0';
             btn.textContent = 'Matikan Pompa Air';
             btn.className = 'w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
         } else {
             badge.textContent = 'MATI';
-            badge.className = 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold';
+            badge.className = 'px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0';
             btn.textContent = 'Nyalakan Pompa Air (Manual Override)';
-            btn.className = 'w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
+            btn.className = 'w-full py-2.5 px-4 bg-[#0b9444] hover:bg-[#097a38] text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
         }
     }
 
@@ -300,12 +320,12 @@
 
         if (relay2Aktif) {
             badge.textContent = 'MENYEMPROT';
-            badge.className = 'px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-[11px] font-bold';
+            badge.className = 'px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-[11px] font-bold shrink-0';
             btn.textContent = 'Hentikan Penyemprotan';
             btn.className = 'w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
         } else {
             badge.textContent = 'MATI';
-            badge.className = 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold';
+            badge.className = 'px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0';
             btn.textContent = 'Semprot Pestisida Hama';
             btn.className = 'w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
         }

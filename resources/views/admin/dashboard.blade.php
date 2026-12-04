@@ -1,1193 +1,401 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Admin - Petani Cerdas</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-/* =========================
-   GLOBAL
-========================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: #f7f9fc;
-    color: #26364b;
-    font-size: 12px;
-    min-height: 1024px;
-}
-
-/* =========================
-   NAVBAR
-========================= */
-.navbar {
-    width: 100%;
-    height: 78px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    border-bottom: 1px solid #edf1f5;
-    gap: 15px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.brand-logo {
-    width: 54px;
-    height: 54px;
-    background: #ffffff;
-    border: 1px solid #e6f2ec;
-    border-radius: 14px;
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    overflow: hidden;
-}
-
-.brand-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.brand-text h3 {
-    color: #167d43;
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.brand-text span {
-    display: block;
-    color: #8292a0;
-    font-size: 9px;
-    margin-top: 4px;
-}
-
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-menu a {
-    text-decoration: none;
-    color: #53647a;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 10px 13px;
-    border-radius: 20px;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.nav-menu a:hover {
-    background: #f0f8f3;
-    color: #138e49;
-}
-
-.nav-menu a.active {
-    background: #e7f7ed;
-    color: #138e49;
-    font-weight: 700;
-}
-
-/* =========================
-   ADMIN
-========================= */
-.admin {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.notification {
-    color: #8292a1;
-    font-size: 17px;
-    margin-right: 5px;
-}
-
-.admin-avatar {
-    width: 28px;
-    height: 28px;
-    border: 1px solid #14a653;
-    color: #14a653;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.admin-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.admin-info strong {
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.admin-info small {
-    font-size: 9px;
-    color: #8a98a8;
-}
-
-.logout {
-    color: #ee6262;
-    border: 1px solid #f3caca;
-    border-radius: 5px;
-    padding: 7px 11px;
-    font-size: 10px;
-    margin-left: 7px;
-    background: white;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.logout:hover {
-    background: #fff0f0;
-}
-
-/* =========================
-   CONTAINER
-========================= */
-.container {
-    width: calc(100% - 48px);
-    max-width: 1280px;
-    margin: 25px auto;
-}
-
-/* =========================
-   HERO
-========================= */
-.hero {
-    height: 198px;
-    background: linear-gradient(105deg, #087b39, #138b45, #168b48);
-    border-radius: 15px;
-    color: white;
-    padding: 30px 36px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-.access-label {
-    display: inline-block;
-    background: #08713a;
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.hero h1 {
-    font-size: 28px;
-    margin: 13px 0 8px;
-    font-weight: 800;
-}
-
-.hero p {
-    font-size: 12px;
-    line-height: 1.6;
-    max-width: 650px;
-    color: #effff3;
-}
-
-.iot-status {
-    position: relative;
-    z-index: 2;
-    background: #ffffff22;
-    border: 1px solid #ffffff30;
-    padding: 16px 20px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.iot-status small {
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.iot-status strong {
-    font-size: 10px;
-    white-space: nowrap;
-}
-
-.circle {
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    right: 25px;
-    top: -20px;
-    background: #ffffff18;
-}
-
-/* =========================
-   HALAMAN 1
-   PENGGUNA & LANGGANAN
-========================= */
-.management {
-    margin-top: 28px;
-    background: white;
-    border: 1px solid #e8eef4;
-    border-radius: 15px;
-    overflow: hidden;
-}
-
-.management-header {
-    min-height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 25px 32px;
-    gap: 15px;
-}
-
-.management-header h2 {
-    font-size: 16px;
-    color: #26364b;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.management-header p {
-    font-size: 11px;
-    color: #8492a2;
-    line-height: 1.6;
-}
-
-.add-button {
-    border: none;
-    border-radius: 7px;
-    background: #12a653;
-    color: white;
-    padding: 12px 16px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.add-button:hover {
-    background: #078441;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-thead {
-    background: #f8fafc;
-}
-
-th {
-    height: 48px;
-    text-align: left;
-    padding: 0 32px;
-    color: #8b9bad;
-    font-size: 10px;
-    font-weight: 700;
-    border-top: 1px solid #f0f3f6;
-    border-bottom: 1px solid #edf1f5;
-}
-
-td {
-    height: 65px;
-    padding: 10px 32px;
-    border-bottom: 1px solid #f0f3f6;
-    color: #34445a;
-    font-size: 11px;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.user {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.user strong {
-    font-size: 11px;
-    color: #29394e;
-}
-
-.user small {
-    font-size: 9px;
-    color: #91a1b2;
-}
-
-select {
-    border: 1px solid #e4eaf0;
-    border-radius: 5px;
-    padding: 7px 9px;
-    color: #34445a;
-    font-size: 10px;
-    background: white;
-    font-family: inherit;
-}
-
-.internal {
-    color: #91a0b1;
-    font-size: 10px;
-}
-
-.status {
-    display: inline-block;
-    background: #d8f8e6;
-    color: #07964b;
-    border-radius: 4px;
-    padding: 5px 9px;
-    font-size: 9px;
-    font-weight: 600;
-}
-
-.text-right {
-    text-align: right;
-}
-
-.delete {
-    border: none;
-    background: transparent;
-    color: #f04444;
-    font-family: inherit;
-    font-size: 10px;
-    cursor: pointer;
-}
-
-.main-account {
-    color: #8393a5;
-    font-size: 10px;
-}
-
-/* =========================
-   HALAMAN 2
-   HARDWARE IOT
-========================= */
-.configuration {
-    width: 670px;
-    min-width: 0;
-    margin-top: 28px;
-    background: white;
-    border: 1px solid #e8eef4;
-    border-radius: 15px;
-    padding: 32px;
-}
-
-.configuration h2 {
-    font-size: 16px;
-    color: #26364b;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.configuration-description {
-    font-size: 11px;
-    color: #8492a2;
-    line-height: 1.6;
-    margin-bottom: 22px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 10px;
-    color: #34445a;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.form-group input {
-    width: 100%;
-    height: 42px;
-    border: 1px solid #dce5ee;
-    border-radius: 7px;
-    padding: 0 13px;
-    font-family: inherit;
-    font-size: 11px;
-    color: #34445a;
-    outline: none;
-    background: white;
-    transition: .2s;
-}
-
-.form-group input:focus {
-    border-color: #12a653;
-    box-shadow: 0 0 0 3px #12a65315;
-}
-
-.form-group input::placeholder {
-    color: #a0adba;
-}
-
-.calibration {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.save-button {
-    width: 100%;
-    height: 44px;
-    border: none;
-    border-radius: 7px;
-    background: #12a653;
-    color: white;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.save-button:hover {
-    background: #078441;
-}
-
-/* =========================
-   HALAMAN 3
-   LOG & DATABASE
-========================= */
-.database-card {
-    width: 670px;
-    min-width: 0;
-    margin-top: 28px;
-    background: white;
-    border: 1px solid #e8eef4;
-    border-radius: 15px;
-    padding: 28px;
-}
-
-.database-card h2 {
-    font-size: 16px;
-    color: #26364b;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.database-description {
-    font-size: 11px;
-    color: #8492a2;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.database-info {
-    background: #f7f9fc;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 15px;
-}
-
-.database-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.database-row + .database-row {
-    margin-top: 12px;
-}
-
-.database-row span {
-    color: #64748b;
-    font-size: 10px;
-}
-
-.database-row strong {
-    font-size: 10px;
-    color: #26364b;
-    font-weight: 600;
-    text-align: right;
-}
-
-.database-row .connected {
-    color: #07964b;
-    font-weight: 700;
-}
-
-.database-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.backup-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 15px;
-    border: none;
-    border-radius: 7px;
-    background: #12a653;
-    color: white;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.backup-button:hover {
-    background: #078441;
-}
-
-.reset-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 15px;
-    border: 1px solid #ffd1d1;
-    border-radius: 7px;
-    background: #fff5f5;
-    color: #ee6262;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.reset-button:hover {
-    background: #ffeaea;
-}
-
-/* =========================
-   FOOTER
-========================= */
-.footer {
-    width: calc(100% - 48px);
-    max-width: 1280px;
-    margin: 195px auto 0;
-    padding: 15px 0;
-    border-top: 1px solid #e8eef4;
-    display: flex;
-    justify-content: space-between;
-    color: #8b9bad;
-    font-size: 9px;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-@media(max-width: 900px) {
-    .navbar {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 15px 24px;
-        gap: 12px;
-    }
-
-    .nav-menu {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-    }
-
-    .configuration,
-    .database-card {
-        width: 75%;
-    }
-}
-
-@media(max-width: 600px) {
-    .admin-info,
-    .notification {
-        display: none;
-    }
-
-    .container,
-    .footer {
-        width: 94%;
-    }
-
-    .brand-logo {
-        width: 46px;
-        height: 46px;
-    }
-
-    .hero {
-        height: auto;
-        min-height: 180px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        padding: 22px;
-    }
-
-    .hero h1 {
-        font-size: 21px;
-    }
-
-    .hero p {
-        font-size: 11px;
-    }
-
-    .iot-status {
-        width: 100%;
-    }
-
-    .configuration,
-    .database-card {
-        width: 100%;
-        padding: 20px;
-    }
-
-    .calibration {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .database-row {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .database-row strong {
-        text-align: left;
-    }
-
-    .database-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .backup-button,
-    .reset-button {
-        width: 100%;
-    }
-
-    .management-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .footer {
-        flex-direction: column;
-        gap: 9px;
-        margin-top: 70px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Petani Cerdas</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-petani-cerdas.png') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
 </head>
+<body class="bg-[#f4f6f8] text-slate-800 antialiased flex flex-col min-h-screen">
 
-<body>
+    @php
+        $halaman = request('halaman', 'pengguna');
+        $adminName = Auth::user()->name ?? 'Administrator';
+        $words = explode(' ', trim($adminName));
+        $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : 'S'));
+    @endphp
 
-{{-- ======================================
-     HALAMAN 1: PENGGUNA & LANGGANAN
-====================================== --}}
+    <!-- Top Navbar (Identik dengan Penyuluh & Petani) -->
+    <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
 
-@if(request('halaman', 'pengguna') === 'pengguna')
+            <!-- Kiri: Logo Brand -->
+            <a href="?halaman=pengguna" class="flex items-center gap-3 shrink-0">
+                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-100 p-0.5 shadow-2xs">
+                <div>
+                    <div class="flex items-center gap-1 tracking-tight leading-none">
+                        <span class="font-extrabold text-slate-900 text-base">PETANI</span>
+                        <span class="font-extrabold text-[#0b9444] text-base">CERDAS</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Sistem Monitoring &amp; Kontrol IoT</p>
+                </div>
+            </a>
 
-<header class="navbar">
+            <!-- Tengah: Menu Navigasi Admin -->
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="?halaman=pengguna"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition {{ $halaman === 'pengguna' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    Pengguna &amp; Langganan
+                </a>
 
-    <div class="brand">
-        <div class="brand-logo">
-            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
+                <a href="?halaman=hardware"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition {{ $halaman === 'hardware' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
+                    Hardware IoT
+                </a>
+
+                <a href="?halaman=log"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition {{ $halaman === 'log' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                    </svg>
+                    Log &amp; Database
+                </a>
+            </nav>
+
+            <!-- Kanan: Profil Admin & Tombol Keluar -->
+            <div class="flex items-center gap-3 pl-3 border-l border-slate-200/80">
+                <div class="w-9 h-9 rounded-full bg-emerald-100 text-[#0b9444] font-bold text-xs flex items-center justify-center shrink-0">
+                    {{ $initials }}
+                </div>
+
+                <div class="hidden sm:block leading-tight">
+                    <p class="text-xs font-bold text-slate-900">{{ $adminName }}</p>
+                    <p class="text-[11px] text-slate-500">Administrator</p>
+                </div>
+
+                <form action="{{ route('logout') }}" method="POST" class="ml-1">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200/70 hover:bg-rose-100 transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </div>
 
-        <div class="brand-text">
-            <h3>PETANI CERDAS</h3>
-            <span>Sistem Monitoring & Kontrol IoT</span>
+        <!-- Navigasi Mobile -->
+        <div class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-2 overflow-x-auto bg-white">
+            <a href="?halaman=pengguna" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap {{ $halaman === 'pengguna' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600' }}">Pengguna &amp; Langganan</a>
+            <a href="?halaman=hardware" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap {{ $halaman === 'hardware' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600' }}">Hardware IoT</a>
+            <a href="?halaman=log" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap {{ $halaman === 'log' ? 'bg-emerald-50 text-[#0b9444]' : 'text-slate-600' }}">Log &amp; Database</a>
         </div>
-    </div>
+    </header>
 
-    <nav class="nav-menu">
-        <a href="?halaman=pengguna" class="active">♟ Pengguna & Langganan</a>
-        <a href="?halaman=hardware">▤ Hardware IoT</a>
-        <a href="?halaman=log">☷ Log & Database</a>
-    </nav>
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
 
-    <div class="admin">
-        <span class="notification">♧</span>
-        <div class="admin-avatar">AS</div>
+        <!-- Hero Banner (Seragam dengan Penyuluh & Petani) -->
+        <section class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
+            <!-- Siluet Daun di Sisi Kanan -->
+            <svg class="pointer-events-none absolute right-6 -bottom-4 w-44 h-44 text-white/10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+            </svg>
 
-        <div class="admin-info">
-            <strong>{{ Auth::user()->name }}</strong>
-            <small>Administrator</small>
-        </div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+                <div class="space-y-2.5 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-white border border-white/25">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        Hak Akses: Administrator Sistem
+                    </span>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout">⇥ Keluar</button>
-        </form>
-    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Panel Kontrol Admin Sistem 🛠️
+                    </h1>
 
-</header>
+                    <p class="text-sm text-emerald-50 leading-relaxed">
+                        Kelola akun pengguna, verifikasi paket langganan petani, konfigurasi perangkat keras IoT, dan pemeliharaan basis data.
+                    </p>
+                </div>
 
-<main class="container">
+                <!-- Kotak Status Perangkat IoT -->
+                <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-5 py-3.5 shrink-0">
+                    <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                        <span class="text-sm font-bold text-white">Arduino Uno + ESP8266</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section class="hero">
+        {{-- ======================================
+             HALAMAN 1: PENGGUNA & LANGGANAN
+        ====================================== --}}
+        @if($halaman === 'pengguna')
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Manajemen Akun Pengguna &amp; Verifikasi Langganan</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Kelola hak akses akun Petani, Penyuluh Pertanian, serta atur paket langganan aktif petani.
+                    </p>
+                </div>
 
-        <div class="hero-content">
-            <span class="access-label">
-                ☰ &nbsp; Hak Akses: Administrator Sistem
-            </span>
+                <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs shrink-0 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                    </svg>
+                    Tambah Akun Baru
+                </button>
+            </div>
 
-            <h1>Panel Kontrol Admin Sistem ⚒</h1>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="bg-[#f8fafc] border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 px-6">Nama &amp; Username</th>
+                            <th class="py-3.5 px-6">Peran (Role)</th>
+                            <th class="py-3.5 px-6">Paket Langganan</th>
+                            <th class="py-3.5 px-6">Status Akun</th>
+                            <th class="py-3.5 px-6 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        <!-- Baris Admin Utama -->
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="py-4 px-6">
+                                <p class="font-bold text-slate-900">{{ $adminName }}</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">user: {{ Auth::user()->username ?? Auth::user()->email ?? 'admin' }}</p>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold capitalize">
+                                    {{ Auth::user()->role ?? 'admin' }}
+                                </span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="text-slate-400 font-medium">Akses Internal</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#0b9444]"></span>
+                                    Aktif
+                                </span>
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="text-slate-400 font-semibold">Utama</span>
+                            </td>
+                        </tr>
 
-            <p>
-                Kelola akun pengguna, verifikasi paket langganan petani,
-                konfigurasi perangkat keras IoT, dan basis data.
-            </p>
-        </div>
+                        <!-- Baris Petani -->
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="py-4 px-6">
+                                <p class="font-bold text-slate-900">Budi Santoso</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">user: petani</p>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] font-semibold">
+                                    Petani Mandiri
+                                </span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <select class="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#0b9444]">
+                                    <option selected>Premium IoT</option>
+                                    <option>Paket Gratis</option>
+                                </select>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#0b9444]"></span>
+                                    Aktif
+                                </span>
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <button type="button" class="text-rose-600 hover:text-rose-700 font-semibold hover:underline cursor-pointer">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
 
-        <div class="iot-status">
-            <small>STATUS PERANGKAT IOT</small>
-            <strong>🟢 Arduino Uno + ESP8266</strong>
-        </div>
+                        <!-- Baris Penyuluh -->
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="py-4 px-6">
+                                <p class="font-bold text-slate-900">Ir. Siti Aminah, M.P.</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">user: penyuluh</p>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-semibold">
+                                    Penyuluh Pertanian
+                                </span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="text-slate-400 font-medium">Akses Internal</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#0b9444]"></span>
+                                    Aktif
+                                </span>
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <button type="button" class="text-rose-600 hover:text-rose-700 font-semibold hover:underline cursor-pointer">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        <div class="circle"></div>
-
-    </section>
-
-    <section class="management">
-
-        <div class="management-header">
-
-            <div>
-                <h2>Manajemen Akun Pengguna & Verifikasi Langganan</h2>
-
-                <p>
-                    Kelola hak akses akun Petani, Penyuluh Pertanian,
-                    serta atur paket langganan aktif petani.
+        {{-- ======================================
+             HALAMAN 2: HARDWARE IOT
+        ====================================== --}}
+        @elseif($halaman === 'hardware')
+        <section class="max-w-2xl bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs">
+            <div class="pb-4 mb-5 border-b border-slate-100">
+                <h2 class="text-base font-bold text-slate-900">Konfigurasi Perangkat &amp; Kalibrasi Sensor IoT</h2>
+                <p class="text-xs text-slate-500 mt-1">
+                    Registrasi ID perangkat Arduino Uno + ESP8266 dan kalibrasi batas nilai sensor FC-28.
                 </p>
             </div>
 
-            <button type="button" class="add-button">
-                ♙ &nbsp; Tambah Akun Baru
-            </button>
+            <form action="#" method="POST" class="space-y-4">
+                @csrf
 
-        </div>
-
-        <div class="table-container">
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>NAMA & USERNAME</th>
-                        <th>PERAN (ROLE)</th>
-                        <th>PAKET LANGGANAN</th>
-                        <th>STATUS AKUN</th>
-                        <th class="text-right">AKSI</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>
-                            <div class="user">
-                                <strong>{{ Auth::user()->name }}</strong>
-                                <small>user: {{ Auth::user()->username }}</small>
-                            </div>
-                        </td>
-
-                        <td>{{ Auth::user()->role }}</td>
-
-                        <td>
-                            <span class="internal">Akses Internal</span>
-                        </td>
-
-                        <td>
-                            <span class="status">Aktif</span>
-                        </td>
-
-                        <td class="text-right">
-                            <span class="main-account">Utama</span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <div class="user">
-                                <strong>Budi Santoso</strong>
-                                <small>user: petani</small>
-                            </div>
-                        </td>
-
-                        <td>Petani Mandiri</td>
-
-                        <td>
-                            <select>
-                                <option>Premium IoT</option>
-                            </select>
-                        </td>
-
-                        <td>
-                            <span class="status">Aktif</span>
-                        </td>
-
-                        <td class="text-right">
-                            <button type="button" class="delete">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <div class="user">
-                                <strong>Ir. Siti Aminah, M.P.</strong>
-                                <small>user: penyuluh</small>
-                            </div>
-                        </td>
-
-                        <td>Penyuluh Pertanian</td>
-
-                        <td>
-                            <span class="internal">Akses Internal</span>
-                        </td>
-
-                        <td>
-                            <span class="status">Aktif</span>
-                        </td>
-
-                        <td class="text-right">
-                            <button type="button" class="delete">Hapus</button>
-                        </td>
-                    </tr>
-
-                </tbody>
-            </table>
-        </div>
-
-    </section>
-
-</main>
-
-<footer class="footer">
-    <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
-    <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
-</footer>
-
-
-{{-- ======================================
-     HALAMAN 2: HARDWARE IOT
-====================================== --}}
-
-@elseif(request('halaman') === 'hardware')
-
-<header class="navbar">
-
-    <div class="brand">
-        <div class="brand-logo">
-            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
-        </div>
-
-        <div class="brand-text">
-            <h3>PETANI CERDAS</h3>
-            <span>Sistem Monitoring & Kontrol IoT</span>
-        </div>
-    </div>
-
-    <nav class="nav-menu">
-        <a href="?halaman=pengguna">♟ Pengguna & Langganan</a>
-        <a href="?halaman=hardware" class="active">▤ Hardware IoT</a>
-        <a href="?halaman=log">☷ Log & Database</a>
-    </nav>
-
-    <div class="admin">
-        <span class="notification">♧</span>
-        <div class="admin-avatar">AS</div>
-
-        <div class="admin-info">
-            <strong>{{ Auth::user()->name }}</strong>
-            <small>Administrator</small>
-        </div>
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout">⇥ Keluar</button>
-        </form>
-    </div>
-
-</header>
-
-<main class="container">
-
-    <section class="hero">
-
-        <div class="hero-content">
-            <span class="access-label">
-                ☰ &nbsp; Hak Akses: Administrator Sistem
-            </span>
-
-            <h1>Panel Kontrol Admin Sistem ⚒</h1>
-
-            <p>
-                Kelola akun pengguna, verifikasi paket langganan petani,
-                konfigurasi perangkat keras IoT, dan basis data.
-            </p>
-        </div>
-
-        <div class="iot-status">
-            <small>STATUS PERANGKAT IOT</small>
-            <strong>🟢 Arduino Uno + ESP8266</strong>
-        </div>
-
-        <div class="circle"></div>
-
-    </section>
-
-    <section class="configuration">
-
-        <h2>Konfigurasi Perangkat & Kalibrasi Sensor IoT</h2>
-
-        <p class="configuration-description">
-            Registrasi ID perangkat Arduino Uno + ESP8266 dan
-            kalibrasi batas nilai sensor FC-28.
-        </p>
-
-        <form action="#" method="POST">
-            @csrf
-
-            <div class="form-group">
-                <label for="device_id">
-                    ID Perangkat Mikrokontroler
-                </label>
-
-                <input
-                    type="text"
-                    id="device_id"
-                    name="device_id"
-                    value="IOT-MIL-001"
-                    placeholder="Masukkan ID perangkat">
-            </div>
-
-            <div class="form-group">
-                <label for="ip_address">
-                    Alamat IP Lokal Modul Wi-Fi (ESP8266)
-                </label>
-
-                <input
-                    type="text"
-                    id="ip_address"
-                    name="ip_address"
-                    value="192.168.1.105"
-                    placeholder="Contoh: 192.168.1.105">
-            </div>
-
-            <div class="calibration">
-
-                <div class="form-group">
-                    <label for="dry_value">Kalibrasi Kering (%)</label>
-
+                <div>
+                    <label for="device_id" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        ID Perangkat Mikrokontroler
+                    </label>
                     <input
-                        type="number"
-                        id="dry_value"
-                        name="dry_value"
-                        value="50"
-                        placeholder="50">
+                        type="text"
+                        id="device_id"
+                        name="device_id"
+                        value="IOT-MIL-001"
+                        placeholder="Masukkan ID perangkat"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0b9444]"
+                    >
                 </div>
 
-                <div class="form-group">
-                    <label for="ideal_value">Kalibrasi Ideal (%)</label>
-
+                <div>
+                    <label for="ip_address" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Alamat IP Lokal Modul Wi-Fi (ESP8266)
+                    </label>
                     <input
-                        type="number"
-                        id="ideal_value"
-                        name="ideal_value"
-                        value="75"
-                        placeholder="75">
+                        type="text"
+                        id="ip_address"
+                        name="ip_address"
+                        value="192.168.1.105"
+                        placeholder="Contoh: 192.168.1.105"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0b9444]"
+                    >
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="dry_value" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Kalibrasi Kering (%)
+                        </label>
+                        <input
+                            type="number"
+                            id="dry_value"
+                            name="dry_value"
+                            value="50"
+                            placeholder="50"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0b9444]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="ideal_value" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Kalibrasi Ideal (%)
+                        </label>
+                        <input
+                            type="number"
+                            id="ideal_value"
+                            name="ideal_value"
+                            value="75"
+                            placeholder="75"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] focus:bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#0b9444]"
+                        >
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold transition shadow-2xs cursor-pointer">
+                        Simpan Konfigurasi Perangkat
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        {{-- ======================================
+             HALAMAN 3: LOG & DATABASE
+        ====================================== --}}
+        @elseif($halaman === 'log')
+        <section class="max-w-2xl bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs space-y-5">
+            <div class="pb-4 border-b border-slate-100">
+                <h2 class="text-base font-bold text-slate-900">Pemeliharaan Basis Data &amp; Log Sistem</h2>
+                <p class="text-xs text-slate-500 mt-1">
+                    Cadangkan seluruh data pendataan petani, log sensor, dan reset data simulasi sistem.
+                </p>
             </div>
 
-            <button type="submit" class="save-button">
-                Simpan Konfigurasi Perangkat
-            </button>
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4 space-y-3 text-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span class="text-slate-500 font-medium">Status Basis Data:</span>
+                    <span class="font-bold text-[#0b9444]">Terhubung (LocalStorage Sync Aktif)</span>
+                </div>
 
-        </form>
-
-    </section>
-
-</main>
-
-<footer class="footer">
-    <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
-    <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
-</footer>
-
-
-{{-- ======================================
-     HALAMAN 3: LOG & DATABASE
-====================================== --}}
-
-@elseif(request('halaman') === 'log')
-
-<header class="navbar">
-
-    <div class="brand">
-        <div class="brand-logo">
-            <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
-        </div>
-
-        <div class="brand-text">
-            <h3>PETANI CERDAS</h3>
-            <span>Sistem Monitoring & Kontrol IoT</span>
-        </div>
-    </div>
-
-    <nav class="nav-menu">
-        <a href="?halaman=pengguna">♟ Pengguna & Langganan</a>
-        <a href="?halaman=hardware">▤ Hardware IoT</a>
-        <a href="?halaman=log" class="active">☷ Log & Database</a>
-    </nav>
-
-    <div class="admin">
-        <span class="notification">♧</span>
-        <div class="admin-avatar">AS</div>
-
-        <div class="admin-info">
-            <strong>{{ Auth::user()->name }}</strong>
-            <small>Administrator</small>
-        </div>
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout">⇥ Keluar</button>
-        </form>
-    </div>
-
-</header>
-
-<main class="container">
-
-    <section class="hero">
-
-        <div class="hero-content">
-            <span class="access-label">
-                ☰ &nbsp; Hak Akses: Administrator Sistem
-            </span>
-
-            <h1>Panel Kontrol Admin Sistem ⚒</h1>
-
-            <p>
-                Kelola akun pengguna, verifikasi paket langganan petani,
-                konfigurasi perangkat keras IoT, dan basis data.
-            </p>
-        </div>
-
-        <div class="iot-status">
-            <small>STATUS PERANGKAT IOT</small>
-            <strong>🟢 Arduino Uno + ESP8266</strong>
-        </div>
-
-        <div class="circle"></div>
-
-    </section>
-
-    <section class="database-card">
-
-        <h2>Pemeliharaan Basis Data & Log Sistem</h2>
-
-        <p class="database-description">
-            Cadangkan seluruh data pendataan petani, log sensor,
-            dan reset data simulasi sistem.
-        </p>
-
-        <div class="database-info">
-
-            <div class="database-row">
-                <span>Status Basis Data:</span>
-
-                <strong class="connected">
-                    Terhubung (LocalStorage Sync Aktif)
-                </strong>
+                <div class="border-t border-slate-200/70 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span class="text-slate-500 font-medium">Versi Aplikasi:</span>
+                    <span class="font-bold text-slate-800">Petani Cerdas v2.2 (RPL SMKN 1 Kawali)</span>
+                </div>
             </div>
 
-            <div class="database-row">
-                <span>Versi Aplikasi:</span>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Unduh Backup Database (.SQL)
+                </button>
 
-                <strong>
-                    Petani Cerdas v2.2 (RPL SMKN 1 Kawali)
-                </strong>
+                <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Reset Seluruh Data Simulasi
+                </button>
             </div>
+        </section>
 
+        @else
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center space-y-3">
+            <h2 class="text-base font-bold text-slate-900">Halaman tidak ditemukan</h2>
+            <a href="?halaman=pengguna" class="inline-block text-xs font-bold text-[#0b9444] hover:underline">
+                &larr; Kembali ke Pengguna &amp; Langganan
+            </a>
+        </section>
+        @endif
+
+    </main>
+
+    <!-- Footer (Identik dengan Penyuluh & Petani) -->
+    <footer class="bg-white border-t border-slate-200/80 py-5 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>&copy; {{ date('Y') }} Petani Cerdas. Sistem Informasi Pertanian Presisi berbasis IoT.</p>
+            <div class="flex items-center gap-3">
+                <a href="?halaman=hardware" class="hover:text-slate-800 transition">Dokumentasi API</a>
+                <span>&bull;</span>
+                <a href="?halaman=log" class="hover:text-slate-800 transition">Bantuan</a>
+            </div>
         </div>
-
-        <div class="database-actions">
-
-            <button type="button" class="backup-button">
-                <span>⇩</span>
-                Unduh Backup Database (.SQL)
-            </button>
-
-            <button type="button" class="reset-button">
-                <span>⟳</span>
-                Reset Seluruh Data Simulasi
-            </button>
-
-        </div>
-
-    </section>
-
-</main>
-
-<footer class="footer">
-    <span>© 2026 Petani Cerdas. All Rights Reserved.</span>
-    <span>Dokumentasi API &nbsp; · &nbsp; Bantuan</span>
-</footer>
-
-@else
-
-<div style="padding:30px;font-family:Arial,sans-serif;">
-    <h2>Halaman tidak ditemukan</h2>
-    <a href="?halaman=pengguna">Kembali ke Pengguna & Langganan</a>
-</div>
-
-@endif
+    </footer>
 
 </body>
 </html>
