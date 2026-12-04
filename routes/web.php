@@ -6,10 +6,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// =========================================================
+// HALAMAN UTAMA (LANDING PAGE PUBLIK SEBELUM LOGIN)
+// =========================================================
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    return view('welcome');
+})->name('home');
 
+// =========================================================
+// AUTENTIKASI (LOGIN, REGISTER, LOGOUT)
+// =========================================================
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/register', [AuthController::class, 'register'])->name('register.process');
@@ -17,6 +23,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
 
+    // =========================================================
+    // GRUP ROUTE KHUSUS PETANI
+    // =========================================================
     Route::get('/petani/dashboard', function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
@@ -92,6 +101,9 @@ Route::middleware('auth')->group(function () {
         return app(PenyuluhDashboardController::class)->destroyRekomendasi($id);
     })->name('rekomendasi.destroy');
 
+    // =========================================================
+    // GRUP ROUTE KHUSUS ADMINISTRATOR
+    // =========================================================
     Route::get('/admin/dashboard', function () {
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
