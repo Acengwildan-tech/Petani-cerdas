@@ -787,7 +787,6 @@ tbody tr:last-child td {
                             <select class="package-select">
                                 <option>Gratis (Trial)</option>
                                 <option>Premium Basic</option>
-                                <option>Premium Pro</option>
                                 <option selected>Premium IoT</option>
                             </select>
                         </td>
