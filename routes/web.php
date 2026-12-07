@@ -54,6 +54,13 @@ Route::middleware('auth')->group(function () {
         return view('petani.laporan');
     })->name('petani.laporan');
 
+    Route::get('/petani/paket-langganan', function () {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return view('petani.paket');
+    })->name('petani.paket');
+
     // =========================================================
     // GRUP ROUTE KHUSUS PENYULUH PERTANIAN
     // =========================================================

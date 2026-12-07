@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- 1. Hero Banner (Hijau Cerah + Siluet Daun Sama Persis dengan Penyuluh & Dashboard) -->
+    <!-- 1. Hero Banner -->
     <div class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
         <!-- Siluet Daun di Sisi Kanan -->
         <svg class="pointer-events-none absolute right-6 -bottom-4 w-44 h-44 text-white/10" fill="currentColor" viewBox="0 0 24 24">
@@ -27,7 +27,7 @@
                 </h1>
 
                 <p class="text-sm text-emerald-50 leading-relaxed">
-                    Konfigurasi ambang batas kelembapan sensor FC-28, uji koneksi modul Wi-Fi ESP8266, serta kendalikan saklar relay dua jalur secara jarak jauh.
+                    Kendalikan saklar relay dua jalur secara jarak jauh, atur ambang batas sensor kelembapan FC-28, serta pantau grafik respons kelembapan tanah secara langsung.
                 </p>
             </div>
 
@@ -42,100 +42,7 @@
         </div>
     </div>
 
-    <!-- 2. Status Perangkat & Pengaturan Batas Kelembapan -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
-            <div>
-                <h2 class="text-base font-bold text-slate-900">Status Perangkat &amp; Sensor IoT</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Konfigurasi nilai batas kelembapan dan uji coba respons saklar relay.</p>
-            </div>
-            <button type="button" onclick="ujiPingPerangkat()" id="btn-ping" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0b9444] text-xs font-bold border border-emerald-200/70 transition cursor-pointer self-start sm:self-auto">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
-                </svg>
-                Uji Ping Perangkat
-            </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            
-            <!-- Kolom Kiri: Pengaturan Batas Kelembapan (Threshold) -->
-            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-5">
-                <div>
-                    <h3 class="text-sm font-bold text-slate-900">Pengaturan Batas Kelembapan (Threshold)</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Atur ambang batas otomatis untuk penyiraman air bersih (Jalur 1).</p>
-                </div>
-
-                <!-- Batas Bawah -->
-                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
-                    <div class="flex justify-between items-center text-xs">
-                        <label for="slider-bawah" class="font-semibold text-slate-700">Batas Bawah (Pompa Nyala Otomatis)</label>
-                        <span id="label-bawah" class="font-extrabold text-[#0b9444] text-sm">50%</span>
-                    </div>
-                    <input type="range" id="slider-bawah" min="20" max="65" value="50" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
-                    <div class="flex justify-between text-[11px] text-slate-400">
-                        <span>20% (Sangat Kering)</span>
-                        <span>65%</span>
-                    </div>
-                </div>
-
-                <!-- Batas Atas -->
-                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
-                    <div class="flex justify-between items-center text-xs">
-                        <label for="slider-atas" class="font-semibold text-slate-700">Batas Atas (Pompa Mati Otomatis)</label>
-                        <span id="label-atas" class="font-extrabold text-[#0b9444] text-sm">75%</span>
-                    </div>
-                    <input type="range" id="slider-atas" min="60" max="95" value="75" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
-                    <div class="flex justify-between text-[11px] text-slate-400">
-                        <span>60%</span>
-                        <span>95% (Basah)</span>
-                    </div>
-                </div>
-
-                <div class="pt-1 flex items-center justify-between gap-3">
-                    <span id="notif-threshold" class="text-xs font-semibold text-[#0b9444] hidden">✓ Konfigurasi tersimpan ke perangkat!</span>
-                    <button type="button" onclick="simpanThreshold()" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
-                        Simpan Batas Sensor
-                    </button>
-                </div>
-            </div>
-
-            <!-- Kolom Kanan: Uji Coba Ping Perangkat & Diagnostik Hardware -->
-            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div>
-                    <h3 class="text-sm font-bold text-slate-900">Diagnostik Perangkat Keras</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Status komponen fisik yang terpasang pada panel kontrol lahan.</p>
-                </div>
-
-                <div class="space-y-2.5">
-                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno + ESP8266</span>
-                        <span id="status-mcu" class="font-bold text-[#0b9444]">CONNECTED (192.168.1.105)</span>
-                    </div>
-
-                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Sensor Kelembapan Tanah</span>
-                        <span class="font-bold text-[#0b9444]">AKTIF (FC-28 Analog)</span>
-                    </div>
-
-                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Modul Relay 2-Channel (5V)</span>
-                        <span class="font-bold text-[#0b9444]">READY</span>
-                    </div>
-
-                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Catu Daya &amp; Step-Down LM2596</span>
-                        <span class="font-bold text-slate-800">DC 12V &rarr; 5.0V Stabil</span>
-                    </div>
-                </div>
-
-                <p id="ping-result" class="text-[11px] text-slate-500 text-right">Latensi terakhir: 24 ms &bull; Terakhir dicek baru saja</p>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- 3. Kendali Saklar Relay Dua Jalur (Uji Respons & Kontrol Langsung) -->
+    <!-- 2. Kendali Saklar Relay Dua Jalur (POSISI DI ATAS) -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
         <div class="mb-5 pb-4 border-b border-slate-100">
             <h2 class="text-base font-bold text-slate-900">Kendali Saklar Relay Dua Jalur</h2>
@@ -198,6 +105,141 @@
         </div>
     </div>
 
+    <!-- 3. Status Perangkat & Pengaturan Batas Kelembapan -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">Status Perangkat &amp; Sensor IoT</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Konfigurasi nilai batas kelembapan dan diagnostik modul mikrokontroler.</p>
+            </div>
+            <button type="button" onclick="ujiPingPerangkat()" id="btn-ping" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0b9444] text-xs font-bold border border-emerald-200/70 transition cursor-pointer self-start sm:self-auto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                </svg>
+                Uji Ping Perangkat
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Kolom Kiri: Pengaturan Batas Kelembapan (Threshold) -->
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">Pengaturan Batas Kelembapan (Threshold)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Atur ambang batas otomatis untuk penyiraman air bersih (Jalur 1).</p>
+                </div>
+
+                <!-- Batas Bawah -->
+                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
+                    <div class="flex justify-between items-center text-xs">
+                        <label for="slider-bawah" class="font-semibold text-slate-700">Batas Bawah (Pompa Nyala Otomatis)</label>
+                        <span id="label-bawah" class="font-extrabold text-[#0b9444] text-sm">50%</span>
+                    </div>
+                    <input type="range" id="slider-bawah" min="20" max="65" value="50" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                        <span>20% (Sangat Kering)</span>
+                        <span>65%</span>
+                    </div>
+                </div>
+
+                <!-- Batas Atas -->
+                <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
+                    <div class="flex justify-between items-center text-xs">
+                        <label for="slider-atas" class="font-semibold text-slate-700">Batas Atas (Pompa Mati Otomatis)</label>
+                        <span id="label-atas" class="font-extrabold text-[#0b9444] text-sm">75%</span>
+                    </div>
+                    <input type="range" id="slider-atas" min="60" max="95" value="75" oninput="updateThreshold()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                        <span>60%</span>
+                        <span>95% (Basah)</span>
+                    </div>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between gap-3">
+                    <span id="notif-threshold" class="text-xs font-semibold text-[#0b9444] hidden">✓ Konfigurasi tersimpan ke perangkat!</span>
+                    <button type="button" onclick="simpanThreshold()" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
+                        Simpan Batas Sensor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Diagnostik Perangkat Keras -->
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">Diagnostik Perangkat Keras</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Status komponen fisik yang terpasang pada panel kontrol lahan.</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno + ESP8266</span>
+                        <span id="status-mcu" class="font-bold text-[#0b9444]">CONNECTED (192.168.1.105)</span>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-700">Sensor Kelembapan Tanah</span>
+                        <span class="font-bold text-[#0b9444]">AKTIF (FC-28 Analog)</span>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-700">Modul Relay 2-Channel (5V)</span>
+                        <span class="font-bold text-[#0b9444]">READY</span>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
+                        <span class="font-medium text-slate-700">Catu Daya &amp; Step-Down LM2596</span>
+                        <span class="font-bold text-slate-800">DC 12V &rarr; 5.0V Stabil</span>
+                    </div>
+                </div>
+
+                <p id="ping-result" class="text-[11px] text-slate-500 text-right">Latensi terakhir: 24 ms &bull; Terakhir dicek baru saja</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 4. Grafik Monitoring Kelembapan & Aktivitas Pompa (TAMBAHAN DI BAGIAN BAWAH) -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">Grafik Monitoring Kelembapan &amp; Respons Pompa</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Visualisasi pembacaan sensor kelembapan tanah (%) terhadap ambang batas penyiraman.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+                <button type="button" onclick="gantiRentangGrafik('24jam')" id="btn-24jam" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0b9444] text-white transition cursor-pointer">
+                    24 Jam Terakhir
+                </button>
+                <button type="button" onclick="gantiRentangGrafik('7hari')" id="btn-7hari" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    7 Hari Terakhir
+                </button>
+            </div>
+        </div>
+
+        <!-- Ringkasan Statistik Singkat Grafik -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kelembapan Rata-Rata</span>
+                <p id="stat-rata" class="text-xl font-extrabold text-slate-900 mt-1">62.4%</p>
+                <span class="text-[11px] font-semibold text-[#0b9444]">Kondisi Ideal (50% &ndash; 75%)</span>
+            </div>
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Frekuensi Pompa Aktif</span>
+                <p id="stat-pompa" class="text-xl font-extrabold text-slate-900 mt-1">3 Kali Penyiraman</p>
+                <span class="text-[11px] text-slate-500">Jalur 1 (Air Bersih Otomatis)</span>
+            </div>
+            <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Penyemprotan Pestisida</span>
+                <p id="stat-pestisida" class="text-xl font-extrabold text-slate-900 mt-1">1 Kali Siklus</p>
+                <span class="text-[11px] text-amber-700 font-medium">Jalur 2 (Manual Terkendali)</span>
+            </div>
+        </div>
+
+        <!-- Canvas Grafik Chart.js -->
+        <div class="relative h-72 w-full">
+            <canvas id="grafikKelembapan"></canvas>
+        </div>
+    </div>
+
 </div>
 
 <!-- Modal Konfirmasi Keamanan Penyemprotan Pestisida -->
@@ -227,9 +269,142 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     let relay1Aktif = false;
     let relay2Aktif = false;
+    let chartInstance = null;
+
+    // Data Grafik
+    const dataGrafik = {
+        '24jam': {
+            labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', 'Sekarang'],
+            kelembapan: [68, 64, 48, 72, 65, 47, 74, 66, 62],
+            rata: '62.4%',
+            pompa: '3 Kali Penyiraman',
+            pestisida: '1 Kali Siklus'
+        },
+        '7hari': {
+            labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+            kelembapan: [61, 58, 65, 63, 59, 64, 62],
+            rata: '61.7%',
+            pompa: '18 Kali Penyiraman',
+            pestisida: '2 Kali Siklus'
+        }
+    };
+
+    function initGrafik(rentang = '24jam') {
+        const ctx = document.getElementById('grafikKelembapan').getContext('2d');
+        const dataset = dataGrafik[rentang];
+        const batasBawah = parseInt(document.getElementById('slider-bawah').value, 10);
+        const batasAtas = parseInt(document.getElementById('slider-atas').value, 10);
+
+        if (chartInstance) {
+            chartInstance.destroy();
+        }
+
+        chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dataset.labels,
+                datasets: [
+                    {
+                        label: 'Kelembapan Tanah (%)',
+                        data: dataset.kelembapan,
+                        borderColor: '#0b9444',
+                        backgroundColor: 'rgba(11, 148, 68, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: true,
+                        pointBackgroundColor: '#0b9444',
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    },
+                    {
+                        label: 'Batas Bawah (Pompa Nyala)',
+                        data: dataset.labels.map(() => batasBawah),
+                        borderColor: '#f59e0b',
+                        borderWidth: 1.5,
+                        borderDash: [6, 6],
+                        pointRadius: 0,
+                        fill: false
+                    },
+                    {
+                        label: 'Batas Atas (Pompa Mati)',
+                        data: dataset.labels.map(() => batasAtas),
+                        borderColor: '#3b82f6',
+                        borderWidth: 1.5,
+                        borderDash: [6, 6],
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8,
+                            font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        padding: 10,
+                        titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+                        bodyFont: { family: 'Plus Jakarta Sans', size: 11 }
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 20,
+                        max: 100,
+                        ticks: {
+                            callback: value => value + '%',
+                            font: { family: 'Plus Jakarta Sans', size: 11 },
+                            color: '#64748b'
+                        },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        ticks: {
+                            font: { family: 'Plus Jakarta Sans', size: 11 },
+                            color: '#64748b'
+                        },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
+    function gantiRentangGrafik(rentang) {
+        const btn24 = document.getElementById('btn-24jam');
+        const btn7 = document.getElementById('btn-7hari');
+
+        if (rentang === '24jam') {
+            btn24.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0b9444] text-white transition cursor-pointer';
+            btn7.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer';
+        } else {
+            btn7.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0b9444] text-white transition cursor-pointer';
+            btn24.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer';
+        }
+
+        const ds = dataGrafik[rentang];
+        document.getElementById('stat-rata').textContent = ds.rata;
+        document.getElementById('stat-pompa').textContent = ds.pompa;
+        document.getElementById('stat-pestisida').textContent = ds.pestisida;
+
+        initGrafik(rentang);
+    }
 
     function updateThreshold() {
         const bawahSlider = document.getElementById('slider-bawah');
@@ -251,6 +426,14 @@
         document.getElementById('label-bawah').textContent = bawah + '%';
         document.getElementById('label-atas').textContent = atas + '%';
         document.getElementById('desc-threshold').textContent = `Kanal 1 (Relay A) • Aktif otomatis di bawah ${bawah}% s/d ${atas}%`;
+
+        // Perbarui garis batas pada grafik secara real-time saat slider digeser
+        if (chartInstance) {
+            const len = chartInstance.data.labels.length;
+            chartInstance.data.datasets[1].data = Array(len).fill(bawah);
+            chartInstance.data.datasets[2].data = Array(len).fill(atas);
+            chartInstance.update('none');
+        }
     }
 
     function simpanThreshold() {
@@ -330,5 +513,8 @@
             btn.className = 'w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition shadow-2xs cursor-pointer';
         }
     }
+
+    // Inisialisasi grafik saat halaman dimuat
+    initGrafik('24jam');
 </script>
 @endpush
