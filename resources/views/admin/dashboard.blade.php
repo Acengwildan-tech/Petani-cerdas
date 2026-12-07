@@ -19,7 +19,7 @@ body {
     font-family: 'Inter', sans-serif;
     background: #f7f9fc;
     color: #26364b;
-    font-size: 12px;
+    font-size: 14px;
     min-height: 100vh;
 }
 
@@ -55,14 +55,14 @@ body {
 
 .brand-text h3 {
     color: #167d43;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 800;
 }
 
 .brand-text span {
     display: block;
     color: #8292a0;
-    font-size: 9px;
+    font-size: 11px;
     margin-top: 4px;
 }
 
@@ -75,9 +75,9 @@ body {
 .nav-menu a {
     text-decoration: none;
     color: #53647a;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
-    padding: 10px 13px;
+    padding: 11px 15px;
     border-radius: 20px;
     white-space: nowrap;
 }
@@ -93,6 +93,7 @@ body {
     font-weight: 700;
 }
 
+/* ADMIN */
 .admin {
     display: flex;
     align-items: center;
@@ -101,7 +102,7 @@ body {
 
 .notification {
     color: #8292a1;
-    font-size: 17px;
+    font-size: 19px;
 }
 
 .admin-avatar {
@@ -114,7 +115,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -125,34 +126,49 @@ body {
 }
 
 .admin-info strong {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .admin-info small {
-    font-size: 9px;
+    font-size: 11px;
     color: #8a98a8;
 }
 
+/* TOMBOL KELUAR */
 .logout {
     color: #ee6262;
     border: 1px solid #f3caca;
     border-radius: 5px;
-    padding: 8px 13px;
-    font-size: 10px;
+    padding: 9px 14px;
+    font-size: 12px;
     margin-left: 7px;
     background: white;
     cursor: pointer;
     font-family: inherit;
+    transition: 0.2s ease;
 }
 
 .logout:hover {
-    background: #fff0f0;
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #ef4444;
+}
+
+.logout:active {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+.logout:focus-visible {
+    outline: 2px solid #ef4444;
+    outline-offset: 3px;
 }
 
 /* CONTAINER */
 .container {
     width: calc(100% - 48px);
-    max-width: 1280px;
+    max-width: none;
     margin: 25px auto;
 }
 
@@ -180,21 +196,21 @@ body {
     display: inline-block;
     background: #08713a;
     border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 10px;
+    padding: 7px 13px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .hero h1 {
-    font-size: 28px;
+    font-size: 30px;
     margin: 13px 0 8px;
     font-weight: 800;
 }
 
 .hero p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
-    max-width: 650px;
+    max-width: 750px;
     color: #effff3;
 }
 
@@ -211,12 +227,12 @@ body {
 }
 
 .iot-status small {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 }
 
 .iot-status strong {
-    font-size: 10px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -230,7 +246,7 @@ body {
     background: #ffffff18;
 }
 
-/* KOTAK KONTEN UTAMA */
+/* KOTAK KONTEN */
 .content-box {
     width: 100%;
     max-width: none;
@@ -242,14 +258,14 @@ body {
 }
 
 .content-box h2 {
-    font-size: 16px;
+    font-size: 18px;
     color: #26364b;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 .description {
-    font-size: 11px;
+    font-size: 13px;
     color: #8492a2;
     line-height: 1.6;
     margin-bottom: 22px;
@@ -265,7 +281,7 @@ body {
 }
 
 .management-header p {
-    font-size: 11px;
+    font-size: 13px;
     color: #8492a2;
     line-height: 1.6;
 }
@@ -275,9 +291,9 @@ body {
     border-radius: 7px;
     background: #12a653;
     color: white;
-    padding: 11px 16px;
+    padding: 12px 17px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -307,7 +323,7 @@ th {
     text-align: left;
     padding: 0 18px;
     color: #8b9bad;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     border-top: 1px solid #f0f3f6;
     border-bottom: 1px solid #edf1f5;
@@ -318,7 +334,7 @@ td {
     padding: 10px 18px;
     border-bottom: 1px solid #f0f3f6;
     color: #34445a;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 tbody tr:last-child td {
@@ -332,12 +348,12 @@ tbody tr:last-child td {
 }
 
 .user strong {
-    font-size: 11px;
+    font-size: 13px;
     color: #29394e;
 }
 
 .user small {
-    font-size: 9px;
+    font-size: 11px;
     color: #91a1b2;
 }
 
@@ -346,10 +362,10 @@ tbody tr:last-child td {
     border-radius: 5px;
     padding: 8px;
     color: #34445a;
-    font-size: 10px;
+    font-size: 12px;
     background: white;
     font-family: inherit;
-    min-width: 130px;
+    min-width: 150px;
 }
 
 .status {
@@ -358,7 +374,7 @@ tbody tr:last-child td {
     color: #07964b;
     border-radius: 5px;
     padding: 5px 10px;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
 }
 
@@ -371,18 +387,18 @@ tbody tr:last-child td {
     background: transparent;
     color: #f04444;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 12px;
     cursor: pointer;
 }
 
 .internal {
     color: #91a0b1;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .main-account {
     color: #8393a5;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* HALAMAN HARDWARE */
@@ -392,7 +408,7 @@ tbody tr:last-child td {
 
 .form-group label {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     color: #34445a;
     font-weight: 600;
     margin-bottom: 8px;
@@ -405,7 +421,7 @@ tbody tr:last-child td {
     border-radius: 7px;
     padding: 0 13px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     color: #34445a;
     outline: none;
     background: white;
@@ -434,7 +450,7 @@ tbody tr:last-child td {
     background: #12a653;
     color: white;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -458,7 +474,7 @@ tbody tr:last-child td {
     justify-content: space-between;
     gap: 15px;
     padding: 9px 0;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .database-row + .database-row {
@@ -487,7 +503,7 @@ tbody tr:last-child td {
     border: none;
     border-radius: 8px;
     padding: 12px 18px;
-    font-size: 11px;
+    font-size: 13px;
     font-family: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -499,7 +515,7 @@ tbody tr:last-child td {
     border: 1px solid #fecaca;
     border-radius: 8px;
     padding: 12px 18px;
-    font-size: 11px;
+    font-size: 13px;
     font-family: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -508,14 +524,14 @@ tbody tr:last-child td {
 /* FOOTER */
 .footer {
     width: calc(100% - 48px);
-    max-width: 1280px;
+    max-width: none;
     margin: 195px auto 0;
     padding: 15px 0;
     border-top: 1px solid #e8eef4;
     display: flex;
     justify-content: space-between;
     color: #8b9bad;
-    font-size: 9px;
+    font-size: 11px;
 }
 
 /* RESPONSIVE */
@@ -534,7 +550,11 @@ tbody tr:last-child td {
     }
 
     .hero h1 {
-        font-size: 24px;
+        font-size: 26px;
+    }
+
+    .container {
+        width: calc(100% - 32px);
     }
 }
 
@@ -558,11 +578,11 @@ tbody tr:last-child td {
     }
 
     .hero h1 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .hero p {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .iot-status {
@@ -602,6 +622,7 @@ tbody tr:last-child td {
 <header class="navbar">
 
     <div class="brand">
+
         <img
             src="{{ asset('images/logo-petani-cerdas.png') }}"
             alt="Logo Petani Cerdas"
@@ -612,9 +633,11 @@ tbody tr:last-child td {
             <h3>PETANI CERDAS</h3>
             <span>Sistem Monitoring & Kontrol IoT</span>
         </div>
+
     </div>
 
     <nav class="nav-menu">
+
         <a href="?halaman=pengguna"
            class="{{ $halaman === 'pengguna' ? 'active' : '' }}">
             ♟ Pengguna & Langganan
@@ -629,9 +652,11 @@ tbody tr:last-child td {
            class="{{ $halaman === 'log' ? 'active' : '' }}">
             ☷ Log & Database
         </a>
+
     </nav>
 
     <div class="admin">
+
         <span class="notification">♧</span>
 
         <div class="admin-avatar">AS</div>
@@ -643,10 +668,12 @@ tbody tr:last-child td {
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
+
             <button type="submit" class="logout">
                 ⇥ Keluar
             </button>
         </form>
+
     </div>
 
 </header>
@@ -826,6 +853,7 @@ tbody tr:last-child td {
             @csrf
 
             <div class="form-group">
+
                 <label for="device_id">
                     ID Perangkat Mikrokontroler
                 </label>
@@ -837,9 +865,11 @@ tbody tr:last-child td {
                     value="IOT-MIL-001"
                     placeholder="Masukkan ID perangkat"
                 >
+
             </div>
 
             <div class="form-group">
+
                 <label for="ip_address">
                     Alamat IP Lokal Modul Wi-Fi (ESP8266)
                 </label>
@@ -851,11 +881,13 @@ tbody tr:last-child td {
                     value="192.168.1.105"
                     placeholder="Contoh: 192.168.1.105"
                 >
+
             </div>
 
             <div class="calibration">
 
                 <div class="form-group">
+
                     <label for="dry_value">
                         Kalibrasi Kering (%)
                     </label>
@@ -866,9 +898,11 @@ tbody tr:last-child td {
                         name="dry_value"
                         value="50"
                     >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="ideal_value">
                         Kalibrasi Ideal (%)
                     </label>
@@ -879,6 +913,7 @@ tbody tr:last-child td {
                         name="ideal_value"
                         value="75"
                     >
+
                 </div>
 
             </div>
@@ -907,19 +942,23 @@ tbody tr:last-child td {
         <div class="database-info">
 
             <div class="database-row">
+
                 <span>Status Basis Data:</span>
 
                 <strong class="connected">
                     Terhubung (LocalStorage Sync Aktif)
                 </strong>
+
             </div>
 
             <div class="database-row">
+
                 <span>Versi Aplikasi:</span>
 
                 <strong class="version">
                     Petani Cerdas v2.2 (RPL SMKN 1 Kawali)
                 </strong>
+
             </div>
 
         </div>
