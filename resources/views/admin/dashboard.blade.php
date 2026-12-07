@@ -19,24 +19,24 @@ body {
     font-family: 'Inter', sans-serif;
     background: #f7f9fc;
     color: #26364b;
-    font-size: 12px;
+    font-size: 14px;
     min-height: 100vh;
 }
 
 /* NAVBAR */
-
 .navbar {
     width: 100%;
-    height: 78px;
-    background: white;
+    min-height: 78px;
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 0 5%;
     border-bottom: 1px solid #edf1f5;
     gap: 15px;
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .brand {
@@ -49,26 +49,20 @@ body {
 .brand-logo {
     width: 44px;
     height: 44px;
-    background: #12a653;
-    color: white;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    font-weight: bold;
+    object-fit: contain;
 }
 
 .brand-text h3 {
     color: #167d43;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 800;
 }
 
 .brand-text span {
     display: block;
     color: #8292a0;
-    font-size: 9px;
+    font-size: 11px;
     margin-top: 4px;
 }
 
@@ -81,12 +75,11 @@ body {
 .nav-menu a {
     text-decoration: none;
     color: #53647a;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
-    padding: 10px 13px;
+    padding: 11px 15px;
     border-radius: 20px;
     white-space: nowrap;
-    transition: .2s;
 }
 
 .nav-menu a:hover {
@@ -100,30 +93,29 @@ body {
     font-weight: 700;
 }
 
+/* ADMIN */
 .admin {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex-shrink: 0;
 }
 
 .notification {
     color: #8292a1;
-    font-size: 17px;
-    margin-right: 5px;
+    font-size: 19px;
 }
 
 .admin-avatar {
     width: 36px;
     height: 36px;
-    background: #e4f9ec;
     border: 1px solid #14a653;
+    background: #e7f7ed;
     color: #14a653;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -134,44 +126,57 @@ body {
 }
 
 .admin-info strong {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 13px;
 }
 
 .admin-info small {
-    font-size: 9px;
+    font-size: 11px;
     color: #8a98a8;
 }
 
+/* TOMBOL KELUAR */
 .logout {
     color: #ee6262;
     border: 1px solid #f3caca;
     border-radius: 5px;
-    padding: 7px 11px;
-    font-size: 10px;
+    padding: 9px 14px;
+    font-size: 12px;
     margin-left: 7px;
     background: white;
     cursor: pointer;
     font-family: inherit;
+    transition: 0.2s ease;
 }
 
 .logout:hover {
-    background: #fff0f0;
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #ef4444;
+}
+
+.logout:active {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+.logout:focus-visible {
+    outline: 2px solid #ef4444;
+    outline-offset: 3px;
 }
 
 /* CONTAINER */
-
 .container {
     width: calc(100% - 48px);
-    max-width: 1280px;
+    max-width: none;
     margin: 25px auto;
 }
 
 /* HERO */
-
 .hero {
-    height: 198px;
-    background: linear-gradient(105deg, #087b39, #138b45, #168b48);
+    width: 100%;
+    min-height: 198px;
+    background: linear-gradient(105deg,#087b39,#138b45,#168b48);
     border-radius: 15px;
     color: white;
     padding: 30px 36px;
@@ -191,21 +196,21 @@ body {
     display: inline-block;
     background: #08713a;
     border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 10px;
+    padding: 7px 13px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .hero h1 {
-    font-size: 28px;
+    font-size: 30px;
     margin: 13px 0 8px;
     font-weight: 800;
 }
 
 .hero p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
-    max-width: 650px;
+    max-width: 750px;
     color: #effff3;
 }
 
@@ -222,12 +227,12 @@ body {
 }
 
 .iot-status small {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 }
 
 .iot-status strong {
-    font-size: 10px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -241,45 +246,42 @@ body {
     background: #ffffff18;
 }
 
-/* KOTAK KONTEN SEMUA HALAMAN */
-
-.management,
-.configuration,
-.database-card {
+/* KOTAK KONTEN */
+.content-box {
     width: 100%;
     max-width: none;
-    min-width: 0;
     margin-top: 28px;
     background: white;
     border: 1px solid #e8eef4;
     border-radius: 15px;
-    padding: 28px;
+    padding: 32px;
+}
+
+.content-box h2 {
+    font-size: 18px;
+    color: #26364b;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 13px;
+    color: #8492a2;
+    line-height: 1.6;
+    margin-bottom: 22px;
 }
 
 /* HALAMAN PENGGUNA */
-
-.management {
-    padding: 0;
-    overflow: hidden;
-}
-
 .management-header {
-    min-height: 90px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 28px;
-    gap: 12px;
-}
-
-.management-header h2 {
-    font-size: 16px;
-    margin-bottom: 8px;
-    color: #26364b;
+    gap: 15px;
+    margin-bottom: 22px;
 }
 
 .management-header p {
-    font-size: 11px;
+    font-size: 13px;
     color: #8492a2;
     line-height: 1.6;
 }
@@ -289,9 +291,9 @@ body {
     border-radius: 7px;
     background: #12a653;
     color: white;
-    padding: 11px 16px;
+    padding: 12px 17px;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -309,7 +311,7 @@ body {
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 700px;
+    min-width: 650px;
 }
 
 thead {
@@ -319,9 +321,9 @@ thead {
 th {
     height: 45px;
     text-align: left;
-    padding: 0 28px;
+    padding: 0 18px;
     color: #8b9bad;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     border-top: 1px solid #f0f3f6;
     border-bottom: 1px solid #edf1f5;
@@ -329,10 +331,10 @@ th {
 
 td {
     height: 65px;
-    padding: 10px 28px;
+    padding: 10px 18px;
     border-bottom: 1px solid #f0f3f6;
     color: #34445a;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 tbody tr:last-child td {
@@ -346,29 +348,24 @@ tbody tr:last-child td {
 }
 
 .user strong {
-    font-size: 11px;
+    font-size: 13px;
     color: #29394e;
 }
 
 .user small {
-    font-size: 9px;
+    font-size: 11px;
     color: #91a1b2;
 }
 
-select {
+.package-select {
     border: 1px solid #e4eaf0;
-    border-radius: 6px;
-    padding: 8px 10px;
+    border-radius: 5px;
+    padding: 8px;
     color: #34445a;
-    font-size: 10px;
+    font-size: 12px;
     background: white;
     font-family: inherit;
-    cursor: pointer;
-}
-
-.internal {
-    color: #91a0b1;
-    font-size: 10px;
+    min-width: 150px;
 }
 
 .status {
@@ -376,8 +373,8 @@ select {
     background: #d8f8e6;
     color: #07964b;
     border-radius: 5px;
-    padding: 5px 9px;
-    font-size: 9px;
+    padding: 5px 10px;
+    font-size: 11px;
     font-weight: 600;
 }
 
@@ -390,44 +387,28 @@ select {
     background: transparent;
     color: #f04444;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 12px;
     cursor: pointer;
+}
+
+.internal {
+    color: #91a0b1;
+    font-size: 12px;
 }
 
 .main-account {
     color: #8393a5;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* HALAMAN HARDWARE */
-
-.configuration h2,
-.database-card h2 {
-    font-size: 16px;
-    color: #26364b;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.configuration-description,
-.database-description {
-    font-size: 11px;
-    color: #8492a2;
-    line-height: 1.6;
-    margin-bottom: 22px;
-}
-
-.configuration form {
-    width: 100%;
-}
-
 .form-group {
     margin-bottom: 18px;
 }
 
 .form-group label {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     color: #34445a;
     font-weight: 600;
     margin-bottom: 8px;
@@ -440,11 +421,10 @@ select {
     border-radius: 7px;
     padding: 0 13px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     color: #34445a;
     outline: none;
     background: white;
-    transition: .2s;
 }
 
 .form-group input:focus {
@@ -470,10 +450,9 @@ select {
     background: #12a653;
     color: white;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: .2s;
 }
 
 .save-button:hover {
@@ -481,99 +460,81 @@ select {
 }
 
 /* HALAMAN LOG DATABASE */
-
-.database-card {
-    padding: 32px;
-}
-
-.database-description {
-    margin-bottom: 22px;
-}
-
 .database-info {
-    width: 100%;
-    background: #f7f9fc;
-    border: 1px solid #e3eaf2;
+    background: #f8fafc;
+    border: 1px solid #e1eaf2;
     border-radius: 10px;
-    padding: 8px 16px;
+    padding: 16px;
     margin-bottom: 20px;
 }
 
-.info-row {
-    min-height: 43px;
+.database-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    border-bottom: 1px solid #e5ebf1;
-    font-size: 11px;
+    padding: 9px 0;
+    font-size: 13px;
 }
 
-.info-row:last-child {
-    border-bottom: none;
+.database-row + .database-row {
+    border-top: 1px solid #e5ebf1;
 }
 
-.info-row span {
-    color: #718198;
-}
-
-.info-row strong {
-    color: #26364b;
-    font-size: 11px;
-    text-align: right;
-}
-
-.info-row .connected {
+.connected {
     color: #07964b;
+    font-weight: 700;
+}
+
+.version {
+    color: #26364b;
+    font-weight: 600;
 }
 
 .database-actions {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
 }
 
 .backup-button {
-    border: none;
-    border-radius: 7px;
     background: #12a653;
     color: white;
-    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
     font-family: inherit;
-    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
 }
 
 .reset-button {
-    border: 1px solid #ffcaca;
-    border-radius: 7px;
     background: #fff3f3;
-    color: #ed4242;
-    padding: 10px 17px;
+    color: #ef4444;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
     font-family: inherit;
-    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
 }
 
 /* FOOTER */
-
 .footer {
     width: calc(100% - 48px);
-    max-width: 1280px;
-    margin: 28px auto 0;
+    max-width: none;
+    margin: 195px auto 0;
     padding: 15px 0;
     border-top: 1px solid #e8eef4;
     display: flex;
     justify-content: space-between;
     color: #8b9bad;
-    font-size: 9px;
+    font-size: 11px;
 }
 
 /* RESPONSIVE */
-
 @media (max-width: 900px) {
     .navbar {
         flex-wrap: wrap;
@@ -588,9 +549,12 @@ select {
         overflow-x: auto;
     }
 
-    .hero {
-        height: auto;
-        min-height: 198px;
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        width: calc(100% - 32px);
     }
 }
 
@@ -614,24 +578,18 @@ select {
     }
 
     .hero h1 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .hero p {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .iot-status {
         width: 100%;
     }
 
-    .management-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .configuration,
-    .database-card {
+    .content-box {
         padding: 20px;
     }
 
@@ -640,20 +598,15 @@ select {
         gap: 0;
     }
 
-    .info-row {
+    .management-header {
         align-items: flex-start;
         flex-direction: column;
-        justify-content: center;
-        padding: 10px 0;
-    }
-
-    .info-row strong {
-        text-align: left;
     }
 
     .footer {
         flex-direction: column;
         gap: 9px;
+        margin-top: 70px;
     }
 }
 </style>
@@ -662,23 +615,29 @@ select {
 <body>
 
 @php
-$halaman = request('halaman', 'pengguna');
+    $halaman = request('halaman', 'pengguna');
 @endphp
 
 <!-- NAVBAR -->
-
 <header class="navbar">
 
     <div class="brand">
-        <div class="brand-logo">🌿</div>
+
+        <img
+            src="{{ asset('images/logo-petani-cerdas.png') }}"
+            alt="Logo Petani Cerdas"
+            class="brand-logo"
+        >
 
         <div class="brand-text">
             <h3>PETANI CERDAS</h3>
             <span>Sistem Monitoring & Kontrol IoT</span>
         </div>
+
     </div>
 
     <nav class="nav-menu">
+
         <a href="?halaman=pengguna"
            class="{{ $halaman === 'pengguna' ? 'active' : '' }}">
             ♟ Pengguna & Langganan
@@ -691,11 +650,13 @@ $halaman = request('halaman', 'pengguna');
 
         <a href="?halaman=log"
            class="{{ $halaman === 'log' ? 'active' : '' }}">
-            ▤ Log & Database
+            ☷ Log & Database
         </a>
+
     </nav>
 
     <div class="admin">
+
         <span class="notification">♧</span>
 
         <div class="admin-avatar">AS</div>
@@ -707,18 +668,21 @@ $halaman = request('halaman', 'pengguna');
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
+
             <button type="submit" class="logout">
                 ⇥ Keluar
             </button>
         </form>
+
     </div>
 
 </header>
 
+
+<!-- KONTEN UTAMA -->
 <main class="container">
 
-    <!-- HERO SEMUA HALAMAN -->
-
+    <!-- HERO -->
     <section class="hero">
 
         <div class="hero-content">
@@ -747,10 +711,9 @@ $halaman = request('halaman', 'pengguna');
 
 
     <!-- HALAMAN 1: PENGGUNA -->
-
     @if($halaman === 'pengguna')
 
-    <section class="management">
+    <section class="content-box">
 
         <div class="management-header">
 
@@ -821,10 +784,9 @@ $halaman = request('halaman', 'pengguna');
                         <td>Petani Mandiri</td>
 
                         <td>
-                            <select name="paket_budi">
+                            <select class="package-select">
                                 <option>Gratis (Trial)</option>
                                 <option>Premium Basic</option>
-                                <option>Premium Pro</option>
                                 <option selected>Premium IoT</option>
                             </select>
                         </td>
@@ -875,14 +837,13 @@ $halaman = request('halaman', 'pengguna');
 
 
     <!-- HALAMAN 2: HARDWARE -->
-
     @elseif($halaman === 'hardware')
 
-    <section class="configuration">
+    <section class="content-box">
 
         <h2>Konfigurasi Perangkat & Kalibrasi Sensor IoT</h2>
 
-        <p class="configuration-description">
+        <p class="description">
             Registrasi ID perangkat Arduino Uno + ESP8266 dan
             kalibrasi batas nilai sensor FC-28.
         </p>
@@ -891,6 +852,7 @@ $halaman = request('halaman', 'pengguna');
             @csrf
 
             <div class="form-group">
+
                 <label for="device_id">
                     ID Perangkat Mikrokontroler
                 </label>
@@ -900,10 +862,13 @@ $halaman = request('halaman', 'pengguna');
                     id="device_id"
                     name="device_id"
                     value="IOT-MIL-001"
-                    placeholder="Masukkan ID perangkat">
+                    placeholder="Masukkan ID perangkat"
+                >
+
             </div>
 
             <div class="form-group">
+
                 <label for="ip_address">
                     Alamat IP Lokal Modul Wi-Fi (ESP8266)
                 </label>
@@ -913,12 +878,15 @@ $halaman = request('halaman', 'pengguna');
                     id="ip_address"
                     name="ip_address"
                     value="192.168.1.105"
-                    placeholder="Contoh: 192.168.1.105">
+                    placeholder="Contoh: 192.168.1.105"
+                >
+
             </div>
 
             <div class="calibration">
 
                 <div class="form-group">
+
                     <label for="dry_value">
                         Kalibrasi Kering (%)
                     </label>
@@ -928,10 +896,12 @@ $halaman = request('halaman', 'pengguna');
                         id="dry_value"
                         name="dry_value"
                         value="50"
-                        placeholder="50">
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="ideal_value">
                         Kalibrasi Ideal (%)
                     </label>
@@ -941,7 +911,8 @@ $halaman = request('halaman', 'pengguna');
                         id="ideal_value"
                         name="ideal_value"
                         value="75"
-                        placeholder="75">
+                    >
+
                 </div>
 
             </div>
@@ -955,57 +926,54 @@ $halaman = request('halaman', 'pengguna');
     </section>
 
 
-    <!-- HALAMAN 3: LOG DAN DATABASE -->
-
+    <!-- HALAMAN 3: LOG DATABASE -->
     @elseif($halaman === 'log')
 
-    <section class="database-card">
+    <section class="content-box">
 
         <h2>Pemeliharaan Basis Data & Log Sistem</h2>
 
-        <p class="database-description">
+        <p class="description">
             Cadangkan seluruh data pendataan petani, log sensor,
             dan reset data simulasi sistem.
         </p>
 
         <div class="database-info">
 
-            <div class="info-row">
+            <div class="database-row">
+
                 <span>Status Basis Data:</span>
 
                 <strong class="connected">
                     Terhubung (LocalStorage Sync Aktif)
                 </strong>
+
             </div>
 
-            <div class="info-row">
+            <div class="database-row">
+
                 <span>Versi Aplikasi:</span>
 
-                <strong>
+                <strong class="version">
                     Petani Cerdas v2.2 (RPL SMKN 1 Kawali)
                 </strong>
+
             </div>
 
         </div>
 
         <div class="database-actions">
 
-            <button
-                type="button"
-                class="backup-button"
-                onclick="alert('Fitur backup database perlu dihubungkan ke proses Laravel.')">
-
+            <button type="button" class="backup-button">
                 ↓ &nbsp; Unduh Backup Database (.SQL)
-
             </button>
 
             <button
                 type="button"
                 class="reset-button"
-                onclick="if(confirm('Apakah kamu yakin ingin mereset seluruh data simulasi?')) alert('Fitur reset perlu dihubungkan ke proses Laravel.')">
-
+                onclick="alert('Fitur reset belum dihubungkan ke database.')"
+            >
                 ↻ &nbsp; Reset Seluruh Data Simulasi
-
             </button>
 
         </div>
@@ -1016,8 +984,8 @@ $halaman = request('halaman', 'pengguna');
 
 </main>
 
-<!-- FOOTER -->
 
+<!-- FOOTER -->
 <footer class="footer">
 
     <span>
