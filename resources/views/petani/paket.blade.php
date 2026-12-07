@@ -70,7 +70,7 @@
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-500">
-                Mulai dari peningkatan laporan hingga pemantauan IoT dengan dukungan layanan tambahan.
+                Mulai dari peningkatan laporan hingga pemantauan IoT dan paket perangkat lengkap sekali bayar. Setiap paket mencakup seluruh fitur paket di bawahnya.
             </p>
 
             <div class="pt-1">
@@ -132,7 +132,7 @@
                 </div>
             </div>
 
-            <!-- Paket 2: Premium Pro (Paling Direkomendasikan - Warna Kuning) -->
+            <!-- Paket 2: Premium IoT (Paling Direkomendasikan - Warna Kuning) -->
             <div class="relative rounded-2xl border-2 border-amber-400 bg-amber-50/20 p-6 flex flex-col justify-between shadow-md">
                 <!-- Badge Rekomendasi Atas (Kuning) -->
                 <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
@@ -142,13 +142,13 @@
                 </div>
 
                 <div class="pt-1">
-                    <h3 class="text-sm font-bold text-slate-900">Premium Pro</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Premium IoT</h3>
                     <div class="mt-2 flex items-baseline gap-1">
-                        <span class="text-2xl sm:text-3xl font-extrabold text-amber-600">Rp99.000</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-amber-600">Rp199.000</span>
                         <span class="text-xs text-slate-400 font-medium">/ bulan</span>
                     </div>
                     <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Untuk petani aktif dan kelompok tani yang membutuhkan analisis serta riwayat data lebih panjang.
+                        Untuk petani aktif dan kelompok tani yang ingin analisis, riwayat data lebih panjang, dan pemantauan sensor IoT terintegrasi.
                     </p>
 
                     <hr class="my-5 border-amber-200/70">
@@ -178,30 +178,50 @@
                             <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
                             <span>Prioritas bantuan teknis</span>
                         </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
+                            <span>Dashboard pemantauan sensor IoT</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
+                            <span>Riwayat pembacaan sensor</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
+                            <span>Informasi kelembapan tanah dan status perangkat</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
+                            <span>Laporan pemantauan berkala</span>
+                        </li>
                     </ul>
+
+                    <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+                        Perangkat IoT tidak termasuk langganan (sudah termasuk di Paket Lengkap IoT).
+                    </p>
                 </div>
 
                 <div class="mt-7 space-y-2.5">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20Pro%20(Rp99.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20IoT%20(Rp199.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                         Pesan via WhatsApp
                     </a>
-                    <button type="button" onclick="simulasiAktifkan('Premium Pro')" class="w-full py-2 px-4 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/80 text-amber-900 text-[11px] font-bold transition cursor-pointer">
-                        Simulasi Aktifkan Paket Pro
+                    <button type="button" onclick="simulasiAktifkan('Premium IoT')" class="w-full py-2 px-4 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/80 text-amber-900 text-[11px] font-bold transition cursor-pointer">
+                        Simulasi Aktifkan Paket Premium IoT
                     </button>
                 </div>
             </div>
 
-            <!-- Paket 3: Premium IoT -->
+            <!-- Paket 3: Paket Lengkap IoT -->
             <div class="rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between shadow-2xs hover:border-emerald-300 transition">
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Premium IoT</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Paket Lengkap IoT</h3>
                     <div class="mt-2 flex items-baseline gap-1">
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">Rp199.000</span>
-                        <span class="text-xs text-slate-400 font-medium">/ bulan</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">Rp2.350.000</span>
                     </div>
+                    <span class="block text-[11px] font-semibold text-slate-400 mt-0.5">sekali bayar</span>
                     <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                        Untuk pengguna yang ingin memaksimalkan pemantauan sensor IoT terintegrasi.
+                        Untuk yang belum punya perangkat: sudah termasuk perangkat IoT, pemasangan, dan seluruh fitur website.
                     </p>
 
                     <hr class="my-5 border-slate-100">
@@ -209,38 +229,26 @@
                     <ul class="space-y-3 text-xs text-slate-700">
                         <li class="flex items-start gap-2.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Seluruh fitur Premium Pro</span>
+                            <span>Perangkat IoT lengkap (Arduino Uno, ESP8266, sensor FC-28, relay 2-channel, dua pompa, adaptor 12V, step-down LM2596)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Dashboard pemantauan sensor IoT</span>
+                            <span>Pemasangan dan konfigurasi IoT</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Riwayat pembacaan sensor</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Informasi kelembapan tanah</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Informasi status perangkat</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Laporan pemantauan berkala</span>
+                            <span>Seluruh fitur website, dasar maupun Premium IoT</span>
                         </li>
                     </ul>
                 </div>
 
                 <div class="mt-7 space-y-2.5">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20IoT%20(Rp199.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20Paket%20Lengkap%20IoT%20(Rp2.350.000%20sekali%20bayar)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                         Pesan via WhatsApp
                     </a>
-                    <button type="button" onclick="simulasiAktifkan('Premium IoT')" class="w-full py-2 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 text-[11px] font-semibold transition cursor-pointer">
-                        Simulasi Aktifkan Paket IoT
+                    <button type="button" onclick="simulasiAktifkan('Paket Lengkap IoT')" class="w-full py-2 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 text-[11px] font-semibold transition cursor-pointer">
+                        Simulasi Aktifkan Paket Lengkap
                     </button>
                 </div>
             </div>
@@ -381,3 +389,4 @@
     }
 </script>
 @endpush
+```[cite: 4]
