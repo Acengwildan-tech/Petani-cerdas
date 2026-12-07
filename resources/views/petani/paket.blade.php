@@ -389,4 +389,3 @@
     }
 </script>
 @endpush
-```[cite: 4]
