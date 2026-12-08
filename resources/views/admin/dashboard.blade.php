@@ -134,30 +134,34 @@ body {
     color: #8a98a8;
 }
 
-/* TOMBOL KELUAR */
+/* TOMBOL KELUAR - SAMA SEPERTI PENYULUH */
 .logout {
-    color: #ee6262;
-    border: 1px solid #f3caca;
-    border-radius: 5px;
-    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
     font-size: 12px;
-    margin-left: 7px;
-    background: white;
-    cursor: pointer;
+    font-weight: 600;
     font-family: inherit;
+    cursor: pointer;
     transition: 0.2s ease;
+    margin-left: 7px;
 }
 
 .logout:hover {
-    background: #fee2e2;
-    color: #dc2626;
-    border-color: #ef4444;
-}
-
-.logout:active {
     background: #dc2626;
     color: white;
     border-color: #dc2626;
+}
+
+.logout:active {
+    background: #b91c1c;
+    color: white;
+    border-color: #b91c1c;
 }
 
 .logout:focus-visible {
@@ -670,7 +674,14 @@ tbody tr:last-child td {
             @csrf
 
             <button type="submit" class="logout">
-                ⇥ Keluar
+                <svg width="14" height="14" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                Keluar
             </button>
         </form>
 
