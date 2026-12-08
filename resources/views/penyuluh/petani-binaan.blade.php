@@ -51,13 +51,46 @@
         'estimasi_panen' => '25 Mei 2026',
       ],
     ];
+
+    $totalBlok = count($daftarLahan);
+    $blokKering = collect($daftarLahan)->where('kelembapan', '<', 50)->count();
   @endphp
+
+  <!-- HERO BANNER HIJAU (Khusus Halaman Petani Binaan) -->
+  <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F8A3C] to-[#16A34A] text-white p-6 sm:p-8 shadow-sm">
+    <svg class="hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 text-white/10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+    </svg>
+
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Direktori Kelompok Tani Binaan
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Daftar Lahan & Petani Binaan 🌱</h1>
+        <p class="text-sm text-emerald-50 leading-relaxed">
+          Pantau perkembangan fase tanam, status kelembapan tanah real-time dari sensor FC-28, serta berikan catatan rekomendasi perawatan langsung ke petani.
+        </p>
+      </div>
+
+      <div class="self-start md:self-center bg-white/10 border border-white/20 rounded-xl px-4 py-3 shrink-0">
+        <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Rekap Lahan Binaan</p>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="w-2.5 h-2.5 rounded-full {{ $blokKering > 0 ? 'bg-amber-300' : 'bg-emerald-300' }} animate-pulse"></span>
+          <span class="text-sm font-semibold">{{ $totalBlok }} Blok ({{ $blokKering }} Perlu Air)</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TABEL PEMANTAUAN LAHAN & KOMODITAS BINAAN -->
   <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
       <div>
-        <h1 class="text-lg font-bold text-slate-900">Pemantauan Lahan & Komoditas Petani Binaan</h1>
+        <h2 class="text-lg font-bold text-slate-900">Pemantauan Lahan & Komoditas Petani Binaan</h2>
         <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi data tanam, kelembapan sensor FC-28, serta status fase pertumbuhan lahan binaan.</p>
       </div>
       <div class="flex items-center gap-2">

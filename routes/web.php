@@ -115,7 +115,28 @@ Route::middleware('auth')->group(function () {
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
         }
-        return view('admin.dashboard');
+        return view('admin.pengguna');
     })->name('admin.dashboard');
+
+    Route::get('/admin/pengguna', function () {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
+        }
+        return view('admin.pengguna');
+    })->name('admin.pengguna');
+
+    Route::get('/admin/hardware', function () {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
+        }
+        return view('admin.hardware');
+    })->name('admin.hardware');
+
+    Route::get('/admin/log', function () {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
+        }
+        return view('admin.log');
+    })->name('admin.log');
 
 });
