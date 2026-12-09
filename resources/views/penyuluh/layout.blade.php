@@ -128,7 +128,25 @@
         @if (session('success'))
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
                 <span>{{ session('success') }}</span>
-                <button onclick="this.parentElement.remove()" class="font-bold text-emerald-700 cursor-pointer">×</button>
+                <button type="button" onclick="this.parentElement.remove()" class="font-bold text-emerald-700 cursor-pointer">×</button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-center justify-between">
+                <span>{{ session('error') }}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="font-bold text-red-700 cursor-pointer">×</button>
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-start justify-between gap-3">
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" onclick="this.parentElement.remove()" class="font-bold text-red-700 cursor-pointer">×</button>
             </div>
         @endif
 

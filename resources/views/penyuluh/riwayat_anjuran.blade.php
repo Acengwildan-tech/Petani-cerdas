@@ -4,27 +4,29 @@
 
 @section('content')
   @php
-    $daftarRekomendasi = $rekomendasiList ?? [
-      [
-        'id' => 1,
-        'target' => 'Budi Santoso (Blok A - Cabai Merah)',
-        'waktu' => 'Hari ini, 08:30',
-        'kategori' => 'Anjuran Dosis Pemupukan',
-        'pesan' => 'Kelembapan tanah sempat turun ke 45%. Pastikan penyiraman otomatis mencapai 70% terlebih dahulu sebelum aplikasi pupuk NPK 16-16-16 dengan dosis 10 gram/tanaman pada jadwal 25 Maret.',
-      ],
-      [
-        'id' => 2,
-        'target' => 'Budi Santoso (Blok B - Tomat)',
-        'waktu' => 'Kemarin',
-        'kategori' => 'Saran Penanganan Hama & Pestisida',
-        'pesan' => 'Tanaman sudah masuk fase berbuah. Lakukan penyemprotan pestisida organik melalui Jalur 2 (Manual) pada sore hari dan pastikan area lahan steril dari warga sebelum menekan saklar.',
-      ],
+    $daftarRekomendasi = $rekomendasiList ?? [];
+    $daftarTarget = $targetOptions ?? [
+      'Budi Santoso (Blok A - Cabai Merah)',
+      'Budi Santoso (Blok B - Tomat)',
+      'Dedi Supriadi (Blok C - Cabai Rawit)',
+    ];
+    $daftarKategori = $kategoriOptions ?? [
+      'Anjuran Dosis Pemupukan',
+      'Saran Penanganan Hama & Pestisida',
+      'Evaluasi Kelembapan & Penyiraman',
     ];
 
     $defaultTarget = request('petani')
-      ? request('petani') . ' (' . request('lahan') . ')'
-      : 'Budi Santoso (Blok A - Cabai Merah)';
+      ? request('petani') . (request('lahan') ? ' (' . request('lahan') . ')' : '')
+      : ($daftarTarget[0] ?? 'Budi Santoso (Blok A - Cabai Merah)');
 
+    if ($defaultTarget && ! in_array($defaultTarget, $daftarTarget, true)) {
+      array_unshift($daftarTarget, $defaultTarget);
+    }
+
+    $selectedTarget = old('target', $defaultTarget);
+    $selectedKategori = old('kategori', $daftarKategori[0] ?? 'Anjuran Dosis Pemupukan');
+    $openCreateOnLoad = request()->filled('petani') || request()->boolean('buat') || $errors->any();
     $totalAnjuran = count($daftarRekomendasi);
   @endphp
 
@@ -42,7 +44,7 @@
           </svg>
           Arsip Rekomendasi & Pendampingan Lapangan
         </span>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Riwayat Anjuran Penyuluh 📋</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Catatan &amp; Riwayat Anjuran Penyuluh 📋</h1>
         <p class="text-sm text-emerald-50 leading-relaxed">
           Kelola catatan anjuran dosis pemupukan, penanganan hama, dan evaluasi kelembapan lahan yang telah dikirimkan kepada petani binaan.
         </p>
@@ -70,27 +72,45 @@
         onclick="bukaModalTambah()"
         class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-2xs shrink-0 cursor-pointer"
       >
-        + Buat Anjuran Baru
+        + Buat Catatan Baru
       </button>
     </div>
 
     <div id="listRekomendasi" class="grid grid-cols-1 md:grid-cols-2 gap-4">
       @forelse ($daftarRekomendasi as $rek)
+        @php
+          $sudahDiterapkan = (bool) ($rek['sudah_diterapkan'] ?? false);
+        @endphp
         <div id="card-rek-{{ $rek['id'] }}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
           <div>
-            <div class="flex items-center justify-between text-xs mb-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
               <span class="font-semibold text-emerald-700 rek-target">Untuk: {{ $rek['target'] }}</span>
-              <span class="text-slate-400">{{ $rek['waktu'] }}</span>
+              <span class="text-slate-400 shrink-0">{{ $rek['waktu'] }}</span>
             </div>
-            <p class="text-xs font-semibold text-slate-800 mb-1 rek-kategori">{{ $rek['kategori'] }}</p>
-            <p class="text-xs text-slate-600 leading-relaxed rek-pesan">{{ $rek['pesan'] }}</p>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <p class="text-xs font-semibold text-slate-800 rek-kategori">{{ $rek['kategori'] }}</p>
+              @if ($sudahDiterapkan)
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">
+                  &#10003; Sudah Diterapkan
+                </span>
+              @else
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-semibold">
+                  Menunggu Diterapkan
+                </span>
+              @endif
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line rek-pesan">{{ $rek['pesan'] }}</p>
           </div>
 
           <!-- AKSI CRUD (EDIT & HAPUS) PER ITEM ANJURAN -->
           <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-end gap-2">
             <button
               type="button"
-              onclick="bukaModalEdit('{{ $rek['id'] }}', '{{ addslashes($rek['target']) }}', '{{ addslashes($rek['kategori']) }}', '{{ addslashes($rek['pesan']) }}')"
+              data-id="{{ $rek['id'] }}"
+              data-target="{{ $rek['target'] }}"
+              data-kategori="{{ $rek['kategori'] }}"
+              data-pesan="{{ $rek['pesan'] }}"
+              onclick="bukaModalEdit(this)"
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-semibold transition cursor-pointer"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -101,8 +121,8 @@
 
             <form
               method="POST"
-              action="{{ Route::has('rekomendasi.destroy') ? route('rekomendasi.destroy', $rek['id']) : '#' }}"
-              onsubmit="return hapusAnjuran(event, '{{ $rek['id'] }}')"
+              action="{{ route('rekomendasi.destroy', $rek['id']) }}"
+              onsubmit="return confirm('Yakin ingin menghapus catatan anjuran ini?')"
               class="inline"
             >
               @csrf
@@ -121,48 +141,52 @@
         </div>
       @empty
         <div id="emptyState" class="col-span-full text-center py-8 text-xs text-slate-400">
-          Belum ada riwayat anjuran yang dikirim. Klik "+ Buat Anjuran Baru" atau "+ Beri Catatan" pada halaman Petani Binaan untuk menambahkan.
+          Belum ada catatan anjuran yang dikirim. Klik "+ Buat Catatan Baru" atau "+ Beri Catatan" pada halaman Petani Binaan untuk menambahkan.
         </div>
       @endforelse
     </div>
   </section>
 
   <!-- MODAL CREATE & EDIT ANJURAN -->
-  <div id="modalRekomendasi" class="{{ request('petani') ? 'flex' : 'hidden' }} fixed inset-0 z-50 items-center justify-center bg-slate-900/50 p-4">
+  <div id="modalRekomendasi" class="{{ $openCreateOnLoad ? 'flex' : 'hidden' }} fixed inset-0 z-50 items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
         <h3 id="modalTitle" class="text-base font-bold text-slate-900">
-          {{ request('petani') ? 'Kirim Catatan & Anjuran Baru' : 'Edit Riwayat Anjuran' }}
+          Kirim Catatan &amp; Anjuran Baru
         </h3>
         <button type="button" onclick="tutupModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold cursor-pointer">×</button>
       </div>
 
-      <form id="formRekomendasi" method="POST" action="{{ Route::has('rekomendasi.store') ? route('rekomendasi.store') : '#' }}" class="space-y-4">
+      <form id="formRekomendasi" method="POST" action="{{ route('rekomendasi.store') }}" class="space-y-4">
         @csrf
         <input type="hidden" id="formMethod" name="_method" value="POST">
         <input type="hidden" id="editId" value="">
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Petani & Lahan Tujuan</label>
+          <label for="inputTarget" class="block text-xs font-semibold text-slate-700 mb-1">Petani &amp; Lahan Tujuan</label>
           <select id="inputTarget" name="target" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500">
-            <option value="Budi Santoso (Blok A - Cabai Merah)" {{ $defaultTarget === 'Budi Santoso (Blok A - Cabai Merah)' ? 'selected' : '' }}>Budi Santoso (Blok A - Cabai Merah)</option>
-            <option value="Budi Santoso (Blok B - Tomat)" {{ $defaultTarget === 'Budi Santoso (Blok B - Tomat)' ? 'selected' : '' }}>Budi Santoso (Blok B - Tomat)</option>
-            <option value="Dedi Supriadi (Blok C - Cabai Rawit)" {{ $defaultTarget === 'Dedi Supriadi (Blok C - Cabai Rawit)' ? 'selected' : '' }}>Dedi Supriadi (Blok C - Cabai Rawit)</option>
+            @foreach ($daftarTarget as $targetOption)
+              <option value="{{ $targetOption }}" {{ $selectedTarget === $targetOption ? 'selected' : '' }}>
+                {{ $targetOption }}
+              </option>
+            @endforeach
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Anjuran</label>
+          <label for="inputKategori" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Anjuran</label>
           <select id="inputKategori" name="kategori" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500">
-            <option value="Anjuran Dosis Pemupukan">Anjuran Dosis Pemupukan</option>
-            <option value="Saran Penanganan Hama & Pestisida">Saran Penanganan Hama & Pestisida</option>
-            <option value="Evaluasi Kelembapan & Penyiraman">Evaluasi Kelembapan & Penyiraman</option>
+            @foreach ($daftarKategori as $kategoriOption)
+              <option value="{{ $kategoriOption }}" {{ $selectedKategori === $kategoriOption ? 'selected' : '' }}>
+                {{ $kategoriOption }}
+              </option>
+            @endforeach
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Catatan / Dosis Perawatan</label>
-          <textarea id="inputPesan" name="pesan" rows="4" required placeholder="Tuliskan rekomendasi dosis pupuk, saran penyiraman, atau penanganan hama..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500"></textarea>
+          <label for="inputPesan" class="block text-xs font-semibold text-slate-700 mb-1">Isi Catatan / Dosis Perawatan</label>
+          <textarea id="inputPesan" name="pesan" rows="4" required placeholder="Tuliskan rekomendasi dosis pupuk, saran penyiraman, atau penanganan hama..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500">{{ old('pesan') }}</textarea>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -170,7 +194,7 @@
             Batal
           </button>
           <button type="submit" id="btnSubmitModal" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
-            {{ request('petani') ? 'Kirim ke Petani' : 'Simpan Perubahan' }}
+            Kirim ke Petani
           </button>
         </div>
       </form>
@@ -182,37 +206,48 @@
 <script>
   const modal = document.getElementById('modalRekomendasi');
   const form = document.getElementById('formRekomendasi');
-  const hasUpdateRoute = {{ Route::has('rekomendasi.update') ? 'true' : 'false' }};
-  const hasDestroyRoute = {{ Route::has('rekomendasi.destroy') ? 'true' : 'false' }};
-  const hasStoreRoute = {{ Route::has('rekomendasi.store') ? 'true' : 'false' }};
+  const storeUrl = "{{ route('rekomendasi.store') }}";
+  const updateUrlTemplate = "{{ route('rekomendasi.update', ['id' => '__ID__']) }}";
+  const defaultTarget = @json($defaultTarget);
+
+  function ensureSelectOption(selectEl, value) {
+    if (!value) return;
+    const exists = Array.from(selectEl.options).some((opt) => opt.value === value);
+    if (!exists) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = value;
+      selectEl.appendChild(option);
+    }
+    selectEl.value = value;
+  }
 
   function bukaModalTambah() {
     document.getElementById('modalTitle').innerText = 'Kirim Catatan & Anjuran Baru';
     document.getElementById('btnSubmitModal').innerText = 'Kirim ke Petani';
     document.getElementById('editId').value = '';
     document.getElementById('formMethod').value = 'POST';
+    ensureSelectOption(document.getElementById('inputTarget'), defaultTarget);
+    document.getElementById('inputKategori').selectedIndex = 0;
     document.getElementById('inputPesan').value = '';
-
-    if (hasStoreRoute) {
-      form.action = "{{ Route::has('rekomendasi.store') ? route('rekomendasi.store') : '#' }}";
-    }
+    form.action = storeUrl;
 
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
 
-  function bukaModalEdit(id, target, kategori, pesan) {
-    document.getElementById('modalTitle').innerText = 'Edit Riwayat Anjuran';
+  function bukaModalEdit(button) {
+    const { id, target, kategori, pesan } = button.dataset;
+
+    document.getElementById('modalTitle').innerText = 'Edit Catatan Penyuluh';
     document.getElementById('btnSubmitModal').innerText = 'Simpan Perubahan';
     document.getElementById('editId').value = id;
     document.getElementById('formMethod').value = 'PUT';
-    document.getElementById('inputTarget').value = target;
-    document.getElementById('inputKategori').value = kategori;
-    document.getElementById('inputPesan').value = pesan;
 
-    if (hasUpdateRoute) {
-      form.action = `/penyuluh/riwayat-anjuran/${id}`;
-    }
+    ensureSelectOption(document.getElementById('inputTarget'), target);
+    ensureSelectOption(document.getElementById('inputKategori'), kategori);
+    document.getElementById('inputPesan').value = pesan || '';
+    form.action = updateUrlTemplate.replace('__ID__', encodeURIComponent(id));
 
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -221,43 +256,6 @@
   function tutupModal() {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
-  }
-
-  // Simulasi update langsung di tampilan jika route PUT belum dihubungkan ke database
-  form.addEventListener('submit', function(e) {
-    const mode = document.getElementById('formMethod').value;
-    const id = document.getElementById('editId').value;
-
-    if (mode === 'PUT' && !hasUpdateRoute) {
-      e.preventDefault();
-      const card = document.getElementById(`card-rek-${id}`);
-      if (card) {
-        card.querySelector('.rek-target').innerText = 'Untuk: ' + document.getElementById('inputTarget').value;
-        card.querySelector('.rek-kategori').innerText = document.getElementById('inputKategori').value;
-        card.querySelector('.rek-pesan').innerText = document.getElementById('inputPesan').value;
-      }
-      tutupModal();
-    } else if (mode === 'POST' && !hasStoreRoute) {
-      e.preventDefault();
-      tutupModal();
-    }
-  });
-
-  // Hapus item anjuran dengan konfirmasi
-  function hapusAnjuran(e, id) {
-    if (!confirm('Yakin ingin menghapus riwayat anjuran ini?')) {
-      e.preventDefault();
-      return false;
-    }
-
-    if (!hasDestroyRoute) {
-      e.preventDefault();
-      const card = document.getElementById(`card-rek-${id}`);
-      if (card) card.remove();
-      return false;
-    }
-
-    return true;
   }
 </script>
 @endpush
