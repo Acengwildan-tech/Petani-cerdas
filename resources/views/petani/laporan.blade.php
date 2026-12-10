@@ -56,18 +56,18 @@
         $daftarCatatan = $rekomendasiList ?? [];
         $anjuranBelumDiterapkan = collect($daftarCatatan)->where('sudah_diterapkan', false)->count();
     @endphp
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">Catatan &amp; Rekomendasi Penyuluh</h2>
+                <h2 class="text-base font-bold text-slate-900">Catatan &amp; Rekomendasi Penyuluh</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Anjuran dosis pupuk, evaluasi kondisi tanaman, serta instruksi penanganan hama dari penyuluh lapangan.</p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b9444] text-xs font-bold self-start sm:self-auto">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-[#0b9444] text-[11px] font-bold self-start sm:self-auto shrink-0">
                 {{ $anjuranBelumDiterapkan > 0 ? $anjuranBelumDiterapkan . ' Anjuran Aktif' : count($daftarCatatan) . ' Catatan Tersimpan' }}
             </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="daftarRekomendasi">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="daftarRekomendasi">
             @forelse ($daftarCatatan as $rek)
                 @php
                     $isHama = str_contains(strtolower($rek['kategori'] ?? ''), 'hama');
@@ -88,23 +88,23 @@
                         ->implode('');
                     $sudahDiterapkan = (bool) ($rek['sudah_diterapkan'] ?? false);
                 @endphp
-                <div class="border {{ $cardClass }} rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-1 rounded-md {{ $badgeClass }} text-[11px] font-bold uppercase tracking-wide">
+                <div class="border {{ $cardClass }} rounded-xl p-4 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="px-2 py-0.5 rounded {{ $badgeClass }} text-[10px] font-bold uppercase tracking-wide">
                                 {{ $rek['kategori'] }}
                             </span>
-                            <span class="text-xs font-medium text-slate-400">{{ $rek['tanggal'] ?? $rek['waktu'] }}</span>
+                            <span class="text-[11px] text-slate-400 shrink-0">{{ $rek['tanggal'] ?? $rek['waktu'] }}</span>
                         </div>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900">{{ $rek['target'] }}</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                        <h3 class="text-xs font-bold text-slate-900">{{ $rek['target'] }}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
                             {{ $rek['pesan'] }}
                         </p>
                     </div>
 
-                    <div class="pt-3.5 border-t {{ $footerBorder }} flex items-center justify-between text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">{{ $inisialPenyuluh }}</span>
+                    <div class="pt-2.5 border-t {{ $footerBorder }} flex items-center justify-between text-[11px]">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[9px] flex items-center justify-center">{{ $inisialPenyuluh }}</span>
                             <span class="font-semibold text-slate-700">{{ $penyuluhNama }}</span>
                         </div>
                         @if ($sudahDiterapkan)
@@ -130,17 +130,44 @@
     </div>
 
     <!-- 3. Tabel Riwayat Aktivitas Penyiraman & Penyemprotan IoT -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+    <div id="log-aktivitas-section" class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
             <div>
                 <h2 class="text-base font-bold text-slate-900">Log Aktivitas Penyiraman &amp; Penyemprotan</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Catatan otomatis eksekusi aktuator Relay Kanal 1 (Air Bersih) dan Kanal 2 (Pestisida Hama).</p>
             </div>
-            <select id="filterSaluran" onchange="filterLog()" class="px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-emerald-500 self-start sm:self-auto">
-                <option value="">Semua Saluran</option>
-                <option value="Selang 1">Selang 1 (Air Bersih)</option>
-                <option value="Selang 2">Selang 2 (Pestisida Hama)</option>
-            </select>
+            <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto no-print">
+                <select id="filterSaluran" onchange="filterLog()" class="px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-emerald-500 bg-white">
+                    <option value="">Semua Saluran</option>
+                    <option value="Selang 1">Selang 1 (Air Bersih)</option>
+                    <option value="Selang 2">Selang 2 (Pestisida Hama)</option>
+                </select>
+                <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Ringkasan Statistik Log Aktivitas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+            <div class="rounded-xl border border-sky-200/80 bg-sky-50/50 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Total Penyiraman Air</span>
+                <p id="stat-penyiraman" class="text-xl font-extrabold text-slate-900 mt-1">3 Kali</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Eksekusi Selang 1 (Air Bersih)</p>
+            </div>
+            <div class="rounded-xl border border-amber-200/80 bg-amber-50/50 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Penyemprotan Pestisida</span>
+                <p id="stat-pestisida" class="text-xl font-extrabold text-slate-900 mt-1">1 Kali</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Eksekusi Selang 2 (Manual)</p>
+            </div>
+            <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Rata-rata Kelembapan Tanah</span>
+                <p id="stat-kelembapan" class="text-xl font-extrabold text-emerald-700 mt-1">66%</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Rata-rata dari log aktivitas</p>
+            </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -213,7 +240,59 @@
 @endsection
 
 @push('scripts')
+<style>
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+        #log-aktivitas-section,
+        #log-aktivitas-section * {
+            visibility: visible;
+        }
+        #log-aktivitas-section {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        .no-print {
+            display: none !important;
+        }
+    }
+</style>
 <script>
+    function hitungRingkasanLog() {
+        const baris = document.querySelectorAll('#tabelLogBody tr:not(.hidden)');
+        let jumlahPenyiraman = 0;
+        let jumlahPestisida = 0;
+        let totalKelembapan = 0;
+        let jumlahSampel = 0;
+
+        baris.forEach(tr => {
+            if (tr.dataset.saluran === 'Selang 1') jumlahPenyiraman++;
+            if (tr.dataset.saluran === 'Selang 2') jumlahPestisida++;
+
+            const cellKelembapan = tr.children[4];
+            if (cellKelembapan) {
+                const angka = cellKelembapan.textContent.match(/\d+/g);
+                if (angka && angka.length > 0) {
+                    angka.forEach(val => {
+                        totalKelembapan += parseInt(val, 10);
+                        jumlahSampel++;
+                    });
+                }
+            }
+        });
+
+        document.getElementById('stat-penyiraman').textContent = `${jumlahPenyiraman} Kali`;
+        document.getElementById('stat-pestisida').textContent = `${jumlahPestisida} Kali`;
+        const rataRata = jumlahSampel > 0 ? Math.round(totalKelembapan / jumlahSampel) : 0;
+        document.getElementById('stat-kelembapan').textContent = `${rataRata}%`;
+    }
+
     function filterLog() {
         const nilai = document.getElementById('filterSaluran').value;
         const baris = document.querySelectorAll('#tabelLogBody tr');
@@ -224,6 +303,9 @@
                 tr.classList.add('hidden');
             }
         });
+        hitungRingkasanLog();
     }
+
+    document.addEventListener('DOMContentLoaded', hitungRingkasanLog);
 </script>
 @endpush
