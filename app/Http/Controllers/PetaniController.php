@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JadwalTanam;
 use App\Models\Lahan;
+use App\Models\Panen;
 use App\Models\Rekomendasi;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 
@@ -17,11 +20,138 @@ class PetaniController extends Controller
         return view('petani.dashboard', compact('latestRekomendasi'));
     }
 
+    public function jadwal()
+    {
+        $user = Auth::user();
+        $jadwalList = JadwalTanam::where('user_id', $user->id)
+            ->orderBy('tgl_tanam', 'desc')
+            ->get();
+
+        foreach ($jadwalList as $jadwal) {
+            if ($jadwal->isSiapPanen()) {
+                $jadwal->status = 'siap_panen';
+                $jadwal->save();
+            }
+        }
+
+        $jadwalList = JadwalTanam::where('user_id', $user->id)
+            ->where('status', '!=', 'dipanen')
+            ->orderBy('tgl_tanam', 'desc')
+            ->get();
+
+        return view('petani.jadwal', compact('jadwalList'));
+    }
+
+    public function storeJadwal(Request $request)
+    {
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'komoditas' => 'required|string|max:255',
+            'blok' => 'required|string|max:255',
+            'tgl_tanam' => 'required|date',
+            'tgl_pupuk' => 'required|date',
+            'jenis_pupuk' => 'required|string|max:255',
+            'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
+            'fase_label' => 'required|string|max:255',
+        ]);
+
+        $validated['user_id'] = $user->id;
+        $validated['status'] = 'aktif';
+
+        JadwalTanam::create($validated);
+
+        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil ditambahkan.');
+    }
+
+    public function updateJadwal(Request $request, $id)
+    {
+        $user = Auth::user();
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+
+        $validated = $request->validate([
+            'komoditas' => 'required|string|max:255',
+            'blok' => 'required|string|max:255',
+            'tgl_tanam' => 'required|date',
+            'tgl_pupuk' => 'required|date',
+            'jenis_pupuk' => 'required|string|max:255',
+            'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
+            'fase_label' => 'required|string|max:255',
+        ]);
+
+        $jadwal->update($validated);
+
+        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil diperbarui.');
+    }
+
+    public function destroyJadwal($id)
+    {
+        $user = Auth::user();
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+        $jadwal->delete();
+
+        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil dihapus.');
+    }
+
+    public function inputPanen($id)
+    {
+        $user = Auth::user();
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+
+        if (!$jadwal->isSiapPanen() && !$jadwal->isDipanen()) {
+            return redirect()->route('petani.jadwal')->with('error', 'Belum waktunya panen untuk jadwal ini.');
+        }
+
+        if ($jadwal->panen) {
+            return redirect()->route('petani.jadwal')->with('error', 'Data panen sudah diinput untuk jadwal ini.');
+        }
+
+        return view('petani.input_panen', compact('jadwal'));
+    }
+
+    public function storePanen(Request $request, $id)
+    {
+        $user = Auth::user();
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+
+        if (!$jadwal->isSiapPanen() && !$jadwal->isDipanen()) {
+            return redirect()->route('petani.jadwal')->with('error', 'Belum waktunya panen untuk jadwal ini.');
+        }
+
+        if ($jadwal->panen) {
+            return redirect()->route('petani.jadwal')->with('error', 'Data panen sudah diinput untuk jadwal ini.');
+        }
+
+        $validated = $request->validate([
+            'hasil_kg' => 'required|numeric|min:0|max:999999.99',
+            'kualitas' => 'nullable|string|max:50',
+            'catatan' => 'nullable|string',
+        ]);
+
+        $validated['user_id'] = $user->id;
+        $validated['jadwal_tanam_id'] = $jadwal->id;
+        $validated['komoditas'] = $jadwal->komoditas;
+        $validated['blok'] = $jadwal->blok;
+        $validated['tgl_tanam'] = $jadwal->tgl_tanam;
+        $validated['tgl_panen'] = now()->toDateString();
+
+        Panen::create($validated);
+
+        $jadwal->status = 'dipanen';
+        $jadwal->save();
+
+        return redirect()->route('petani.laporan')->with('success', 'Data panen berhasil disimpan dan pindah ke riwayat panen.');
+    }
+
     public function laporan()
     {
+        $user = Auth::user();
         $rekomendasiList = $this->getRekomendasiForCurrentPetani();
+        $panenList = Panen::where('user_id', $user->id)
+            ->orderBy('tgl_panen', 'desc')
+            ->get();
 
-        return view('petani.laporan', compact('rekomendasiList'));
+        return view('petani.laporan', compact('rekomendasiList', 'panenList'));
     }
 
     public function tandaiDiterapkan($id)

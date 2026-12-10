@@ -135,7 +135,7 @@
                 </select>
                 <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 002 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 002 2v4h10z"/>
                     </svg>
                     Cetak / Simpan PDF
                 </button>
@@ -161,7 +161,7 @@
             </div>
             <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-4">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Total Hasil Panen</span>
-                <p id="stat-panen" class="text-xl font-extrabold text-emerald-800 mt-1">735 kg</p>
+                <p id="stat-panen" class="text-xl font-extrabold text-emerald-800 mt-1">{{ $panenList->sum('hasil_kg') }} kg</p>
                 <p class="text-[11px] text-slate-500 mt-0.5">Akumulasi seluruh blok lahan</p>
             </div>
         </div>
@@ -239,7 +239,7 @@
                     <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi hasil panen komoditas dari blok lahan yang telah selesai masa budidaya.</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-[#0b9444] text-[11px] font-bold self-start sm:self-auto shrink-0">
-                    2 Periode Panen
+                    {{ $panenList->count() }} Periode Panen
                 </span>
             </div>
 
@@ -256,26 +256,28 @@
                         </tr>
                     </thead>
                     <tbody id="tabelPanenBody" class="divide-y divide-slate-100 text-xs">
-                        <tr data-hasil="420" class="hover:bg-slate-50/80 transition">
-                            <td class="py-3.5 px-3 font-medium text-slate-800">15 Feb 2026</td>
-                            <td class="py-3.5 px-3 text-slate-600">Blok B</td>
-                            <td class="py-3.5 px-3 font-semibold text-slate-800">Tomat</td>
-                            <td class="py-3.5 px-3 font-bold text-emerald-700">420 kg</td>
-                            <td class="py-3.5 px-3">
-                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Grade A</span>
-                            </td>
-                            <td class="py-3.5 px-3 text-slate-600">Kelembapan terjaga stabil, buah seragam</td>
-                        </tr>
-                        <tr data-hasil="315" class="hover:bg-slate-50/80 transition">
-                            <td class="py-3.5 px-3 font-medium text-slate-800">02 Jan 2026</td>
-                            <td class="py-3.5 px-3 text-slate-600">Blok A</td>
-                            <td class="py-3.5 px-3 font-semibold text-slate-800">Cabai Merah</td>
-                            <td class="py-3.5 px-3 font-bold text-emerald-700">315 kg</td>
-                            <td class="py-3.5 px-3">
-                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Grade A</span>
-                            </td>
-                            <td class="py-3.5 px-3 text-slate-600">Bebas hama kutu kebul, hasil panen optimal</td>
-                        </tr>
+                        @forelse ($panenList as $panen)
+                            <tr class="hover:bg-slate-50/80 transition" data-hasil="{{ $panen->hasil_kg }}">
+                                <td class="py-3.5 px-3 font-medium text-slate-800">{{ \Carbon\Carbon::parse($panen->tgl_panen)->translatedFormat('d M Y') }}</td>
+                                <td class="py-3.5 px-3 text-slate-600">{{ $panen->blok }}</td>
+                                <td class="py-3.5 px-3 font-semibold text-slate-800">{{ $panen->komoditas }}</td>
+                                <td class="py-3.5 px-3 font-bold text-emerald-700">{{ number_format($panen->hasil_kg, 2, ',', '.') }} kg</td>
+                                <td class="py-3.5 px-3">
+                                    @if($panen->kualitas)
+                                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">{{ $panen->kualitas }}</span>
+                                    @else
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-500 font-semibold">-</span>
+                                    @endif
+                                </td>
+                                <td class="py-3.5 px-3 text-slate-600">{{ $panen->catatan ?? '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="py-8 text-center text-xs text-slate-400">
+                                    Belum ada riwayat panen yang dicatat.
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class JadwalTanam extends Model
+{
+    use HasFactory;
+
+    protected $table = 'jadwal_tanams';
+
+    protected $fillable = [
+        'user_id',
+        'komoditas',
+        'blok',
+        'tgl_tanam',
+        'tgl_pupuk',
+        'jenis_pupuk',
+        'tgl_panen',
+        'fase_label',
+        'status',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'tgl_tanam' => 'date',
+            'tgl_pupuk' => 'date',
+            'tgl_panen' => 'date',
+            'status' => 'string',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function panen(): HasOne
+    {
+        return $this->hasOne(Panen::class);
+    }
+
+    public function isSiapPanen(): bool
+    {
+        return $this->status === 'aktif' && $this->tgl_panen <= now()->toDateString();
+    }
+
+    public function isDipanen(): bool
+    {
+        return $this->status === 'dipanen';
+    }
+}

@@ -85,11 +85,88 @@
                         <th class="py-3.5 px-3">Jadwal &amp; Jenis Pupuk</th>
                         <th class="py-3.5 px-3">Estimasi Panen</th>
                         <th class="py-3.5 px-3">Fase Pertumbuhan</th>
+                        <th class="py-3.5 px-3">Status</th>
                         <th class="py-3.5 px-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="tabelJadwalBody" class="divide-y divide-slate-100 text-xs">
-                    <!-- Diisi via JavaScript -->
+                    @forelse ($jadwalList as $jadwal)
+                        <tr class="hover:bg-slate-50/70 transition" data-id="{{ $jadwal->id }}" data-status="{{ $jadwal->status }}" data-tgl-panen="{{ $jadwal->tgl_panen }}">
+                            <td class="py-4 px-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#0b9444] shrink-0"></span>
+                                    <span class="font-bold text-slate-800">{{ $jadwal->komoditas }} ({{ $jadwal->blok }})</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-3 font-medium text-slate-600">
+                                {{ \Carbon\Carbon::parse($jadwal->tgl_tanam)->translatedFormat('d M Y') }}
+                            </td>
+                            <td class="py-4 px-3">
+                                <span class="inline-block px-3 py-1 rounded-md bg-amber-100/75 text-amber-900 font-semibold text-[11px]">
+                                    {{ \Carbon\Carbon::parse($jadwal->tgl_pupuk)->translatedFormat('d M Y') }} ({{ $jadwal->jenis_pupuk }})
+                                </span>
+                            </td>
+                            <td class="py-4 px-3 font-medium text-slate-600">
+                                {{ \Carbon\Carbon::parse($jadwal->tgl_panen)->translatedFormat('d M Y') }}
+                            </td>
+                            <td class="py-4 px-3">
+                                <span class="inline-block px-3 py-1 rounded-full border border-emerald-300 bg-emerald-50/50 text-[#0b9444] font-semibold text-[11px]">
+                                    {{ $jadwal->fase_label }}
+                                </span>
+                            </td>
+                            <td class="py-4 px-3">
+                                @if($jadwal->status === 'aktif')
+                                    <span class="inline-block px-3 py-1 rounded-full border border-sky-300 bg-sky-50/50 text-sky-700 font-semibold text-[11px]">
+                                        Aktif
+                                    </span>
+                                @elseif($jadwal->status === 'siap_panen')
+                                    <span class="inline-block px-3 py-1 rounded-full border border-amber-300 bg-amber-50/50 text-amber-700 font-semibold text-[11px] animate-pulse">
+                                        Siap Panen
+                                    </span>
+                                @elseif($jadwal->status === 'dipanen')
+                                    <span class="inline-block px-3 py-1 rounded-full border border-emerald-300 bg-emerald-50/50 text-emerald-700 font-semibold text-[11px]">
+                                        Dipanen
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="py-4 px-3 text-right">
+                                <div class="inline-flex items-center gap-2 text-slate-400">
+                                    @if($jadwal->status === 'siap_panen')
+                                        <a href="{{ route('petani.jadwal.panen', $jadwal->id) }}" title="Input Hasil Panen" class="p-1.5 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 transition cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                                            </svg>
+                                        </a>
+                                    @elseif($jadwal->status === 'dipanen')
+                                        <span class="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 cursor-default" title="Sudah dipanen">
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                        </span>
+                                    @else
+                                        <button type="button" onclick="bukaModalEdit({{ $jadwal->id }})" title="Ubah Jadwal" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                            </svg>
+                                        </button>
+                                    @endif
+                                    @if($jadwal->status !== 'dipanen')
+                                        <button type="button" onclick="hapusJadwal({{ $jadwal->id }})" title="Hapus Jadwal" class="p-1.5 rounded-lg hover:bg-red-50 hover:text-red-600 transition cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="py-8 text-center text-xs text-slate-400">
+                                Belum ada jadwal tanam yang dicatat. Klik "+ Tambah Jadwal Tanam" untuk memulai.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -110,6 +187,7 @@
 
         <form id="formJadwal" onsubmit="simpanJadwal(event)" class="space-y-4">
             <input type="hidden" id="editId" value="">
+            <input type="hidden" id="formAction" value="">
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -187,86 +265,23 @@
 
 @push('scripts')
 <script>
-    let dataJadwal = [
-        {
-            id: 1,
-            komoditas: 'Cabai Merah',
-            blok: 'Blok A',
-            tglTanam: '2026-03-10',
-            tglPupuk: '2026-03-25',
-            jenisPupuk: 'NPK 16-16-16',
-            tglPanen: '2026-06-10',
-            faseLabel: 'Fase Vegetatif (12 Hari)'
-        },
-        {
-            id: 2,
-            komoditas: 'Tomat',
-            blok: 'Blok B',
-            tglTanam: '2026-02-01',
-            tglPupuk: '2026-03-15',
-            jenisPupuk: 'Pupuk Kandang & Urea',
-            tglPanen: '2026-04-20',
-            faseLabel: 'Fase Generatif / Buah'
-        }
-    ];
-
-    function renderTabel() {
-        const tbody = document.getElementById('tabelJadwalBody');
-
-        if (dataJadwal.length === 0) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="6" class="py-8 text-center text-xs text-slate-400">
-                        Belum ada jadwal tanam yang dicatat. Klik "+ Tambah Jadwal Tanam" untuk memulai.
-                    </td>
-                </tr>`;
-            return;
-        }
-
-        tbody.innerHTML = dataJadwal.map(item => `
-            <tr class="hover:bg-slate-50/70 transition">
-                <td class="py-4 px-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2 h-2 rounded-full bg-[#0b9444] shrink-0"></span>
-                        <span class="font-bold text-slate-800">${item.komoditas} (${item.blok})</span>
-                    </div>
-                </td>
-                <td class="py-4 px-3 font-medium text-slate-600">
-                    ${item.tglTanam}
-                </td>
-                <td class="py-4 px-3">
-                    <span class="inline-block px-3 py-1 rounded-md bg-amber-100/75 text-amber-900 font-semibold text-[11px]">
-                        ${item.tglPupuk} (${item.jenisPupuk})
-                    </span>
-                </td>
-                <td class="py-4 px-3 font-medium text-slate-600">
-                    ${item.tglPanen}
-                </td>
-                <td class="py-4 px-3">
-                    <span class="inline-block px-3 py-1 rounded-full border border-emerald-300 bg-emerald-50/50 text-[#0b9444] font-semibold text-[11px]">
-                        ${item.faseLabel}
-                    </span>
-                </td>
-                <td class="py-4 px-3 text-right">
-                    <div class="inline-flex items-center gap-2 text-slate-400">
-                        <button type="button" onclick="bukaModalEdit(${item.id})" title="Ubah Jadwal" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-700 transition cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                            </svg>
-                        </button>
-                        <button type="button" onclick="hapusJadwal(${item.id})" title="Hapus Jadwal" class="p-1.5 rounded-lg hover:bg-red-50 hover:text-red-600 transition cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                            </svg>
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `).join('');
-    }
+    const jadwalData = @json($jadwalList->map(function($item) {
+        return [
+            'id' => $item->id,
+            'komoditas' => $item->komoditas,
+            'blok' => $item->blok,
+            'tgl_tanam' => $item->tgl_tanam,
+            'tgl_pupuk' => $item->tgl_pupuk,
+            'jenis_pupuk' => $item->jenis_pupuk,
+            'tgl_panen' => $item->tgl_panen,
+            'fase_label' => $item->fase_label,
+            'status' => $item->status,
+        ];
+    }));
 
     function cekDanBukaModalTambah() {
-        if (dataJadwal.length >= 2) {
+        const aktifCount = jadwalData.filter(d => d.status !== 'dipanen').length;
+        if (aktifCount >= 2) {
             const modalKuota = document.getElementById('modalKuota');
             modalKuota.classList.remove('hidden');
             modalKuota.classList.add('flex');
@@ -284,6 +299,7 @@
     function bukaModalTambah() {
         document.getElementById('modalTitle').textContent = 'Tambah Jadwal Tanam Baru';
         document.getElementById('editId').value = '';
+        document.getElementById('formAction').value = 'store';
         document.getElementById('formJadwal').reset();
         const modal = document.getElementById('modalJadwal');
         modal.classList.remove('hidden');
@@ -291,17 +307,18 @@
     }
 
     function bukaModalEdit(id) {
-        const item = dataJadwal.find(d => d.id === id);
+        const item = jadwalData.find(d => d.id === id);
         if (!item) return;
 
         document.getElementById('modalTitle').textContent = 'Ubah Jadwal Tanam';
         document.getElementById('editId').value = item.id;
+        document.getElementById('formAction').value = 'update';
         document.getElementById('inputKomoditas').value = item.komoditas;
         document.getElementById('inputBlok').value = item.blok;
-        document.getElementById('inputTglTanam').value = item.tglTanam;
-        document.getElementById('inputTglPupuk').value = item.tglPupuk;
-        document.getElementById('inputJenisPupuk').value = item.jenisPupuk;
-        document.getElementById('inputTglPanen').value = item.tglPanen;
+        document.getElementById('inputTglTanam').value = item.tgl_tanam;
+        document.getElementById('inputTglPupuk').value = item.tgl_pupuk;
+        document.getElementById('inputJenisPupuk').value = item.jenis_pupuk;
+        document.getElementById('inputTglPanen').value = item.tgl_panen;
         document.getElementById('inputFaseLabel').value = item.faseLabel;
 
         const modal = document.getElementById('modalJadwal');
@@ -315,40 +332,75 @@
         modal.classList.remove('flex');
     }
 
-    function simpanJadwal(e) {
+    async function simpanJadwal(e) {
         e.preventDefault();
         const editId = document.getElementById('editId').value;
+        const action = document.getElementById('formAction').value;
 
         const payload = {
             komoditas: document.getElementById('inputKomoditas').value,
             blok: document.getElementById('inputBlok').value,
-            tglTanam: document.getElementById('inputTglTanam').value,
-            tglPupuk: document.getElementById('inputTglPupuk').value,
-            jenisPupuk: document.getElementById('inputJenisPupuk').value,
-            tglPanen: document.getElementById('inputTglPanen').value,
-            faseLabel: document.getElementById('inputFaseLabel').value
+            tgl_tanam: document.getElementById('inputTglTanam').value,
+            tgl_pupuk: document.getElementById('inputTglPupuk').value,
+            jenis_pupuk: document.getElementById('inputJenisPupuk').value,
+            tgl_panen: document.getElementById('inputTglPanen').value,
+            fase_label: document.getElementById('inputFaseLabel').value
         };
 
-        if (editId) {
-            const idx = dataJadwal.findIndex(d => d.id === parseInt(editId, 10));
-            if (idx !== -1) {
-                dataJadwal[idx] = { ...dataJadwal[idx], ...payload };
+        const url = action === 'update' 
+            ? '{{ route('petani.jadwal.update', ':id') }}'.replace(':id', editId)
+            : '{{ route('petani.jadwal.store') }}';
+        
+        const method = action === 'update' ? 'PUT' : 'POST';
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                tutupModal();
+                window.location.reload();
+            } else {
+                alert(data.message || 'Terjadi kesalahan saat menyimpan jadwal');
             }
-        } else {
-            dataJadwal.push({ id: Date.now(), ...payload });
-        }
-
-        tutupModal();
-        renderTabel();
-    }
-
-    function hapusJadwal(id) {
-        if (confirm('Hapus jadwal tanam ini?')) {
-            dataJadwal = dataJadwal.filter(d => d.id !== id);
-            renderTabel();
+        } catch (error) {
+            console.error(error);
+            alert('Terjadi kesalahan jaringan');
         }
     }
 
-    renderTabel();
+    async function hapusJadwal(id) {
+        if (!confirm('Hapus jadwal tanam ini?')) return;
+
+        try {
+            const response = await fetch('{{ route('petani.jadwal.destroy', ':id') }}'.replace(':id', id), {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json'
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert(data.message || 'Terjadi kesalahan saat menghapus jadwal');
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Terjadi kesalahan jaringan');
+        }
+    }
 </script>
 @endpush

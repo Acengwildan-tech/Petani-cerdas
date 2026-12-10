@@ -43,8 +43,43 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
-        return view('petani.jadwal');
+        return app(PetaniController::class)->jadwal();
     })->name('petani.jadwal');
+
+    Route::post('/petani/jadwal-tani', function (Request $request) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->storeJadwal($request);
+    })->name('petani.jadwal.store');
+
+    Route::put('/petani/jadwal-tani/{id}', function (Request $request, $id) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->updateJadwal($request, $id);
+    })->name('petani.jadwal.update');
+
+    Route::delete('/petani/jadwal-tani/{id}', function ($id) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->destroyJadwal($id);
+    })->name('petani.jadwal.destroy');
+
+    Route::get('/petani/jadwal-tani/{id}/panen', function ($id) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->inputPanen($id);
+    })->name('petani.jadwal.panen');
+
+    Route::post('/petani/jadwal-tani/{id}/panen', function (Request $request, $id) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->storePanen($request, $id);
+    })->name('petani.jadwal.panen.store');
 
     Route::get('/petani/kontrol-iot', function () {
         if (Auth::user()->role !== 'petani') {
