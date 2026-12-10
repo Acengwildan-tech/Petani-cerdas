@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -55,7 +54,7 @@ body {
 
 .brand-text h3 {
     color: #167d43;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
 }
 
@@ -75,10 +74,10 @@ body {
 .nav-menu a {
     text-decoration: none;
     color: #53647a;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 11px 15px;
-    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
     white-space: nowrap;
 }
 
@@ -100,9 +99,13 @@ body {
     gap: 10px;
 }
 
-.notification {
-    color: #8292a1;
-    font-size: 19px;
+.nav-divider {
+    width: 1px;
+    height: 42px;
+    background-color: #e2e8f0;
+    margin: 0 -5px 0 0;
+    border-radius: 1px;
+    flex-shrink: 0;
 }
 
 .admin-avatar {
@@ -115,7 +118,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -126,15 +129,15 @@ body {
 }
 
 .admin-info strong {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .admin-info small {
-    font-size: 11px;
+    font-size: 10px;
     color: #8a98a8;
 }
 
-/* TOMBOL KELUAR - SAMA SEPERTI PENYULUH */
+/* TOMBOL KELUAR */
 .logout {
     display: inline-flex;
     align-items: center;
@@ -755,8 +758,7 @@ tbody tr:last-child td {
 }
 
 @media (max-width: 600px) {
-    .admin-info,
-    .notification {
+    .admin-info {
         display: none;
     }
 
@@ -853,7 +855,7 @@ tbody tr:last-child td {
 
     <div class="admin">
 
-        <span class="notification">♧</span>
+        <div class="nav-divider"></div>
 
         <div class="admin-avatar">AS</div>
 
