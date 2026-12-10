@@ -19,7 +19,7 @@
             </span>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Konfigurasi Hardware IoT ⚙️</h1>
             <p class="text-sm text-emerald-50 leading-relaxed">
-                Registrasi ID mikrokontroler Arduino Uno + ESP8266, pengaturan alamat IP lokal, serta kalibrasi ambang batas sensor kelembapan tanah FC-28.
+                Registrasi ID mikrokontroler Arduino Uno, pengaturan alamat IP lokal, serta kalibrasi ambang batas sensor kelembapan tanah FC-28.
             </p>
         </div>
 
@@ -27,7 +27,7 @@
             <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Koneksi Node IoT</p>
             <div class="flex items-center gap-2 mt-1">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span class="text-sm font-semibold">Arduino Uno + ESP8266</span>
+                <span class="text-sm font-semibold">Arduino Uno</span>
             </div>
         </div>
     </div>
@@ -44,7 +44,7 @@
             </span>
         </div>
         <p class="text-xs text-slate-500 mt-1">
-            Registrasi ID perangkat Arduino Uno + ESP8266 dan kalibrasi batas nilai sensor FC-28.
+            Registrasi ID perangkat Arduino Uno dan kalibrasi batas nilai sensor FC-28.
         </p>
     </div>
 
@@ -67,7 +67,7 @@
 
         <div>
             <label for="ip_address" class="block text-xs font-semibold text-slate-700 mb-2">
-                Alamat IP Lokal Modul Wi-Fi (ESP8266)
+                Alamat IP Lokal Arduino Uno
             </label>
             <input
                 type="text"

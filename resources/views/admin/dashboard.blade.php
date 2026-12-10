@@ -1159,7 +1159,7 @@ tbody tr:last-child td {
                 <span class="iot-status-label">Status Perangkat IoT</span>
                 <div class="iot-status-row">
                     <span class="iot-pulse-dot"></span>
-                    <strong>Arduino Uno + ESP8266</strong>
+                    <strong>Arduino Uno</strong>
                 </div>
             </div>
         </div>
@@ -1305,7 +1305,7 @@ tbody tr:last-child td {
         <h2>Konfigurasi Perangkat & Kalibrasi Sensor IoT</h2>
 
         <p class="description">
-            Registrasi ID perangkat Arduino Uno + ESP8266 dan
+            Registrasi ID perangkat Arduino Uno dan
             kalibrasi batas nilai sensor FC-28.
         </p>
 
@@ -1331,7 +1331,7 @@ tbody tr:last-child td {
             <div class="form-group">
 
                 <label for="ip_address">
-                    Alamat IP Lokal Modul Wi-Fi (ESP8266)
+                    Alamat IP Lokal Arduino Uno
                 </label>
 
                 <input

@@ -31,21 +31,12 @@
                 </p>
             </div>
 
-            <!-- Kanan: Tombol Cetak PDF & Status Monitoring -->
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                    </svg>
-                    Cetak / Simpan PDF
-                </button>
-
-                <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-4 py-2.5">
-                    <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
-                    <div class="flex items-center gap-2 mt-0.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        <span class="text-xs font-bold text-white">Arduino Uno + ESP8266</span>
-                    </div>
+            <!-- Kanan: Status Monitoring -->
+            <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-4 py-2.5 shrink-0">
+                <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span class="text-xs font-bold text-white">Arduino Uno</span>
                 </div>
             </div>
         </div>
@@ -129,12 +120,12 @@
         </div>
     </div>
 
-    <!-- 3. Tabel Riwayat Aktivitas Penyiraman & Penyemprotan IoT -->
+    <!-- 3. Tabel Riwayat Aktivitas & Panen -->
     <div id="log-aktivitas-section" class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
             <div>
-                <h2 class="text-base font-bold text-slate-900">Log Aktivitas Penyiraman &amp; Penyemprotan</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Catatan otomatis eksekusi aktuator Relay Kanal 1 (Air Bersih) dan Kanal 2 (Pestisida Hama).</p>
+                <h2 class="text-base font-bold text-slate-900">Log Aktivitas</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Catatan otomatis eksekusi aktuator Relay Kanal 1 (Air Bersih), Kanal 2 (Pestisida Hama), serta riwayat panen lahan.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto no-print">
                 <select id="filterSaluran" onchange="filterLog()" class="px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-emerald-500 bg-white">
@@ -152,7 +143,7 @@
         </div>
 
         <!-- Ringkasan Statistik Log Aktivitas -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
             <div class="rounded-xl border border-sky-200/80 bg-sky-50/50 p-4">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Total Penyiraman Air</span>
                 <p id="stat-penyiraman" class="text-xl font-extrabold text-slate-900 mt-1">3 Kali</p>
@@ -167,6 +158,11 @@
                 <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Rata-rata Kelembapan Tanah</span>
                 <p id="stat-kelembapan" class="text-xl font-extrabold text-emerald-700 mt-1">66%</p>
                 <p class="text-[11px] text-slate-500 mt-0.5">Rata-rata dari log aktivitas</p>
+            </div>
+            <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Total Hasil Panen</span>
+                <p id="stat-panen" class="text-xl font-extrabold text-emerald-800 mt-1">735 kg</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Akumulasi seluruh blok lahan</p>
             </div>
         </div>
 
@@ -234,6 +230,56 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Riwayat Panen (Masuk ke Log Aktivitas & ikut tercetak) -->
+        <div class="mt-6 pt-6 border-t border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">Riwayat Panen Lahan</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi hasil panen komoditas dari blok lahan yang telah selesai masa budidaya.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-[#0b9444] text-[11px] font-bold self-start sm:self-auto shrink-0">
+                    2 Periode Panen
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            <th class="py-3 px-3">Tanggal Panen</th>
+                            <th class="py-3 px-3">Blok Lahan</th>
+                            <th class="py-3 px-3">Komoditas</th>
+                            <th class="py-3 px-3">Total Hasil</th>
+                            <th class="py-3 px-3">Kualitas</th>
+                            <th class="py-3 px-3">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelPanenBody" class="divide-y divide-slate-100 text-xs">
+                        <tr data-hasil="420" class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-3 font-medium text-slate-800">15 Feb 2026</td>
+                            <td class="py-3.5 px-3 text-slate-600">Blok B</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Tomat</td>
+                            <td class="py-3.5 px-3 font-bold text-emerald-700">420 kg</td>
+                            <td class="py-3.5 px-3">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Grade A</span>
+                            </td>
+                            <td class="py-3.5 px-3 text-slate-600">Kelembapan terjaga stabil, buah seragam</td>
+                        </tr>
+                        <tr data-hasil="315" class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-3 font-medium text-slate-800">02 Jan 2026</td>
+                            <td class="py-3.5 px-3 text-slate-600">Blok A</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Cabai Merah</td>
+                            <td class="py-3.5 px-3 font-bold text-emerald-700">315 kg</td>
+                            <td class="py-3.5 px-3">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Grade A</span>
+                            </td>
+                            <td class="py-3.5 px-3 text-slate-600">Bebas hama kutu kebul, hasil panen optimal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
 </div>
@@ -291,6 +337,13 @@
         document.getElementById('stat-pestisida').textContent = `${jumlahPestisida} Kali`;
         const rataRata = jumlahSampel > 0 ? Math.round(totalKelembapan / jumlahSampel) : 0;
         document.getElementById('stat-kelembapan').textContent = `${rataRata}%`;
+
+        let totalPanenKg = 0;
+        document.querySelectorAll('#tabelPanenBody tr').forEach(tr => {
+            const hasil = parseFloat(tr.dataset.hasil || '0');
+            if (!isNaN(hasil)) totalPanenKg += hasil;
+        });
+        document.getElementById('stat-panen').textContent = `${totalPanenKg.toLocaleString('id-ID')} kg`;
     }
 
     function filterLog() {

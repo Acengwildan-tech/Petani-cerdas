@@ -46,7 +46,7 @@
                     <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
                     <div class="flex items-center gap-2 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        <span class="text-xs font-bold text-white">Arduino Uno + ESP8266</span>
+                        <span class="text-xs font-bold text-white">Arduino Uno</span>
                     </div>
                 </div>
             </div>
@@ -229,7 +229,7 @@
                     <ul class="space-y-3 text-xs text-slate-700">
                         <li class="flex items-start gap-2.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>
-                            <span>Perangkat IoT lengkap (Arduino Uno, ESP8266, sensor FC-28, relay 2-channel, dua pompa, adaptor 12V, step-down LM2596)</span>
+                            <span>Perangkat IoT lengkap (Arduino Uno, sensor FC-28, relay 2-channel, dua pompa, adaptor 12V, step-down LM2596)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0b9444] flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">&#10003;</span>

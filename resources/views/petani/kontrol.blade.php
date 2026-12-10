@@ -172,7 +172,7 @@
 
                 <div class="space-y-2.5">
                     <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                        <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno + ESP8266</span>
+                        <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno</span>
                         <span id="status-mcu" class="font-bold text-[#0b9444]">CONNECTED (192.168.1.105)</span>
                     </div>
 
@@ -452,7 +452,7 @@
             const ms = Math.floor(Math.random() * 18) + 16;
             statusMcu.textContent = 'CONNECTED (192.168.1.105)';
             statusMcu.className = 'font-bold text-[#0b9444]';
-            pingResult.textContent = `Latensi terakhir: ${ms} ms • Respons ESP8266 normal`;
+            pingResult.textContent = `Latensi terakhir: ${ms} ms • Respons Arduino Uno normal`;
         }, 600);
     }
 

@@ -54,7 +54,7 @@
             <div class="lg:col-span-7 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Pertanian Presisi Berbasis Arduino Uno & ESP8266
+                    Pertanian Presisi Berbasis Arduino Uno
                 </div>
 
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -224,7 +224,7 @@
                 <p>&copy; {{ date('Y') }} Petani Cerdas. Sistem Informasi Pertanian Presisi berbasis IoT.</p>
             </div>
             <div class="flex gap-4">
-                <span>Arduino Uno + ESP8266</span>
+                <span>Arduino Uno</span>
                 <span>&bull;</span>
                 <span>Sensor FC-28</span>
             </div>
