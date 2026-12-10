@@ -5,16 +5,15 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- 1. Hero Banner (Struktur, Siluet Daun & Kotak Status Sama Persis dengan Dashboard) -->
-    <div class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
-        <!-- Siluet Daun di Sisi Kanan -->
-        <svg class="pointer-events-none absolute right-6 -bottom-6 w-48 h-48 text-white/10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 21c.5-4.5 2.5-8 7-10M9 18c6.218 0 10.5-3.288 11-12V4h-4.014c-9 0-11.986 4-12 9 0 1 0 3 2 5h3z"/>
+    <!-- 1. Hero Banner (Disamakan dengan Desain Card Hijau Admin & Penyuluh) -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F8A3C] to-[#16A34A] text-white p-6 sm:p-8 shadow-sm">
+        <svg class="hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 text-white/10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
         </svg>
 
-        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
-            <div class="space-y-2.5 max-w-2xl">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-white border border-white/25">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -22,7 +21,7 @@
                     Lokasi Lahan: Blok A (Cabai Merah)
                 </span>
 
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
                     Jadwal Tani &amp; Pemupukan Lahan 🌱
                 </h1>
 
@@ -32,7 +31,7 @@
             </div>
 
             <!-- Kanan: Tombol Upgrade Paket & Status Perangkat IoT -->
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="flex flex-wrap items-center gap-3 self-start md:self-center shrink-0">
                 <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
@@ -40,16 +39,16 @@
                     Upgrade Paket
                 </a>
 
-                <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-4 py-2.5">
-                    <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
-                    <div class="flex items-center gap-2 mt-0.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        <span class="text-xs font-bold text-white">Arduino Uno + ESP8266</span>
+                <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3">
+                    <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Status Perangkat IoT</p>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                        <span class="text-sm font-semibold">Arduino Uno + ESP8266</span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- 2. Kartu Utama: Agendakan Pemeliharaan Lahan -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs">
@@ -76,7 +75,7 @@
             </button>
         </div>
 
-        <!-- Tabel Jadwal Tani (6 Kolom persis seperti Figma) -->
+        <!-- Tabel Jadwal Tani -->
         <div class="overflow-x-auto mt-2">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -352,4 +351,4 @@
 
     renderTabel();
 </script>
-@endpush 
+@endpush
