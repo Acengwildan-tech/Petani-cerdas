@@ -535,7 +535,7 @@
                     <input
                         type="email"
                         name="email"
-                        placeholder="Contoh: dedi@gmail.com"
+                        placeholder="Contoh: dedi@petanicerdas.id"
                         value="{{ old('email') }}"
                         required
                     >
