@@ -38,14 +38,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             
             <!-- Brand Logo -->
-            <a href="{{ route('petani.dashboard') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-10 h-10 object-contain">
-                <div>
+            <a href="{{ route('petani.dashboard') }}" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0">
+                <div class="min-w-0">
                     <div class="flex items-center gap-1 tracking-tight">
-                        <span class="font-bold text-slate-900 text-base">PETANI</span>
-                        <span class="font-bold text-emerald-600 text-base">CERDAS</span>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">PETANI</span>
+                        <span class="font-bold text-emerald-600 text-sm sm:text-base">CERDAS</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 -mt-0.5">Sistem Monitoring & Kontrol IoT</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 -mt-0.5 truncate">Sistem Monitoring &amp; Kontrol IoT</p>
                 </div>
             </a>
 
@@ -100,16 +100,16 @@
             </nav>
 
             <!-- Notifikasi, Profil & Logout Kanan -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <button type="button" class="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer" title="Notifikasi">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button type="button" class="relative p-1.5 sm:p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer" title="Notifikasi">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                     </svg>
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500"></span>
                 </button>
 
-                <div class="flex items-center gap-2.5 pl-2.5 border-l border-slate-200">
-                    <div class="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 pl-2 sm:pl-2.5 border-l border-slate-200">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                         {{ strtoupper(substr(Auth::user()->name ?? 'BS', 0, 2)) }}
                     </div>
                     <div class="hidden sm:block text-left">
@@ -122,9 +122,9 @@
                 </div>
 
                 @if (Route::has('logout'))
-                    <form method="POST" action="{{ route('logout') }}" class="ml-1">
+                    <form method="POST" action="{{ route('logout') }}" class="ml-0.5 sm:ml-1">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition shadow-2xs cursor-pointer">
+                        <button type="submit" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition shadow-2xs cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                             </svg>

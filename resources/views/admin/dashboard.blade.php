@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" style="overflow-y: scroll;">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Admin - Petani Cerdas</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,81 +16,147 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: #f7f9fc;
-    color: #26364b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
     font-size: 14px;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* NAVBAR */
+/* NAVBAR (Konsisten dengan Petani & Penyuluh) */
 .navbar {
     width: 100%;
-    min-height: 78px;
-    background: #fff;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.navbar-inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 5%;
-    border-bottom: 1px solid #edf1f5;
-    gap: 15px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    gap: 8px;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
+    text-decoration: none;
+    min-width: 0;
 }
 
 .brand-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
-}
-
-.brand-text h3 {
-    color: #167d43;
-    font-size: 17px;
-    font-weight: 800;
-}
-
-.brand-text span {
     display: block;
-    color: #8292a0;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    min-width: 0;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: -0.025em;
+    line-height: 1.5;
+}
+
+.brand-petani {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 16px;
+}
+
+.brand-cerdas {
+    font-weight: 700;
+    color: #059669;
+    font-size: 16px;
+}
+
+.brand-text span.brand-subtitle {
+    display: block;
+    color: #64748b;
     font-size: 11px;
-    margin-top: 4px;
+    margin-top: -2px;
+    line-height: 1.4;
 }
 
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
 }
 
 .nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
-    color: #53647a;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 11px 15px;
-    border-radius: 20px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
     white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-menu a svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
 .nav-menu a:hover {
-    background: #f0f8f3;
-    color: #138e49;
+    background: #f8fafc;
+    color: #0f172a;
 }
 
 .nav-menu a.active {
-    background: #e7f7ed;
-    color: #138e49;
-    font-weight: 700;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.mobile-nav {
+    display: none;
+    border-top: 1px solid #f1f5f9;
+    padding: 8px 16px;
+    background: rgba(248, 250, 252, 0.7);
+    font-size: 11px;
+    overflow-x: auto;
+    gap: 4px;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.mobile-nav a {
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+}
+
+.mobile-nav a.active {
+    background: #d1fae5;
+    color: #047857;
+    font-weight: 600;
 }
 
 /* ADMIN */
@@ -98,71 +164,121 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
-.notification {
-    color: #8292a1;
-    font-size: 19px;
+.notif-btn {
+    position: relative;
+    padding: 8px;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.notif-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.notif-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #10b981;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
 }
 
 .admin-avatar {
     width: 36px;
     height: 36px;
-    border: 1px solid #14a653;
-    background: #e7f7ed;
-    color: #14a653;
-    border-radius: 50%;
+    border: 1px solid #6ee7b7;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 9999px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .admin-info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    text-align: left;
 }
 
 .admin-info strong {
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.25;
 }
 
-.admin-info small {
-    font-size: 11px;
-    color: #8a98a8;
+.admin-info .role-badge {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 /* TOMBOL KELUAR */
 .logout {
-    color: #ee6262;
-    border: 1px solid #f3caca;
-    border-radius: 5px;
-    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 6px 12px;
     font-size: 12px;
-    margin-left: 7px;
-    background: white;
+    font-weight: 600;
+    margin-left: 4px;
+    background: #fef2f2;
     cursor: pointer;
     font-family: inherit;
-    transition: 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.15s ease;
 }
 
 .logout:hover {
-    background: #fee2e2;
-    color: #dc2626;
-    border-color: #ef4444;
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
 }
 
 .logout:active {
-    background: #dc2626;
-    color: white;
-    border-color: #dc2626;
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
 }
 
 .logout:focus-visible {
     outline: 2px solid #ef4444;
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
 /* CONTAINER */
@@ -170,6 +286,7 @@ body {
     width: calc(100% - 48px);
     max-width: none;
     margin: 25px auto;
+    flex: 1;
 }
 
 /* HERO */
@@ -715,50 +832,100 @@ tbody tr:last-child td {
 
 /* FOOTER */
 .footer {
-    width: calc(100% - 48px);
-    max-width: none;
-    margin: 195px auto 0;
-    padding: 15px 0;
-    border-top: 1px solid #e8eef4;
+    width: 100%;
+    max-width: 80rem;
+    margin: 40px auto 0;
+    padding: 16px 32px;
+    border-top: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
-    color: #8b9bad;
-    font-size: 11px;
+    align-items: center;
+    color: #64748b;
+    font-size: 12px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 900px) {
-    .navbar {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 15px 24px;
-        gap: 12px;
+@media (max-width: 1023px) {
+    .navbar-inner {
+        padding: 0 24px;
     }
 
     .nav-menu {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
+        display: none;
     }
 
-    .hero h1 {
-        font-size: 26px;
+    .mobile-nav {
+        display: flex;
     }
 
     .container {
         width: calc(100% - 32px);
     }
+
+    .footer {
+        padding: 16px 24px;
+    }
 }
 
-@media (max-width: 600px) {
-    .admin-info,
-    .notification {
+@media (max-width: 639px) {
+    .navbar-inner {
+        padding: 0 16px;
+    }
+
+    .admin-info {
         display: none;
     }
 
-    .container,
-    .footer {
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-petani,
+    .brand-cerdas {
+        font-size: 14px;
+    }
+
+    .brand-text span.brand-subtitle {
+        font-size: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 155px;
+    }
+
+    .admin {
+        gap: 6px;
+    }
+
+    .notif-btn {
+        padding: 6px;
+    }
+
+    .admin-profile {
+        padding-left: 8px;
+        gap: 6px;
+    }
+
+    .admin-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .logout {
+        padding: 6px 10px;
+        margin-left: 2px;
+        font-size: 11px;
+    }
+
+    .container {
         width: 94%;
+        margin: 18px auto;
     }
 
     .hero {
@@ -795,10 +962,22 @@ tbody tr:last-child td {
         flex-direction: column;
     }
 
+    .add-button {
+        width: 100%;
+    }
+
+    .database-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
     .footer {
         flex-direction: column;
-        gap: 9px;
-        margin-top: 70px;
+        gap: 8px;
+        padding: 16px;
+        margin-top: 28px;
+        text-align: center;
     }
 }
 </style>
@@ -808,66 +987,97 @@ tbody tr:last-child td {
 
 @php
     $halaman = request('halaman', 'pengguna');
+    $adminNama = Auth::user()->name ?? 'Admin Sistem';
+    $adminInisial = collect(explode(' ', $adminNama))
+        ->filter()
+        ->map(fn ($w) => strtoupper(substr($w, 0, 1)))
+        ->take(2)
+        ->implode('');
 @endphp
 
 <!-- NAVBAR -->
 <header class="navbar">
+    <div class="navbar-inner">
 
-    <div class="brand">
+        <a href="{{ route('admin.dashboard') }}" class="brand">
+            <img
+                src="{{ asset('images/logo-petani-cerdas.png') }}"
+                alt="Logo Petani Cerdas"
+                class="brand-logo"
+            >
 
-        <img
-            src="{{ asset('images/logo-petani-cerdas.png') }}"
-            alt="Logo Petani Cerdas"
-            class="brand-logo"
-        >
-
-        <div class="brand-text">
-            <h3>PETANI CERDAS</h3>
-            <span>Sistem Monitoring & Kontrol IoT</span>
-        </div>
-
-    </div>
-
-    <nav class="nav-menu">
-
-        <a href="?halaman=pengguna"
-           class="{{ $halaman === 'pengguna' ? 'active' : '' }}">
-            ♟ Pengguna & Langganan
+            <div class="brand-text">
+                <div class="brand-title">
+                    <span class="brand-petani">PETANI</span>
+                    <span class="brand-cerdas">CERDAS</span>
+                </div>
+                <span class="brand-subtitle">Sistem Monitoring & Kontrol IoT</span>
+            </div>
         </a>
 
-        <a href="?halaman=hardware"
-           class="{{ $halaman === 'hardware' ? 'active' : '' }}">
-            ▤ Hardware IoT
-        </a>
+        <nav class="nav-menu">
+            <a href="?halaman=pengguna"
+               class="{{ $halaman === 'pengguna' ? 'active' : '' }}">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Pengguna &amp; Langganan
+            </a>
 
-        <a href="?halaman=log"
-           class="{{ $halaman === 'log' ? 'active' : '' }}">
-            ☷ Log & Database
-        </a>
+            <a href="?halaman=hardware"
+               class="{{ $halaman === 'hardware' ? 'active' : '' }}">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                </svg>
+                Hardware IoT
+            </a>
 
-    </nav>
+            <a href="?halaman=log"
+               class="{{ $halaman === 'log' ? 'active' : '' }}">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Log &amp; Database
+            </a>
+        </nav>
 
-    <div class="admin">
-
-        <span class="notification">♧</span>
-
-        <div class="admin-avatar">AS</div>
-
-        <div class="admin-info">
-            <strong>{{ Auth::user()->name }}</strong>
-            <small>Administrator</small>
-        </div>
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-
-            <button type="submit" class="logout">
-                ⇥ Keluar
+        <div class="admin">
+            <button type="button" class="notif-btn" title="Notifikasi">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                <span class="notif-dot"></span>
             </button>
-        </form>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">{{ $adminInisial ?: 'AS' }}</div>
+
+                <div class="admin-info">
+                    <strong>{{ $adminNama }}</strong>
+                    <span class="role-badge">Administrator</span>
+                </div>
+            </div>
+
+            <form action="{{ route('logout') }}" method="POST" style="margin-left: 2px;">
+                @csrf
+
+                <button type="submit" class="logout">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Keluar
+                </button>
+            </form>
+        </div>
 
     </div>
 
+    <!-- Menu Navigasi Mobile -->
+    <nav class="mobile-nav">
+        <a href="?halaman=pengguna" class="{{ $halaman === 'pengguna' ? 'active' : '' }}">Pengguna &amp; Langganan</a>
+        <a href="?halaman=hardware" class="{{ $halaman === 'hardware' ? 'active' : '' }}">Hardware IoT</a>
+        <a href="?halaman=log" class="{{ $halaman === 'log' ? 'active' : '' }}">Log &amp; Database</a>
+    </nav>
 </header>
 
 
