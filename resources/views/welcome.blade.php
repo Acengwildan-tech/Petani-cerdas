@@ -35,27 +35,14 @@
                 <a href="#peran" class="hover:text-emerald-600 transition">Akses Pengguna</a>
             </nav>
 
-            <!-- Tombol Login / Dashboard Sesuai Role -->
+            <!-- Tombol Login -->
             <div class="flex items-center gap-3">
-                @auth
-                    @php
-                        $dashboardUrl = match(Auth::user()->role) {
-                            'admin' => route('admin.dashboard'),
-                            'penyuluh' => route('penyuluh.dashboard'),
-                            default => route('petani.dashboard'),
-                        };
-                    @endphp
-                    <a href="{{ $dashboardUrl }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
-                        Buka Dashboard
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
-                        </svg>
-                        Masuk Sistem
-                    </a>
-                @endauth
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                    </svg>
+                    Masuk Sistem
+                </a>
             </div>
         </div>
     </header>
