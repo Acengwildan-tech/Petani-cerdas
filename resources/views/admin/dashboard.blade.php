@@ -283,84 +283,126 @@ body {
 
 /* CONTAINER */
 .container {
-    width: calc(100% - 48px);
-    max-width: none;
-    margin: 25px auto;
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 24px 32px;
     flex: 1;
 }
 
-/* HERO */
+/* HERO (Konsisten dengan Petani & Penyuluh) */
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
 .hero {
     width: 100%;
-    min-height: 198px;
-    background: linear-gradient(105deg,#087b39,#138b45,#168b48);
-    border-radius: 15px;
-    color: white;
-    padding: 30px 36px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     position: relative;
     overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(to right, #0F8A3C, #16A34A);
+    color: #ffffff;
+    padding: 32px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.hero-watermark {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 176px;
+    height: 176px;
+    color: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
+    max-width: 42rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
 }
 
 .access-label {
-    display: inline-block;
-    background: #08713a;
-    border-radius: 20px;
-    padding: 7px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    padding: 4px 12px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
+    color: #ffffff;
 }
 
 .hero h1 {
     font-size: 30px;
-    margin: 13px 0 8px;
-    font-weight: 800;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0;
 }
 
 .hero p {
     font-size: 14px;
-    line-height: 1.6;
-    max-width: 750px;
-    color: #effff3;
+    line-height: 1.625;
+    color: #ecfdf5;
+    margin: 0;
 }
 
 .iot-status {
-    position: relative;
-    z-index: 2;
-    background: #ffffff22;
-    border: 1px solid #ffffff30;
-    padding: 16px 20px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+    align-self: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 16px;
+    border-radius: 12px;
+    flex-shrink: 0;
 }
 
-.iot-status small {
-    font-size: 11px;
-    font-weight: 700;
+.iot-status-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #d1fae5;
+    font-weight: 600;
+    margin: 0;
+}
+
+.iot-status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.iot-pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #6ee7b7;
+    animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    flex-shrink: 0;
 }
 
 .iot-status strong {
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
     white-space: nowrap;
-}
-
-.circle {
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    right: 25px;
-    top: -20px;
-    background: #ffffff18;
 }
 
 /* KOTAK KONTEN */
@@ -859,11 +901,22 @@ tbody tr:last-child td {
     }
 
     .container {
-        width: calc(100% - 32px);
+        padding: 24px;
     }
 
     .footer {
         padding: 16px 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .iot-status {
+        align-self: flex-start;
     }
 }
 
@@ -924,28 +977,23 @@ tbody tr:last-child td {
     }
 
     .container {
-        width: 94%;
-        margin: 18px auto;
+        padding: 16px;
     }
 
     .hero {
-        min-height: 180px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        padding: 22px;
+        padding: 24px;
+    }
+
+    .hero-watermark {
+        display: none;
     }
 
     .hero h1 {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .hero p {
-        font-size: 12px;
-    }
-
-    .iot-status {
-        width: 100%;
+        font-size: 14px;
     }
 
     .content-box {
@@ -1086,29 +1134,35 @@ tbody tr:last-child td {
 
     <!-- HERO -->
     <section class="hero">
+        <svg class="hero-watermark" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+        </svg>
 
-        <div class="hero-content">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="access-label">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    Hak Akses: Administrator Sistem
+                </span>
 
-            <span class="access-label">
-                ☰ &nbsp; Hak Akses: Administrator Sistem
-            </span>
+                <h1>Panel Kontrol Admin Sistem</h1>
 
-            <h1>Panel Kontrol Admin Sistem ⚒</h1>
+                <p>
+                    Kelola akun pengguna, verifikasi paket langganan petani,
+                    konfigurasi perangkat keras IoT, dan basis data.
+                </p>
+            </div>
 
-            <p>
-                Kelola akun pengguna, verifikasi paket langganan petani,
-                konfigurasi perangkat keras IoT, dan basis data.
-            </p>
-
+            <div class="iot-status">
+                <span class="iot-status-label">Status Perangkat IoT</span>
+                <div class="iot-status-row">
+                    <span class="iot-pulse-dot"></span>
+                    <strong>Arduino Uno + ESP8266</strong>
+                </div>
+            </div>
         </div>
-
-        <div class="iot-status">
-            <small>STATUS PERANGKAT IOT</small>
-            <strong>🟢 Arduino Uno + ESP8266</strong>
-        </div>
-
-        <div class="circle"></div>
-
     </section>
 
 
