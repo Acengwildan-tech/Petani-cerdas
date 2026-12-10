@@ -802,6 +802,19 @@
             closeRegisterModal();
         }
     }
+
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
+    (function () {
+        const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+        if (navEntries.length > 0 && navEntries[0].type === 'back_forward') {
+            window.history.pushState(null, '', window.location.href);
+        }
+    })();
 </script>
 
 </body>

@@ -169,6 +169,12 @@
         requestAnimationFrame(() => {
             document.body.classList.add('ready');
         });
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
     </script>
     @stack('scripts')
 </body>

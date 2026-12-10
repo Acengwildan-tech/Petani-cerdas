@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenyuluhDashboardController;
 use App\Http\Controllers\PetaniController;
+use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -18,12 +19,14 @@ Route::get('/', function () {
 // =========================================================
 // AUTENTIKASI (LOGIN, REGISTER, LOGOUT)
 // =========================================================
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.process');
-Route::post('/register', [AuthController::class, 'register'])->name('register.process');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware(PreventBackHistory::class)->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', PreventBackHistory::class])->group(function () {
 
     // =========================================================
     // GRUP ROUTE KHUSUS PETANI
