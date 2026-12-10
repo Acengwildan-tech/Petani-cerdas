@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenyuluhDashboardController;
 use Illuminate\Http\Request;
@@ -111,12 +112,10 @@ Route::middleware('auth')->group(function () {
     // =========================================================
     // GRUP ROUTE KHUSUS ADMINISTRATOR
     // =========================================================
-    Route::get('/admin/dashboard', function () {
-        if (Auth::user()->role !== 'admin') {
-            abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
-        }
-        return view('admin.pengguna');
-    })->name('admin.dashboard');
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::post('/admin/users', [AdminDashboardController::class, 'storeUser'])->name('admin.users.store');
+    Route::patch('/admin/users/{user}/plan', [AdminDashboardController::class, 'updateUserPlan'])->name('admin.users.update-plan');
+    Route::delete('/admin/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('admin.users.destroy');
 
     Route::get('/admin/pengguna', function () {
         if (Auth::user()->role !== 'admin') {
