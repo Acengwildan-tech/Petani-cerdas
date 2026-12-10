@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lahan;
 use App\Models\Rekomendasi;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -25,12 +26,19 @@ class PetaniController extends Controller
 
     public function tandaiDiterapkan($id)
     {
-        $userName = Auth::user()->name ?? '';
+        $user = Auth::user();
+        $userName = trim((string) ($user->name ?? ''));
+        $ownedLahanIds = $this->getOwnedLahanIds($user?->id);
 
         if (Schema::hasTable('rekomendasis')) {
             $rekomendasi = Rekomendasi::findOrFail($id);
 
-            if (! $this->belongsToPetani($rekomendasi->target, $userName)) {
+            if (! $this->belongsToPetani(
+                (string) $rekomendasi->target,
+                $userName,
+                (string) ($rekomendasi->lahan_id ?? ''),
+                $ownedLahanIds
+            )) {
                 abort(403, 'Anda tidak memiliki akses untuk catatan ini.');
             }
 
@@ -44,7 +52,12 @@ class PetaniController extends Controller
 
             foreach ($sessionList as &$item) {
                 if ((string) $item['id'] === (string) $id) {
-                    if (! $this->belongsToPetani($item['target'] ?? '', $userName)) {
+                    if (! $this->belongsToPetani(
+                        (string) ($item['target'] ?? ''),
+                        $userName,
+                        (string) ($item['lahan_id'] ?? ''),
+                        $ownedLahanIds
+                    )) {
                         abort(403, 'Anda tidak memiliki akses untuk catatan ini.');
                     }
 
@@ -71,21 +84,57 @@ class PetaniController extends Controller
 
     private function getRekomendasiForCurrentPetani(): array
     {
-        $userName = Auth::user()->name ?? '';
+        $user = Auth::user();
+        $userName = trim((string) ($user->name ?? ''));
+        $ownedLahanIds = $this->getOwnedLahanIds($user?->id);
         $all = PenyuluhDashboardController::getRekomendasiList();
 
         return array_values(array_filter(
             $all,
-            fn (array $item) => $this->belongsToPetani($item['target'] ?? '', $userName)
+            fn (array $item) => $this->belongsToPetani(
+                (string) ($item['target'] ?? ''),
+                $userName,
+                (string) ($item['lahan_id'] ?? ''),
+                $ownedLahanIds
+            )
         ));
     }
 
-    private function belongsToPetani(string $target, string $petaniName): bool
+    private function getOwnedLahanIds(?int $userId): array
     {
+        if (! $userId || ! Schema::hasTable('lahans') || ! class_exists(Lahan::class)) {
+            return [];
+        }
+
+        return Lahan::where('user_id', $userId)
+            ->pluck('id')
+            ->map(fn ($id) => (string) $id)
+            ->toArray();
+    }
+
+    private function belongsToPetani(
+        string $target,
+        string $petaniName,
+        string $lahanId = '',
+        array $ownedLahanIds = []
+    ): bool {
         if ($petaniName === '') {
             return true;
         }
 
-        return str_contains(strtolower($target), strtolower($petaniName));
+        if ($lahanId !== '' && in_array($lahanId, $ownedLahanIds, true)) {
+            return true;
+        }
+
+        $targetLower = strtolower($target);
+        $nameLower = strtolower($petaniName);
+
+        if (str_contains($targetLower, $nameLower)) {
+            return true;
+        }
+
+        $firstName = explode(' ', $nameLower)[0] ?? '';
+
+        return strlen($firstName) >= 3 && str_contains($targetLower, $firstName);
     }
 }

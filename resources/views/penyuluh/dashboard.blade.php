@@ -117,9 +117,6 @@
         <p class="text-xs text-slate-500 mt-0.5">Ringkasan rekomendasi terakhir yang dikirimkan kepada petani binaan.</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <a href="{{ route('penyuluh.riwayat_anjuran', ['buat' => 1]) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-2xs">
-          + Buat Catatan
-        </a>
         <a href="{{ route('penyuluh.riwayat_anjuran') }}" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
           Kelola Semua →
         </a>
@@ -143,7 +140,7 @@
         </div>
       @empty
         <div class="col-span-full text-center py-6 text-xs text-slate-400">
-          Belum ada catatan penyuluh. Klik "+ Buat Catatan" untuk mengirim anjuran pertama.
+          Belum ada catatan penyuluh yang dikirimkan.
         </div>
       @endforelse
     </div>

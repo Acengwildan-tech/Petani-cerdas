@@ -51,28 +51,7 @@
         </div>
     </div>
 
-    <!-- 2. Kartu Ringkasan Evaluasi Lahan -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rata-rata Kelembapan (7 Hari)</span>
-            <p class="text-2xl font-extrabold text-[#0b9444] mt-1">72%</p>
-            <p class="text-xs text-slate-500 mt-0.5">Mendekati rentang ideal (75% &ndash; 80%)</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Penyiraman Air (Selang 1)</span>
-            <p class="text-2xl font-extrabold text-slate-900 mt-1">14 Kali</p>
-            <p class="text-xs text-slate-500 mt-0.5">11 Otomatis Sensor &bull; 3 Manual</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Penyemprotan Pestisida (Selang 2)</span>
-            <p class="text-2xl font-extrabold text-amber-600 mt-1">2 Kali</p>
-            <p class="text-xs text-slate-500 mt-0.5">Terakhir dilakukan 2 hari lalu (Manual)</p>
-        </div>
-    </div>
-
-    <!-- 3. Kolom Rekomendasi Penyuluh Pertanian (Diperbesar Penuh) -->
+    <!-- 2. Kolom Rekomendasi Penyuluh Pertanian (Diperbesar Penuh) -->
     @php
         $daftarCatatan = $rekomendasiList ?? [];
         $anjuranBelumDiterapkan = collect($daftarCatatan)->where('sudah_diterapkan', false)->count();
@@ -150,7 +129,7 @@
         </div>
     </div>
 
-    <!-- 4. Tabel Riwayat Aktivitas Penyiraman & Penyemprotan IoT -->
+    <!-- 3. Tabel Riwayat Aktivitas Penyiraman & Penyemprotan IoT -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
             <div>
