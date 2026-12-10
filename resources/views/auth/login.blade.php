@@ -745,7 +745,7 @@
                     <input
                         type="email"
                         name="email"
-                        placeholder="Contoh: dedi@gmail.com"
+                        placeholder="Contoh: dedi@petanicerdas.id"
                         value="{{ session('form_type') === 'register' ? old('email') : '' }}"
                         required
                     >
