@@ -108,4 +108,44 @@
     </a>
 
   </section>
+
+  <!-- CATATAN PENYULUH TERBARU -->
+  <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">Catatan Penyuluh Terbaru</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Ringkasan rekomendasi terakhir yang dikirimkan kepada petani binaan.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="{{ route('penyuluh.riwayat_anjuran', ['buat' => 1]) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-2xs">
+          + Buat Catatan
+        </a>
+        <a href="{{ route('penyuluh.riwayat_anjuran') }}" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+          Kelola Semua →
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      @forelse (array_slice($rekomendasiList ?? [], 0, 4) as $rek)
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-emerald-700">{{ $rek['target'] }}</span>
+            <span class="text-slate-400 shrink-0">{{ $rek['waktu'] }}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-800">{{ $rek['kategori'] }}</span>
+            @if ($rek['sudah_diterapkan'] ?? false)
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">&#10003; Sudah Diterapkan</span>
+            @endif
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">{{ $rek['pesan'] }}</p>
+        </div>
+      @empty
+        <div class="col-span-full text-center py-6 text-xs text-slate-400">
+          Belum ada catatan penyuluh. Klik "+ Buat Catatan" untuk mengirim anjuran pertama.
+        </div>
+      @endforelse
+    </div>
+  </section>
 @endsection

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PenyuluhDashboardController;
+use App\Http\Controllers\PetaniController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -31,7 +32,7 @@ Route::middleware('auth')->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
-        return view('petani.dashboard');
+        return app(PetaniController::class)->dashboard();
     })->name('petani.dashboard');
 
     Route::get('/petani/jadwal-tani', function () {
@@ -52,8 +53,15 @@ Route::middleware('auth')->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
-        return view('petani.laporan');
+        return app(PetaniController::class)->laporan();
     })->name('petani.laporan');
+
+    Route::post('/petani/laporan/{id}/terapkan', function ($id) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->tandaiDiterapkan($id);
+    })->name('petani.rekomendasi.terapkan');
 
     Route::get('/petani/paket-langganan', function () {
         if (Auth::user()->role !== 'petani') {
@@ -76,7 +84,7 @@ Route::middleware('auth')->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
-        return view('penyuluh.petani-binaan');
+        return app(PenyuluhDashboardController::class)->petaniBinaan();
     })->name('penyuluh.binaan');
 
     // Halaman Riwayat Anjuran (menggunakan view riwayat_anjuran.blade.php)
@@ -84,7 +92,7 @@ Route::middleware('auth')->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
-        return view('penyuluh.riwayat_anjuran');
+        return app(PenyuluhDashboardController::class)->riwayatAnjuran();
     })->name('penyuluh.riwayat_anjuran');
 
     // CRUD Riwayat Anjuran (Create, Update, Delete)

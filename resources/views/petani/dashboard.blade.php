@@ -198,33 +198,62 @@
 
         <!-- Kolom Kanan: Rekomendasi Penyuluh -->
         <div class="bg-white rounded-2xl p-6 border border-emerald-200/80 shadow-2xs flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-3">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-[#0b9444] text-[11px] font-bold">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-                        </svg>
-                        Rekomendasi Penyuluh
-                    </span>
-                    <span class="text-[11px] text-slate-400">25 Nov 2026</span>
-                </div>
-
-                <h3 class="text-sm font-bold text-slate-900 mb-2.5">Anjuran Pemupukan Susulan &amp; Antisipasi Kutu Daun</h3>
-
-                <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
-                    "Untuk Blok A (Cabai Merah), lakukan pemupukan NPK 16-16-16 dosis 5 gr/tanaman. Kelembapan tanah harap dijaga di kisaran 75%&ndash;80%. Jika ditemukan gejala daun kering, lakukan penyemprotan pestisida nabati pada sore hari via Selang 2."
-                </div>
-            </div>
-
-            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">
-                        SA
+            @if (!empty($latestRekomendasi))
+                @php
+                    $penyuluhNama = $latestRekomendasi['penyuluh_nama'] ?? 'Ir. Siti Aminah';
+                    $inisialPenyuluh = collect(explode(' ', $penyuluhNama))
+                        ->filter()
+                        ->map(fn($w) => strtoupper(substr($w, 0, 1)))
+                        ->take(2)
+                        ->implode('');
+                @endphp
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-[#0b9444] text-[11px] font-bold">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Rekomendasi Penyuluh
+                        </span>
+                        <span class="text-[11px] text-slate-400">{{ $latestRekomendasi['tanggal'] ?? $latestRekomendasi['waktu'] }}</span>
                     </div>
-                    <span class="font-bold text-slate-800">Ir. Siti Aminah, M.P.</span>
+
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">{{ $latestRekomendasi['kategori'] }}</h3>
+                    <p class="text-[11px] font-semibold text-[#0b9444] mb-2.5">{{ $latestRekomendasi['target'] }}</p>
+
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                        {{ $latestRekomendasi['pesan'] }}
+                    </div>
                 </div>
-                <a href="{{ route('petani.laporan') }}" class="text-xs font-bold text-[#0b9444] hover:underline">Riwayat Catatan</a>
-            </div>
+
+                <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">
+                            {{ $inisialPenyuluh }}
+                        </div>
+                        <span class="font-bold text-slate-800">{{ $penyuluhNama }}</span>
+                    </div>
+                    <a href="{{ route('petani.laporan') }}" class="text-xs font-bold text-[#0b9444] hover:underline">Riwayat Catatan</a>
+                </div>
+            @else
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-[#0b9444] text-[11px] font-bold">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Rekomendasi Penyuluh
+                        </span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-xs text-slate-500 leading-relaxed">
+                        Belum ada catatan atau rekomendasi dari penyuluh lapangan untuk lahan Anda.
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-end text-xs">
+                    <a href="{{ route('petani.laporan') }}" class="text-xs font-bold text-[#0b9444] hover:underline">Riwayat Catatan</a>
+                </div>
+            @endif
         </div>
 
     </div>

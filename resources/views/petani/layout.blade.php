@@ -148,6 +148,20 @@
 
     <!-- Konten Utama dengan animasi transisi mulus -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-transition">
+        @if (session('success'))
+            <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
+                <span>{{ session('success') }}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="font-bold text-emerald-700 cursor-pointer">×</button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-center justify-between">
+                <span>{{ session('error') }}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="font-bold text-red-700 cursor-pointer">×</button>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

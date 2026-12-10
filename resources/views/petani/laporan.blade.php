@@ -73,6 +73,10 @@
     </div>
 
     <!-- 3. Kolom Rekomendasi Penyuluh Pertanian (Diperbesar Penuh) -->
+    @php
+        $daftarCatatan = $rekomendasiList ?? [];
+        $anjuranBelumDiterapkan = collect($daftarCatatan)->where('sudah_diterapkan', false)->count();
+    @endphp
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
             <div>
@@ -80,62 +84,69 @@
                 <p class="text-xs text-slate-500 mt-0.5">Anjuran dosis pupuk, evaluasi kondisi tanaman, serta instruksi penanganan hama dari penyuluh lapangan.</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b9444] text-xs font-bold self-start sm:self-auto">
-                2 Anjuran Aktif
+                {{ $anjuranBelumDiterapkan > 0 ? $anjuranBelumDiterapkan . ' Anjuran Aktif' : count($daftarCatatan) . ' Catatan Tersimpan' }}
             </span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="daftarRekomendasi">
-            <!-- Rekomendasi 1 -->
-            <div class="border border-emerald-200/90 bg-emerald-50/40 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wide">
-                            Anjuran Pemupukan
-                        </span>
-                        <span class="text-xs font-medium text-slate-400">22 Mar 2026</span>
+            @forelse ($daftarCatatan as $rek)
+                @php
+                    $isHama = str_contains(strtolower($rek['kategori'] ?? ''), 'hama');
+                    $cardClass = $isHama
+                        ? 'border-amber-200/90 bg-amber-50/40'
+                        : 'border-emerald-200/90 bg-emerald-50/40';
+                    $badgeClass = $isHama
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-emerald-100 text-emerald-800';
+                    $footerBorder = $isHama
+                        ? 'border-amber-200/60'
+                        : 'border-emerald-200/60';
+                    $penyuluhNama = $rek['penyuluh_nama'] ?? 'Ir. Siti Aminah';
+                    $inisialPenyuluh = collect(explode(' ', $penyuluhNama))
+                        ->filter()
+                        ->map(fn($w) => strtoupper(substr($w, 0, 1)))
+                        ->take(2)
+                        ->implode('');
+                    $sudahDiterapkan = (bool) ($rek['sudah_diterapkan'] ?? false);
+                @endphp
+                <div class="border {{ $cardClass }} rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md {{ $badgeClass }} text-[11px] font-bold uppercase tracking-wide">
+                                {{ $rek['kategori'] }}
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">{{ $rek['tanggal'] ?? $rek['waktu'] }}</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">{{ $rek['target'] }}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                            {{ $rek['pesan'] }}
+                        </p>
                     </div>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Dosis Pupuk NPK Susulan Blok A (Cabai Merah)</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Kelembapan Blok A terpantau sempat turun ke 45%. Pastikan penyiraman air bersih (Selang 1) dilakukan terlebih dahulu hingga tanah mencapai 75% sebelum pemberian pupuk NPK 16-16-16 (dosis 10 gr/tanaman).
-                    </p>
-                </div>
 
-                <div class="pt-3.5 border-t border-emerald-200/60 flex items-center justify-between text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">SA</span>
-                        <span class="font-semibold text-slate-700">Ir. Siti Aminah, M.P.</span>
+                    <div class="pt-3.5 border-t {{ $footerBorder }} flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">{{ $inisialPenyuluh }}</span>
+                            <span class="font-semibold text-slate-700">{{ $penyuluhNama }}</span>
+                        </div>
+                        @if ($sudahDiterapkan)
+                            <span class="inline-flex items-center gap-1 font-bold text-[#0b9444]">
+                                &#10003; Sudah Diterapkan
+                            </span>
+                        @else
+                            <form method="POST" action="{{ route('petani.rekomendasi.terapkan', $rek['id']) }}">
+                                @csrf
+                                <button type="submit" class="font-bold text-[#0b9444] hover:underline cursor-pointer">
+                                    Tandai Sudah Diterapkan
+                                </button>
+                            </form>
+                        @endif
                     </div>
-                    <button type="button" onclick="tandaiSelesai(this)" class="font-bold text-[#0b9444] hover:underline cursor-pointer">
-                        Tandai Sudah Diterapkan
-                    </button>
                 </div>
-            </div>
-
-            <!-- Rekomendasi 2 -->
-            <div class="border border-amber-200/90 bg-amber-50/40 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wide">
-                            Penanganan Hama
-                        </span>
-                        <span class="text-xs font-medium text-slate-400">19 Mar 2026</span>
-                    </div>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Pencegahan Kutu Kebul Fase Vegetatif</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Lakukan penyemprotan pestisida organik melalui Selang 2 pada pagi hari (pukul 07.00 &ndash; 08.30 WIB) dengan durasi 3 menit. Pastikan lahan kosong dari warga dan ternak saat penyemprotan berlangsung.
-                    </p>
+            @empty
+                <div class="col-span-full text-center py-8 text-xs text-slate-400">
+                    Belum ada catatan atau rekomendasi dari penyuluh lapangan untuk lahan Anda.
                 </div>
-
-                <div class="pt-3.5 border-t border-amber-200/60 flex items-center justify-between text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-slate-800 text-white font-bold text-[10px] flex items-center justify-center">SA</span>
-                        <span class="font-semibold text-slate-700">Ir. Siti Aminah, M.P.</span>
-                    </div>
-                    <span class="inline-flex items-center gap-1 font-bold text-[#0b9444]">
-                        &#10003; Sudah Diterapkan
-                    </span>
-                </div>
-            </div>
+            @endforelse
         </div>
     </div>
 
@@ -234,10 +245,6 @@
                 tr.classList.add('hidden');
             }
         });
-    }
-
-    function tandaiSelesai(btn) {
-        btn.outerHTML = '<span class="inline-flex items-center gap-1 font-bold text-[#0b9444]">&#10003; Sudah Diterapkan</span>';
     }
 </script>
 @endpush
