@@ -313,19 +313,6 @@
             box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
         }
 
-        /* GAYA IKON MATA SHOW/HIDE PASSWORD */
-        .password-field-wrapper {
-            position: relative;
-            width: 100%;
-            display: flex;
-            align-items: center;
-        }
-
-        .password-field-wrapper input {
-            width: 100%;
-            padding-right: 40px !important;
-        }
-
         .toggle-password-btn {
             position: absolute;
             right: 12px;
@@ -463,15 +450,21 @@
         .modal-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             margin-bottom: 20px;
         }
 
         .modal-header h2 {
             font-size: 1.2rem;
-            font-weight: 700;
+            font-weight: 800;
             color: #0f172a;
             margin: 0;
+        }
+
+        .modal-header p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 3px;
         }
 
         .modal-close {
@@ -497,26 +490,10 @@
 
         .modal-group label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: #334155;
-            margin-bottom: 6px;
-        }
-
-        .modal-group input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 11px 14px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            color: #0f172a;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .modal-group input:focus {
-            border-color: #059669;
+            margin-bottom: 7px;
         }
 
         .modal-submit {
@@ -530,11 +507,16 @@
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            transition: background 0.2s;
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+            transition: background 0.2s, transform 0.1s;
         }
 
         .modal-submit:hover {
             background: #047857;
+        }
+
+        .modal-submit:active {
+            transform: scale(0.99);
         }
 
         .modal-alert {
@@ -546,6 +528,7 @@
             font-size: 0.84rem;
             margin-bottom: 16px;
             text-align: left;
+            font-weight: 500;
         }
     </style>
 </head>
@@ -614,7 +597,7 @@
         </div>
     </div>
 
-    <!-- PANEL KANAN: FORM LOGIN -->
+    <!-- PANEL KANAN: FORM LOGIN (EMAIL & PASSWORD) -->
     <div class="login-panel">
         <div class="brand-header">
             <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
@@ -626,7 +609,7 @@
 
         <div class="welcome-text">
             <h3>Selamat Datang Kembali</h3>
-            <p>Silakan masuk menggunakan akun yang sudah terdaftar.</p>
+            <p>Silakan masuk menggunakan email dan password yang sudah terdaftar.</p>
         </div>
 
         <!-- PESAN ERROR LOGIN -->
@@ -636,7 +619,7 @@
             </div>
         @endif
 
-        @if($errors->any() and !$errors->hasAny(['name', 'username', 'password']))
+        @if($errors->any() && session('form_type') !== 'register')
             <div class="alert">
                 {{ $errors->first() }}
             </div>
@@ -646,19 +629,19 @@
         <form action="{{ route('login.process') }}" method="POST">
             @csrf
 
-            <!-- USERNAME -->
+            <!-- EMAIL -->
             <div class="form-group">
-                <label>Username / Email</label>
+                <label>Email</label>
                 <div class="input-box">
                     <svg viewBox="0 0 24 24">
-                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
-                        <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
                     </svg>
                     <input
-                        type="text"
+                        type="email"
                         name="email"
-                        placeholder="Masukkan username..."
-                        value="{{ old('email') }}"
+                        placeholder="Masukkan alamat email..."
+                        value="{{ session('form_type') !== 'register' ? old('email') : '' }}"
                         required
                     >
                 </div>
@@ -704,7 +687,7 @@
             </button>
         </form>
 
-        <!-- DAFTAR -->
+        <!-- TOMBOL BUKA POP-UP REGISTER -->
         <div class="register">
             Belum punya akun?
             <a href="javascript:void(0)" onclick="openRegisterModal()">Daftar Petani Baru</a>
@@ -713,15 +696,18 @@
 
 </div>
 
-<!-- MODAL POP-UP DAFTAR AKUN PETANI BARU -->
-<div id="registerModal" class="modal-overlay {{ $errors->hasAny(['name', 'username', 'password']) ? 'active' : '' }}" onclick="closeModalOnBackdrop(event)">
+<!-- MODAL POP-UP DAFTAR AKUN PETANI BARU (USERNAME, EMAIL, PASSWORD) -->
+<div id="registerModal" class="modal-overlay {{ session('form_type') === 'register' && $errors->any() ? 'active' : '' }}" onclick="closeModalOnBackdrop(event)">
     <div class="modal-card">
         <div class="modal-header">
-            <h2>Daftar Akun Petani Baru</h2>
+            <div>
+                <h2>Daftar Akun Petani Baru</h2>
+                <p>Lengkapi username, email, dan password Anda.</p>
+            </div>
             <button type="button" class="modal-close" onclick="closeRegisterModal()">&times;</button>
         </div>
 
-        @if ($errors->hasAny(['name', 'username', 'password']))
+        @if (session('form_type') === 'register' && $errors->any())
             <div class="modal-alert">
                 {{ $errors->first() }}
             </div>
@@ -730,28 +716,58 @@
         <form action="{{ route('register.process') }}" method="POST">
             @csrf
 
-            <div class="modal-group">
-                <label>Nama Lengkap</label>
-                <input type="text" name="name" placeholder="Contoh: Dedi Mulyadi" value="{{ old('name') }}" required>
-            </div>
-
+            <!-- 1. USERNAME -->
             <div class="modal-group">
                 <label>Username</label>
-                <input
-                    type="text"
-                    name="username"
-                    placeholder="Contoh: dedi@petanicerdas.id"
-                    value="{{ old('username') }}"
-                    pattern="[a-zA-Z0-9._-]+@petanicerdas\.id"
-                    title="Username harus diakhiri dengan @petanicerdas.id (contoh: dedi@petanicerdas.id)"
-                    required
-                >
+                <div class="input-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+                        <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>
+                    </svg>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Contoh: Dedi Mulyadi"
+                        value="{{ session('form_type') === 'register' ? old('username') : '' }}"
+                        required
+                    >
+                </div>
             </div>
 
+            <!-- 2. EMAIL -->
+            <div class="modal-group">
+                <label>Email</label>
+                <div class="input-box">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
+                    </svg>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Contoh: dedi@gmail.com"
+                        value="{{ session('form_type') === 'register' ? old('email') : '' }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- 3. PASSWORD -->
             <div class="modal-group">
                 <label>Password</label>
-                <div class="password-field-wrapper">
-                    <input type="password" id="registerPassword" name="password" placeholder="Buat password..." required>
+                <div class="input-box">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="10" width="14" height="11" rx="2"/>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    </svg>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        placeholder="Buat password (min. 4 karakter)..."
+                        style="padding-right: 40px;"
+                        required
+                    >
                     <button type="button" class="toggle-password-btn" onclick="togglePassword('registerPassword', this)" aria-label="Lihat Password">
                         <svg class="eye-open" viewBox="0 0 24 24">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>

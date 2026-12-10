@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
@@ -20,23 +21,24 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    public function showRegister()
+    {
+        return redirect()->route('login');
+    }
+
     public function login(Request $request)
     {
-        $request->validate([
-            'email' => 'required|string',
+        $credentials = $request->validate([
+            'email' => 'required|email',
             'password' => 'required',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'password.required' => 'Password wajib diisi.',
         ]);
 
-        $loginField = User::where('username',$request->email)->exists()
-            ? 'username'
-            : 'email';
-
-        $credentials = [
-            $loginField =>$request->email,
-            'password' => $request->password,
-        ];
-
-        if (Auth::attempt($credentials)) {$user = Auth::user();
+        if (Auth::attempt($credentials)) {
+            $user = Auth::user();
 
             if ($user->status !== 'Aktif') {
                 Auth::logout();
@@ -49,38 +51,60 @@ class AuthController extends Controller
         }
 
         return back()
-            ->with('error', 'Username/Email atau password salah!')
+            ->with('error', 'Email atau password salah!')
             ->onlyInput('email');
     }
 
     public function register(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
+        $validator = Validator::make($request->all(), [
             'username' => [
                 'required',
                 'string',
                 'max:100',
-                'regex:/^[a-zA-Z0-9._-]+@petanicerdas\.id$/',
                 'unique:users,username',
+            ],
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                'unique:users,email',
             ],
             'password' => 'required|min:4',
         ], [
-            'username.regex' => 'Username harus menggunakan format nama@petanicerdas.id (contoh: dedi@petanicerdas.id).',
+            'username.required' => 'Username wajib diisi.',
             'username.unique' => 'Username sudah dipakai, silakan gunakan nama lain.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar, silakan gunakan email lain atau langsung login.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 4 karakter.',
         ]);
 
+        if ($validator->fails()) {
+            return redirect()->route('login')
+                ->withErrors($validator)
+                ->withInput()
+                ->with('form_type', 'register');
+        }
+
+        $validated = $validator->validated();
+        $username = trim($validated['username']);
+        $email = strtolower(trim($validated['email']));
+
         $user = User::create([
-            'name' => $request->name,
-            'username' => strtolower($request->username),
-            'email' => strtolower($request->username),
-            'password' => Hash::make($request->password),
+            'name' => $username,
+            'username' => $username,
+            'email' => $email,
+            'password' => Hash::make($validated['password']),
             'role' => 'petani',
             'plan' => 'free',
             'status' => 'Aktif',
         ]);
 
-        Auth::login($user);$request->session()->regenerate();
+        Auth::login($user);
+        $request->session()->regenerate();
 
         return redirect()->route('petani.dashboard');
     }
@@ -89,7 +113,8 @@ class AuthController extends Controller
     {
         Auth::logout();
 
-        $request->session()->invalidate();$request->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('login');
     }

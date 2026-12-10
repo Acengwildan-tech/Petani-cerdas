@@ -22,6 +22,7 @@ Route::get('/', function () {
 Route::middleware(PreventBackHistory::class)->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.process');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
@@ -90,7 +91,6 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         return app(PenyuluhDashboardController::class)->petaniBinaan();
     })->name('penyuluh.binaan');
 
-    // Halaman Riwayat Anjuran (menggunakan view riwayat_anjuran.blade.php)
     Route::get('/penyuluh/riwayat-anjuran', function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
@@ -98,7 +98,6 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         return app(PenyuluhDashboardController::class)->riwayatAnjuran();
     })->name('penyuluh.riwayat_anjuran');
 
-    // CRUD Riwayat Anjuran (Create, Update, Delete)
     Route::post('/penyuluh/riwayat-anjuran', function (Request $request) {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
