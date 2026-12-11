@@ -264,8 +264,8 @@
 @endsection
 
 @push('scripts')
-<script>
-    const jadwalData = @json($jadwalList->map(function($item) {
+@php
+    $jadwalJson = $jadwalList->map(function ($item) {
         return [
             'id' => $item->id,
             'komoditas' => $item->komoditas,
@@ -277,7 +277,10 @@
             'fase_label' => $item->fase_label,
             'status' => $item->status,
         ];
-    }));
+    })->values();
+@endphp
+<script>
+    const jadwalData = @json($jadwalJson);
 
     function cekDanBukaModalTambah() {
         const aktifCount = jadwalData.filter(d => d.status !== 'dipanen').length;
@@ -319,7 +322,7 @@
         document.getElementById('inputTglPupuk').value = item.tgl_pupuk;
         document.getElementById('inputJenisPupuk').value = item.jenis_pupuk;
         document.getElementById('inputTglPanen').value = item.tgl_panen;
-        document.getElementById('inputFaseLabel').value = item.faseLabel;
+        document.getElementById('inputFaseLabel').value = item.fase_label;
 
         const modal = document.getElementById('modalJadwal');
         modal.classList.remove('hidden');
