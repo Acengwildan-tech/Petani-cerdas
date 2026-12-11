@@ -2,6 +2,13 @@
 
 @section('title', 'Dashboard Utama')
 
+@php
+    $user = Auth::user();
+    $hasIoTAccess = $user && method_exists($user, 'hasFeatureAccess')
+        ? $user->hasFeatureAccess('kontrol')
+        : str_contains(strtolower($user->plan ?? $user->paket ?? ''), 'iot');
+@endphp
+
 @section('content')
 <div class="space-y-6">
 
@@ -22,7 +29,7 @@
                 </span>
 
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
-                    Selamat Datang, {{ Auth::user()->name ?? 'Budi Santoso' }}! 👋
+                    Selamat Datang, {{ $user->name ?? 'Budi Santoso' }}! 👋
                 </h1>
 
                 <p class="text-sm text-emerald-50 leading-relaxed">
@@ -32,12 +39,14 @@
 
             <!-- Kanan: Tombol Upgrade Paket & Status Perangkat IoT -->
             <div class="flex flex-wrap items-center gap-3 self-start md:self-center shrink-0">
-                <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                    Upgrade Paket
-                </a>
+                @if (!$hasIoTAccess)
+                    <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        Upgrade Paket
+                    </a>
+                @endif
 
                 <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3">
                     <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Status Perangkat IoT</p>
@@ -50,7 +59,8 @@
         </div>
     </section>
 
-    <!-- 2. Banner Notifikasi Paket Gratis (Trial Dasar) -->
+    <!-- 2. Banner Notifikasi Paket Gratis (Hanya muncul jika belum Premium IoT) -->
+    @if (!$hasIoTAccess)
     <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -67,12 +77,13 @@
             Lihat Paket Langganan
         </a>
     </div>
+    @endif
 
-    <!-- 3. Tiga Kartu Monitoring Sensor & Aktuator dengan Overlay Terkunci (Paket Premium IoT) -->
+    <!-- 3. Tiga Kartu Monitoring Sensor & Aktuator -->
     <div class="relative rounded-2xl overflow-hidden">
         
-        <!-- Latar Belakang 3 Kartu Sensor (Blur sesuai tampilan Paket Gratis) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 select-none pointer-events-none blur-[3px] opacity-60">
+        <!-- 3 Kartu Sensor (Blur otomatis hilang jika $hasIoTAccess bernilai true) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 {{ $hasIoTAccess ? '' : 'select-none pointer-events-none blur-[3px] opacity-60' }}">
             <!-- Kartu 1 -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
@@ -106,7 +117,7 @@
                 </div>
                 <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-400">
                     <span>Kanal 1 - Relay A</span>
-                    <span class="font-bold text-blue-600">Nyalakan Manual</span>
+                    <a href="{{ Route::has('petani.kontrol') ? route('petani.kontrol') : '#' }}" class="font-bold text-blue-600 hover:underline">Nyalakan Manual</a>
                 </div>
             </div>
 
@@ -125,13 +136,13 @@
                 </div>
                 <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-400">
                     <span>Kanal 2 - Relay B</span>
-                    <span class="font-bold text-rose-600">Semprot Pestisida</span>
+                    <a href="{{ Route::has('petani.kontrol') ? route('petani.kontrol') : '#' }}" class="font-bold text-rose-600 hover:underline">Semprot Pestisida</a>
                 </div>
             </div>
         </div>
 
         <!-- Overlay Gelap Terkunci di Tengah -->
-        @if (!Auth::user()->hasFeatureAccess('kontrol'))
+        @if (!$hasIoTAccess)
         <div class="absolute inset-0 bg-slate-700/75 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-6">
             <div class="w-11 h-11 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-md mb-3">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -140,7 +151,7 @@
             </div>
             <h3 class="text-base sm:text-lg font-bold text-white">Pemantauan Sensor &amp; Aktuator IoT Terkunci</h3>
             <p class="text-xs text-slate-200 max-w-md mt-1 leading-relaxed">
-                @if (Auth::user()->isTrialExpired())
+                @if ($user && method_exists($user, 'isTrialExpired') && $user->isTrialExpired())
                     Masa trial gratis 7 hari Anda telah berakhir. Upgrade paket langganan untuk membuka kembali seluruh fitur.
                 @else
                     Fitur pembacaan sensor FC-28 secara real-time dan kendali Selang Air / Pestisida hanya tersedia pada paket <strong>Premium IoT (Rp199.000/bulan)</strong>.

@@ -20,7 +20,7 @@ class PetaniController extends Controller
         $nearestJadwal = null;
         if (Schema::hasTable('jadwal_tanams')) {
             $nearestJadwal = JadwalTanam::where('user_id', Auth::id())
-                ->where('status', 'aktif')
+                ->where('status', '!=', 'dipanen')
                 ->orderBy('tgl_panen', 'asc')
                 ->first();
         }
@@ -32,7 +32,7 @@ class PetaniController extends Controller
     {
         $user = Auth::user();
         $jadwalList = JadwalTanam::where('user_id', $user->id)
-            ->where('status', 'aktif')
+            ->where('status', '!=', 'dipanen')
             ->orderBy('tgl_panen', 'asc')
             ->get();
 
@@ -157,7 +157,9 @@ class PetaniController extends Controller
         $jadwal->status = 'dipanen';
         $jadwal->save();
 
-        return redirect()->route('petani.laporan')->with('success', 'Data panen berhasil disimpan dan pindah ke riwayat panen.');
+        $redirectRoute = $user->hasFeatureAccess('laporan') ? 'petani.laporan' : 'petani.jadwal';
+
+        return redirect()->route($redirectRoute)->with('success', 'Data panen berhasil disimpan dan pindah ke riwayat panen.');
     }
 
     public function laporan()

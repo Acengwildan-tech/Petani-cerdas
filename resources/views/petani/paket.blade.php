@@ -2,12 +2,21 @@
 
 @section('title', 'Paket Langganan & Layanan Tambahan')
 
+@php
+    $user = Auth::user();
+    $planRaw = strtolower(trim($user->plan ?? $user->paket ?? ''));
+    $planLabelRaw = strtolower(trim(method_exists($user, 'planLabel') ? $user->planLabel() : $planRaw));
+
+    $isBasicActive = str_contains($planRaw, 'basic') || str_contains($planLabelRaw, 'basic');
+    $isLengkapActive = str_contains($planRaw, 'lengkap') || str_contains($planLabelRaw, 'lengkap');
+    $isIoTActive = !$isLengkapActive && ($planRaw === 'iot' || str_contains($planRaw, 'premium iot') || str_contains($planLabelRaw, 'premium iot'));
+@endphp
+
 @section('content')
 <div class="space-y-6">
 
-    <!-- 1. Hero Banner (Hijau Cerah + Siluet Daun, Teks Diselaraskan dengan Halaman Paket Langganan) -->
+    <!-- 1. Hero Banner -->
     <div class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
-        <!-- Siluet Daun di Sisi Kanan -->
         <svg class="pointer-events-none absolute right-6 -bottom-4 w-44 h-44 text-white/10" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
         </svg>
@@ -38,7 +47,7 @@
                         <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                         </svg>
-                        <span id="banner-paket-aktif" class="text-xs font-extrabold">{{ Auth::user()->planLabel() }}</span>
+                        <span id="banner-paket-aktif" class="text-xs font-extrabold">{{ $user->planLabel() }}</span>
                     </div>
                 </div>
 
@@ -75,7 +84,7 @@
 
             <div class="pt-1">
                 <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-xs text-slate-600">
-                    Status Langganan Anda Saat Ini: <strong id="status-paket-aktif" class="text-slate-900">{{ Auth::user()->planLabel() }}</strong>
+                    Status Langganan Anda Saat Ini: <strong id="status-paket-aktif" class="text-slate-900">{{ $user->planLabel() }}</strong>
                 </span>
             </div>
         </div>
@@ -84,7 +93,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-9 items-stretch">
 
             <!-- Paket 1: Premium Basic -->
-            <div class="rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between shadow-2xs hover:border-emerald-300 transition">
+            <div class="rounded-2xl border {{ $isBasicActive ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200/90 bg-white hover:border-emerald-300' }} p-6 flex flex-col justify-between shadow-2xs transition">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Premium Basic</h3>
                     <div class="mt-2 flex items-baseline gap-1">
@@ -122,13 +131,17 @@
                 </div>
 
                 <div class="mt-7 space-y-2.5">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20Basic%20(Rp49.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                        Pesan via WhatsApp
-                    </a>
-                    <button type="button" onclick="simulasiAktifkan('Premium Basic')" class="w-full py-2 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 text-[11px] font-semibold transition cursor-pointer">
-                        Simulasi Aktifkan Paket Basic
-                    </button>
+                    @if ($isBasicActive)
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-emerald-100/90 border border-emerald-300 text-[#0b9444] text-xs font-extrabold flex items-center justify-center gap-1.5">
+                            <span>&#10003;</span>
+                            <span>Paket Aktif</span>
+                        </div>
+                    @else
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20Basic%20(Rp49.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Pesan via WhatsApp
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -202,18 +215,22 @@
                 </div>
 
                 <div class="mt-7 space-y-2.5">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20IoT%20(Rp199.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                        Pesan via WhatsApp
-                    </a>
-                    <button type="button" onclick="simulasiAktifkan('Premium IoT')" class="w-full py-2 px-4 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/80 text-amber-900 text-[11px] font-bold transition cursor-pointer">
-                        Simulasi Aktifkan Paket Premium IoT
-                    </button>
+                    @if ($isIoTActive)
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-emerald-100/90 border border-emerald-300 text-[#0b9444] text-xs font-extrabold flex items-center justify-center gap-1.5">
+                            <span>&#10003;</span>
+                            <span>Paket Aktif</span>
+                        </div>
+                    @else
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20paket%20Premium%20IoT%20(Rp199.000%2Fbulan)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Pesan via WhatsApp
+                        </a>
+                    @endif
                 </div>
             </div>
 
             <!-- Paket 3: Paket Lengkap IoT -->
-            <div class="rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between shadow-2xs hover:border-emerald-300 transition">
+            <div class="rounded-2xl border {{ $isLengkapActive ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200/90 bg-white hover:border-emerald-300' }} p-6 flex flex-col justify-between shadow-2xs transition">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Paket Lengkap IoT</h3>
                     <div class="mt-2 flex items-baseline gap-1">
@@ -243,13 +260,17 @@
                 </div>
 
                 <div class="mt-7 space-y-2.5">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20Paket%20Lengkap%20IoT%20(Rp2.350.000%20sekali%20bayar)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                        Pesan via WhatsApp
-                    </a>
-                    <button type="button" onclick="simulasiAktifkan('Paket Lengkap IoT')" class="w-full py-2 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 text-[11px] font-semibold transition cursor-pointer">
-                        Simulasi Aktifkan Paket Lengkap
-                    </button>
+                    @if ($isLengkapActive)
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-emerald-100/90 border border-emerald-300 text-[#0b9444] text-xs font-extrabold flex items-center justify-center gap-1.5">
+                            <span>&#10003;</span>
+                            <span>Paket Aktif</span>
+                        </div>
+                    @else
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Petani%20Cerdas%2C%20saya%20ingin%20memesan%20Paket%20Lengkap%20IoT%20(Rp2.350.000%20sekali%20bayar)." target="_blank" class="w-full py-2.5 px-4 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Pesan via WhatsApp
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -371,21 +392,3 @@
 
 </div>
 @endsection
-
-@push('scripts')
-<script>
-    function simulasiAktifkan(namaPaket) {
-        const statusEl = document.getElementById('status-paket-aktif');
-        const bannerStatusEl = document.getElementById('banner-paket-aktif');
-        
-        statusEl.textContent = namaPaket + ' (Aktif - Simulasi)';
-        statusEl.className = 'text-[#0b9444] font-extrabold';
-        
-        if (bannerStatusEl) {
-            bannerStatusEl.textContent = namaPaket;
-        }
-        
-        alert('Simulasi berhasil: Paket akun Anda saat ini diatur menjadi ' + namaPaket + '.');
-    }
-</script>
-@endpush

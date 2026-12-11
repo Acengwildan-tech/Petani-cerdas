@@ -5,6 +5,12 @@
 @section('content')
 <div class="space-y-6">
 
+@php
+    $user = Auth::user();
+    $paketUser = strtolower(trim($user->plan ?? $user->paket ?? 'free'));
+    $isFreeTrial = in_array($paketUser, ['', 'free', 'gratis', 'trial']);
+@endphp
+
     <!-- 1. Hero Banner -->
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F8A3C] to-[#16A34A] text-white p-6 sm:p-8 shadow-sm">
         <svg class="hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 text-white/10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
@@ -31,12 +37,14 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 self-start md:self-center shrink-0">
-                <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                    Upgrade Paket
-                </a>
+                @if ($isFreeTrial)
+                    <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        Upgrade Paket
+                    </a>
+                @endif
 
                 <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3">
                     <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Status Perangkat IoT</p>
@@ -57,12 +65,14 @@
             <div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Agendakan Pemeliharaan Lahan</h2>
-                    <span id="badgeKuota" class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-800 text-[11px] font-bold">
-                        Kuota Gratis: Maks. 2 Jadwal
-                    </span>
+                    @if ($isFreeTrial)
+                        <span id="badgeKuota" class="px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-800 text-[11px] font-bold">
+                            Kuota Gratis: Maks. 2 Jadwal
+                        </span>
+                    @endif
                 </div>
                 <p class="text-xs text-slate-500 mt-1">
-                    Pilih komoditas & tanggal tanam → sistem isi otomatis estimasi panen, jadwal pupuk & penyemprotan.
+                    Pilih komoditas &amp; tanggal tanam → sistem isi otomatis estimasi panen, jadwal pupuk &amp; penyemprotan.
                 </p>
             </div>
 

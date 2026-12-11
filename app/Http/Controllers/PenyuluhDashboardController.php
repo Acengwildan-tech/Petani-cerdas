@@ -259,7 +259,7 @@ class PenyuluhDashboardController extends Controller
     {
         if (Schema::hasTable('jadwal_tanams') && class_exists(\App\Models\JadwalTanam::class)) {
             $jadwalRows = \App\Models\JadwalTanam::with('user')
-                ->where('status', 'aktif')
+                ->where('status', '!=', 'dipanen')
                 ->orderBy('tgl_panen', 'asc')
                 ->get();
 
