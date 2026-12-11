@@ -23,6 +23,9 @@ class JadwalTanam extends Model
         'tgl_panen',
         'fase_label',
         'status',
+        'pemupukan_detail',
+        'penyemprotan_detail',
+        'fase_detail',
     ];
 
     protected function casts(): array
@@ -32,6 +35,9 @@ class JadwalTanam extends Model
             'tgl_pupuk' => 'date',
             'tgl_panen' => 'date',
             'status' => 'string',
+            'pemupukan_detail' => 'array',
+            'penyemprotan_detail' => 'array',
+            'fase_detail' => 'array',
         ];
     }
 

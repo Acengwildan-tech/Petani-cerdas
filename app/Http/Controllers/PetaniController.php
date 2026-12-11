@@ -39,7 +39,9 @@ class PetaniController extends Controller
             ->orderBy('tgl_tanam', 'desc')
             ->get();
 
-        return view('petani.jadwal', compact('jadwalList'));
+        $komoditasConfig = config('komoditas.komoditas');
+
+        return view('petani.jadwal', compact('jadwalList', 'komoditasConfig'));
     }
 
     public function storeJadwal(Request $request)
@@ -54,6 +56,9 @@ class PetaniController extends Controller
             'jenis_pupuk' => 'required|string|max:255',
             'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
             'fase_label' => 'required|string|max:255',
+            'pemupukan_detail' => 'nullable|json',
+            'penyemprotan_detail' => 'nullable|json',
+            'fase_detail' => 'nullable|json',
         ]);
 
         $validated['user_id'] = $user->id;
@@ -77,6 +82,9 @@ class PetaniController extends Controller
             'jenis_pupuk' => 'required|string|max:255',
             'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
             'fase_label' => 'required|string|max:255',
+            'pemupukan_detail' => 'nullable|json',
+            'penyemprotan_detail' => 'nullable|json',
+            'fase_detail' => 'nullable|json',
         ]);
 
         $jadwal->update($validated);
