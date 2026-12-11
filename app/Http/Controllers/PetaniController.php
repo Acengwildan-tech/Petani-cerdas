@@ -17,14 +17,23 @@ class PetaniController extends Controller
         $rekomendasiList = $this->getRekomendasiForCurrentPetani();
         $latestRekomendasi = $rekomendasiList[0] ?? null;
 
-        return view('petani.dashboard', compact('latestRekomendasi'));
+        $nearestJadwal = null;
+        if (Schema::hasTable('jadwal_tanams')) {
+            $nearestJadwal = JadwalTanam::where('user_id', Auth::id())
+                ->where('status', 'aktif')
+                ->orderBy('tgl_panen', 'asc')
+                ->first();
+        }
+
+        return view('petani.dashboard', compact('latestRekomendasi', 'nearestJadwal'));
     }
 
     public function jadwal()
     {
         $user = Auth::user();
         $jadwalList = JadwalTanam::where('user_id', $user->id)
-            ->orderBy('tgl_tanam', 'desc')
+            ->where('status', 'aktif')
+            ->orderBy('tgl_panen', 'asc')
             ->get();
 
         foreach ($jadwalList as $jadwal) {

@@ -32,4 +32,60 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isTrialExpired(): bool
+    {
+        if ($this->role !== 'petani' || $this->plan !== 'free' || ! $this->created_at) {
+            return false;
+        }
+
+        return $this->created_at->copy()->addDays(7)->isPast();
+    }
+
+    public function trialDaysRemaining(): int
+    {
+        if ($this->plan !== 'free' || ! $this->created_at) {
+            return 0;
+        }
+
+        $days = (int) now()->startOfDay()->diffInDays($this->created_at->copy()->addDays(7)->startOfDay(), false);
+
+        return max(0, $days);
+    }
+
+    public function hasFeatureAccess(string $feature): bool
+    {
+        if ($this->role !== 'petani') {
+            return true;
+        }
+
+        if ($feature === 'paket') {
+            return true;
+        }
+
+        if ($this->isTrialExpired()) {
+            return false;
+        }
+
+        return match ($this->plan) {
+            'iot', 'pro' => true,
+            'basic' => in_array($feature, ['dashboard', 'jadwal', 'laporan'], true),
+            default => in_array($feature, ['dashboard', 'jadwal'], true),
+        };
+    }
+
+    public function planLabel(): string
+    {
+        if ($this->plan === 'free') {
+            return $this->isTrialExpired()
+                ? 'Trial Habis (Terkunci)'
+                : 'Gratis (Trial ' . $this->trialDaysRemaining() . ' Hari)';
+        }
+
+        return match ($this->plan) {
+            'basic' => 'Premium Basic',
+            'iot', 'pro' => 'Premium IoT',
+            default => 'Gratis (Trial Dasar)',
+        };
+    }
 }

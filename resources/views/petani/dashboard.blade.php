@@ -131,6 +131,7 @@
         </div>
 
         <!-- Overlay Gelap Terkunci di Tengah -->
+        @if (!Auth::user()->hasFeatureAccess('kontrol'))
         <div class="absolute inset-0 bg-slate-700/75 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-6">
             <div class="w-11 h-11 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-md mb-3">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -139,7 +140,11 @@
             </div>
             <h3 class="text-base sm:text-lg font-bold text-white">Pemantauan Sensor &amp; Aktuator IoT Terkunci</h3>
             <p class="text-xs text-slate-200 max-w-md mt-1 leading-relaxed">
-                Fitur pembacaan sensor FC-28 secara real-time dan kendali Selang Air / Pestisida hanya tersedia pada paket <strong>Premium IoT (Rp199.000/bulan)</strong>.
+                @if (Auth::user()->isTrialExpired())
+                    Masa trial gratis 7 hari Anda telah berakhir. Upgrade paket langganan untuk membuka kembali seluruh fitur.
+                @else
+                    Fitur pembacaan sensor FC-28 secara real-time dan kendali Selang Air / Pestisida hanya tersedia pada paket <strong>Premium IoT (Rp199.000/bulan)</strong>.
+                @endif
             </p>
             <a href="{{ Route::has('petani.paket') ? route('petani.paket') : '#' }}" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold shadow-sm transition">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -148,6 +153,7 @@
                 Upgrade ke Premium IoT
             </a>
         </div>
+        @endif
     </div>
 
     <!-- 4. Baris Bawah 2 Kolom: Ringkasan Jadwal Pertanian & Rekomendasi Penyuluh -->
@@ -170,29 +176,29 @@
                     <!-- Sub-kartu 1 -->
                     <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Komoditas &amp; Tgl Tanam</span>
-                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">Cabai Merah (Blok A)</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Tanam: 2026-03-10</p>
+                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal ? $nearestJadwal->komoditas . ' (' . $nearestJadwal->blok . ')' : 'Belum ada data' }}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Tanam: {{ $nearestJadwal && $nearestJadwal->tgl_tanam ? $nearestJadwal->tgl_tanam->format('Y-m-d') : '-' }}</p>
                     </div>
 
                     <!-- Sub-kartu 2 (Highlight Hijau) -->
                     <div class="bg-emerald-50/60 border border-emerald-300 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-[#0b9444]">Jadwal Pemupukan</span>
-                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">2026-03-25</p>
-                        <p class="text-[11px] font-semibold text-[#0b9444] mt-0.5">NPK 16-16-16</p>
+                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal && $nearestJadwal->tgl_pupuk ? $nearestJadwal->tgl_pupuk->format('Y-m-d') : '-' }}</p>
+                        <p class="text-[11px] font-semibold text-[#0b9444] mt-0.5">{{ $nearestJadwal->jenis_pupuk ?? 'Belum terjadwal' }}</p>
                     </div>
 
                     <!-- Sub-kartu 3 -->
                     <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimasi Panen</span>
-                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">2026-06-10</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Berdasarkan siklus</p>
+                        <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal && $nearestJadwal->tgl_panen ? $nearestJadwal->tgl_panen->format('Y-m-d') : '-' }}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Panen terdekat</p>
                     </div>
                 </div>
             </div>
 
             <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="text-slate-500">Komoditas Aktif Utama: <strong class="text-slate-800">Cabai Merah (Blok A)</strong></span>
-                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] text-[11px] font-semibold">Fase Vegetatif</span>
+                <span class="text-slate-500">Panen Paling Dekat: <strong class="text-slate-800">{{ $nearestJadwal ? $nearestJadwal->komoditas . ' (' . $nearestJadwal->blok . ')' : 'Belum ada tanaman aktif' }}</strong></span>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-[#0b9444] text-[11px] font-semibold">{{ $nearestJadwal->fase_label ?? 'Siap Tanam' }}</span>
             </div>
         </div>
 

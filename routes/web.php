@@ -43,6 +43,9 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+        if (! Auth::user()->hasFeatureAccess('jadwal')) {
+            return redirect()->route('petani.paket')->with('error', 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.');
+        }
         return app(PetaniController::class)->jadwal();
     })->name('petani.jadwal');
 
@@ -85,12 +88,18 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+        if (! Auth::user()->hasFeatureAccess('kontrol')) {
+            return redirect()->route('petani.paket')->with('error', 'Fitur Kontrol IoT terkunci. Silakan upgrade ke paket Premium IoT.');
+        }
         return view('petani.kontrol');
     })->name('petani.kontrol');
 
     Route::get('/petani/laporan', function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        if (! Auth::user()->hasFeatureAccess('laporan')) {
+            return redirect()->route('petani.paket')->with('error', 'Fitur Laporan terkunci. Silakan upgrade ke paket Premium Basic atau Premium IoT.');
         }
         return app(PetaniController::class)->laporan();
     })->name('petani.laporan');

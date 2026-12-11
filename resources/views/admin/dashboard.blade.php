@@ -584,7 +584,7 @@ tbody tr:last-child td {
 
 .modal-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: none;
     border-radius: 15px;
     width: 100%;
     max-width: 480px;

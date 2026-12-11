@@ -257,6 +257,38 @@ class PenyuluhDashboardController extends Controller
 
     private function getLahanBinaan(): array
     {
+        if (Schema::hasTable('jadwal_tanams') && class_exists(\App\Models\JadwalTanam::class)) {
+            $jadwalRows = \App\Models\JadwalTanam::with('user')
+                ->where('status', 'aktif')
+                ->orderBy('tgl_panen', 'asc')
+                ->get();
+
+            if ($jadwalRows->isNotEmpty()) {
+                return $jadwalRows->map(function ($jadwal, $idx) {
+                    $isTomat = strtolower((string) $jadwal->komoditas) === 'tomat';
+                    $tglPupukFormatted = $jadwal->tgl_pupuk
+                        ? $jadwal->tgl_pupuk->format('d M Y') . ($jadwal->jenis_pupuk ? ' (' . $jadwal->jenis_pupuk . ')' : '')
+                        : ($jadwal->jenis_pupuk ?? '-');
+
+                    return [
+                        'id' => (string) $jadwal->id,
+                        'petani' => $jadwal->user->name ?? 'Petani Binaan',
+                        'blok' => $jadwal->blok,
+                        'perangkat' => 'Arduino #' . str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+                        'komoditas' => $jadwal->komoditas,
+                        'warna_dot' => $isTomat ? 'bg-blue-500' : 'bg-emerald-500',
+                        'tgl_tanam' => $jadwal->tgl_tanam ? $jadwal->tgl_tanam->format('d M Y') : '-',
+                        'fase' => $jadwal->fase_label ?? 'Fase Vegetatif',
+                        'badge_fase' => $isTomat ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700',
+                        'kelembapan' => 65,
+                        'jadwal_pupuk' => $tglPupukFormatted,
+                        'pupuk_selesai' => false,
+                        'estimasi_panen' => $jadwal->tgl_panen ? $jadwal->tgl_panen->format('d M Y') : '-',
+                    ];
+                })->toArray();
+            }
+        }
+
         // Jika tabel 'lahans' dan relasi 'user' sudah siap, ambil dari database
         if (Schema::hasTable('lahans') && class_exists(\App\Models\Lahan::class)) {
             $rows = \App\Models\Lahan::with('petani')->get();
