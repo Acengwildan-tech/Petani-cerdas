@@ -361,6 +361,7 @@
         document.getElementById('inputJenisPupuk').value = item.jenis_pupuk;
         document.getElementById('inputTglPanen').value = item.tgl_panen;
         document.getElementById('inputFaseLabel').value = item.fase_label;
+        document.getElementById('inputFaseLabel').value = item.fase_label;
 
         const modal = document.getElementById('modalJadwal');
         modal.classList.remove('hidden');

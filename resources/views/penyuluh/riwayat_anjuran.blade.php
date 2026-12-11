@@ -146,10 +146,12 @@
       @endforelse
     </div>
   </section>
+@endsection
 
-  <!-- MODAL CREATE & EDIT ANJURAN -->
-  <div id="modalRekomendasi" class="{{ $openCreateOnLoad ? 'flex' : 'hidden' }} fixed inset-0 z-50 items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+@push('scripts')
+  <!-- MODAL CREATE & EDIT ANJURAN (Diletakkan di luar <main> agar backdrop full-screen tanpa pinggiran putih) -->
+  <div id="modalRekomendasi" onclick="if (event.target === this) tutupModal()" class="{{ $openCreateOnLoad ? 'flex' : 'hidden' }} fixed inset-0 z-[999] items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
         <h3 id="modalTitle" class="text-base font-bold text-slate-900">
           Kirim Catatan &amp; Anjuran Baru
@@ -200,9 +202,7 @@
       </form>
     </div>
   </div>
-@endsection
 
-@push('scripts')
 <script>
   const modal = document.getElementById('modalRekomendasi');
   const form = document.getElementById('formRekomendasi');
