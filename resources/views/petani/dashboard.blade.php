@@ -12,7 +12,7 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- 1. Hero Banner (Disamakan dengan Desain Card Hijau Admin & Penyuluh) -->
+    <!-- 1. Hero Banner -->
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F8A3C] to-[#16A34A] text-white p-6 sm:p-8 shadow-sm">
         <svg class="hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 text-white/10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
@@ -51,15 +51,15 @@
                 <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3">
                     <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Status Perangkat IoT</p>
                     <div class="flex items-center gap-2 mt-1">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                        <span class="text-sm font-semibold">Arduino Uno</span>
+                        <span id="dash-iot-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                        <span id="dash-iot-text" class="text-sm font-semibold">Arduino Uno (Menunggu...)</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. Banner Notifikasi Paket Gratis (Hanya muncul jika belum Premium IoT) -->
+    <!-- 2. Banner Notifikasi Paket Gratis -->
     @if (!$hasIoTAccess)
     <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3.5">
@@ -82,61 +82,71 @@
     <!-- 3. Tiga Kartu Monitoring Sensor & Aktuator -->
     <div class="relative rounded-2xl overflow-hidden">
         
-        <!-- 3 Kartu Sensor (Blur otomatis hilang jika $hasIoTAccess bernilai true) -->
+        <!-- 3 Kartu Sensor -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 {{ $hasIoTAccess ? '' : 'select-none pointer-events-none blur-[3px] opacity-60' }}">
-            <!-- Kartu 1 -->
+            <!-- Kartu 1: Kelembapan Tanah -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kelembapan Tanah</span>
-                    <div class="mt-2">
-                        <span class="text-3xl font-extrabold text-slate-900">45%</span>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="dash-moisture-val" class="text-3xl font-extrabold text-slate-900">0%</span>
+                        <span id="dash-raw-val" class="text-xs text-slate-400">(Raw: 0)</span>
                     </div>
                     <div class="flex justify-between text-xs mt-2">
-                        <span class="font-semibold text-amber-600">Kering (Perlu Air)</span>
+                        <span id="dash-moisture-status" class="font-semibold text-amber-600">Menunggu Sensor...</span>
                         <span class="text-slate-500">Target: 75% - 80%</span>
                     </div>
                     <div class="w-full bg-slate-100 rounded-full h-2 mt-2">
-                        <div class="bg-amber-500 h-2 rounded-full" style="width: 45%"></div>
+                        <div id="dash-moisture-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
                 <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-400">
-                    <span>Update 2 menit lalu</span>
+                    <span id="dash-last-seen">Menunggu data Arduino...</span>
                     <span class="font-bold text-emerald-600">Sensor FC-28</span>
                 </div>
             </div>
 
-            <!-- Kartu 2 -->
+            <!-- Kartu 2: Selang 1 (Air Bersih) -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selang 1 (Air Bersih)</span>
                     <div class="mt-2 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                        <span class="text-3xl font-extrabold text-slate-900">MATI</span>
+                        <span id="dash-air-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <span id="dash-air-text" class="text-3xl font-extrabold text-slate-900">MATI</span>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3">Mode Otomatis Sensor: AKTIF</p>
+                    <div class="flex items-center justify-between text-xs mt-3">
+                        <span id="dash-mode-text" class="text-slate-500">Mode Otomatis Sensor: AKTIF</span>
+                        <button type="button" onclick="dashSetAuto()" class="text-[11px] font-bold text-[#0b9444] hover:underline cursor-pointer">
+                            Set Auto
+                        </button>
+                    </div>
                 </div>
-                <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-400">
+                <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
                     <span>Kanal 1 - Relay A</span>
-                    <a href="{{ Route::has('petani.kontrol') ? route('petani.kontrol') : '#' }}" class="font-bold text-blue-600 hover:underline">Nyalakan Manual</a>
+                    <button type="button" id="dash-btn-air" onclick="dashToggleAir()" class="font-bold text-blue-600 hover:underline cursor-pointer">
+                        Nyalakan Manual
+                    </button>
                 </div>
             </div>
 
-            <!-- Kartu 3 -->
+            <!-- Kartu 3: Selang 2 (Pestisida Hama) -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selang 2 (Pestisida Hama)</span>
                     <div class="mt-2 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                        <span class="text-3xl font-extrabold text-slate-900">MATI</span>
+                        <span id="dash-pest-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <span id="dash-pest-text" class="text-3xl font-extrabold text-slate-900">MATI</span>
                     </div>
                     <div class="flex justify-between text-xs mt-3">
                         <span class="text-slate-500">Keamanan Penggunaan</span>
                         <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">KHUSUS MANUAL</span>
                     </div>
                 </div>
-                <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-400">
+                <div class="mt-5 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
                     <span>Kanal 2 - Relay B</span>
-                    <a href="{{ Route::has('petani.kontrol') ? route('petani.kontrol') : '#' }}" class="font-bold text-rose-600 hover:underline">Semprot Pestisida</a>
+                    <button type="button" id="dash-btn-pest" onclick="dashTogglePest()" class="font-bold text-rose-600 hover:underline cursor-pointer">
+                        Semprot Pestisida
+                    </button>
                 </div>
             </div>
         </div>
@@ -184,21 +194,18 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <!-- Sub-kartu 1 -->
                     <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Komoditas &amp; Tgl Tanam</span>
                         <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal ? $nearestJadwal->komoditas . ' (' . $nearestJadwal->blok . ')' : 'Belum ada data' }}</p>
                         <p class="text-[11px] text-slate-500 mt-0.5">Tanam: {{ $nearestJadwal && $nearestJadwal->tgl_tanam ? $nearestJadwal->tgl_tanam->format('Y-m-d') : '-' }}</p>
                     </div>
 
-                    <!-- Sub-kartu 2 (Highlight Hijau) -->
                     <div class="bg-emerald-50/60 border border-emerald-300 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-[#0b9444]">Jadwal Pemupukan</span>
                         <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal && $nearestJadwal->tgl_pupuk ? $nearestJadwal->tgl_pupuk->format('Y-m-d') : '-' }}</p>
                         <p class="text-[11px] font-semibold text-[#0b9444] mt-0.5">{{ $nearestJadwal->jenis_pupuk ?? 'Belum terjadwal' }}</p>
                     </div>
 
-                    <!-- Sub-kartu 3 -->
                     <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimasi Panen</span>
                         <p class="text-xs font-extrabold text-slate-900 mt-1.5">{{ $nearestJadwal && $nearestJadwal->tgl_panen ? $nearestJadwal->tgl_panen->format('Y-m-d') : '-' }}</p>
@@ -213,7 +220,7 @@
             </div>
         </div>
 
-        <!-- Kolom Kanan: Rekomendasi Penyuluh (Dinamis dari Database) -->
+        <!-- Kolom Kanan: Rekomendasi Penyuluh -->
         <div class="bg-white rounded-2xl p-6 border border-emerald-200/80 shadow-2xs flex flex-col justify-between">
             @if (!empty($latestRekomendasi))
                 @php
@@ -278,3 +285,110 @@
 
 </div>
 @endsection
+
+@push('scripts')
+@if ($hasIoTAccess)
+<script>
+    let dashAirAktif = 0;
+    let dashPestAktif = 0;
+
+    async function muatDashboardIoT() {
+        try {
+            const res = await fetch("{{ route('petani.iot.status') }}", {
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+
+            // 1. Status Koneksi Banner Atas
+            const dotEl = document.getElementById('dash-iot-dot');
+            const textEl = document.getElementById('dash-iot-text');
+            if (dotEl && textEl) {
+                dotEl.className = data.online
+                    ? 'w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse'
+                    : 'w-2.5 h-2.5 rounded-full bg-rose-400';
+                textEl.textContent = data.online
+                    ? 'Arduino Uno (Online)'
+                    : 'Arduino Uno (Offline)';
+            }
+
+            // 2. Kartu Kelembapan Tanah
+            document.getElementById('dash-moisture-val').textContent = data.moisture + '%';
+            document.getElementById('dash-raw-val').textContent = '(Raw: ' + data.raw_value + ')';
+            document.getElementById('dash-moisture-bar').style.width = data.moisture + '%';
+            document.getElementById('dash-last-seen').textContent = data.last_seen;
+
+            const statusEl = document.getElementById('dash-moisture-status');
+            const barEl = document.getElementById('dash-moisture-bar');
+            if (data.moisture < 50) {
+                statusEl.textContent = 'Kering (Perlu Air)';
+                statusEl.className = 'font-semibold text-amber-600';
+                barEl.className = 'bg-amber-500 h-2 rounded-full transition-all duration-500';
+            } else if (data.moisture <= 80) {
+                statusEl.textContent = 'Ideal (Lembap)';
+                statusEl.className = 'font-semibold text-emerald-600';
+                barEl.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-500';
+            } else {
+                statusEl.textContent = 'Basah';
+                statusEl.className = 'font-semibold text-sky-600';
+                barEl.className = 'bg-sky-500 h-2 rounded-full transition-all duration-500';
+            }
+
+            // 3. Kartu Selang 1 (Air Bersih)
+            dashAirAktif = data.relay_air;
+            document.getElementById('dash-air-text').textContent = dashAirAktif === 1 ? 'NYALA' : 'MATI';
+            document.getElementById('dash-air-dot').className = dashAirAktif === 1
+                ? 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping'
+                : 'w-2.5 h-2.5 rounded-full bg-slate-400';
+            document.getElementById('dash-mode-text').textContent = data.mode_auto === 1
+                ? 'Mode Otomatis Sensor: AKTIF'
+                : 'Mode Otomatis Sensor: MANUAL';
+            document.getElementById('dash-btn-air').textContent = dashAirAktif === 1
+                ? 'Matikan Manual'
+                : 'Nyalakan Manual';
+
+            // 4. Kartu Selang 2 (Pestisida)
+            dashPestAktif = data.relay_pestisida;
+            document.getElementById('dash-pest-text').textContent = dashPestAktif === 1 ? 'NYALA' : 'MATI';
+            document.getElementById('dash-pest-dot').className = dashPestAktif === 1
+                ? 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping'
+                : 'w-2.5 h-2.5 rounded-full bg-slate-400';
+            document.getElementById('dash-btn-pest').textContent = dashPestAktif === 1
+                ? 'Hentikan Semprot'
+                : 'Semprot Pestisida';
+        } catch (err) {
+            console.error('Gagal memuat status IoT:', err);
+        }
+    }
+
+    async function kirimPerintahDashboard(payload) {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        await fetch("{{ route('petani.iot.control') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': token,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        muatDashboardIoT();
+    }
+
+    function dashToggleAir() {
+        kirimPerintahDashboard({ relay_air: dashAirAktif === 1 ? 0 : 1 });
+    }
+
+    function dashTogglePest() {
+        kirimPerintahDashboard({ relay_pestisida: dashPestAktif === 1 ? 0 : 1 });
+    }
+
+    function dashSetAuto() {
+        kirimPerintahDashboard({ mode_auto: 1 });
+    }
+
+    muatDashboardIoT();
+    setInterval(muatDashboardIoT, 3000);
+</script>
+@endif
+@endpush
