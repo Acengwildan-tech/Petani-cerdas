@@ -2,6 +2,11 @@
 
 @section('title', 'Input Hasil Panen')
 
+@php
+    $komoditasNama = config('komoditas.komoditas.' . $jadwal->komoditas . '.nama')
+        ?? ucwords(str_replace('_', ' ', $jadwal->komoditas));
+@endphp
+
 @section('content')
 <div class="space-y-6">
     <!-- Hero Banner -->
@@ -13,7 +18,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
-                    {{ $jadwal->komoditas }} ({{ $jadwal->blok }})
+                    {{ $komoditasNama }} ({{ $jadwal->blok }})
                 </span>
 
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -51,7 +56,7 @@
             <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
                 <div>
                     <p class="text-slate-500">Komoditas</p>
-                    <p class="font-semibold text-slate-900">{{ $jadwal->komoditas }}</p>
+                    <p class="font-semibold text-slate-900">{{ $komoditasNama }}</p>
                 </div>
                 <div>
                     <p class="text-slate-500">Blok Lahan</p>

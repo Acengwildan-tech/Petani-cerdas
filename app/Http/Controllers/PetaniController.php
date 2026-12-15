@@ -3,15 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\JadwalTanam;
-use App\Models\Lahan;
 use App\Models\Panen;
 use App\Models\Rekomendasi;
+use App\Services\PetaniNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 
 class PetaniController extends Controller
 {
+    public function __construct(
+        private readonly PetaniNotificationService $notificationService
+    ) {
+    }
     public function dashboard()
     {
         $rekomendasiList = $this->getRekomendasiForCurrentPetani();
@@ -57,23 +61,41 @@ class PetaniController extends Controller
     {
         $user = Auth::user();
 
-        $validated = $request->validate([
-            'komoditas' => 'required|string|max:255',
-            'blok' => 'required|string|max:255',
-            'tgl_tanam' => 'required|date',
-            'tgl_pupuk' => 'required|date',
-            'jenis_pupuk' => 'required|string|max:255',
-            'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
-            'fase_label' => 'required|string|max:255',
-            'pemupukan_detail' => 'nullable|json',
-            'penyemprotan_detail' => 'nullable|json',
-            'fase_detail' => 'nullable|json',
-        ]);
+        if (! $user->hasFeatureAccess('jadwal')) {
+            $message = 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.';
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'message' => $message], 403)
+                : redirect()->route('petani.paket')->with('error', $message);
+        }
 
+        if ($user->role === 'petani' && $user->plan === 'free') {
+            $activeCount = JadwalTanam::where('user_id', $user->id)
+                ->where('status', '!=', 'dipanen')
+                ->count();
+
+            if ($activeCount >= 2) {
+                $message = 'Paket Gratis maksimal mendukung 2 jadwal tanam aktif. Hapus jadwal lama atau upgrade paket.';
+                return $request->expectsJson()
+                    ? response()->json(['ok' => false, 'message' => $message], 422)
+                    : redirect()->route('petani.jadwal')->with('error', $message);
+            }
+        }
+
+        $validated = $this->validateJadwalRequest($request);
         $validated['user_id'] = $user->id;
-        $validated['status'] = 'aktif';
+        $validated['status'] = \Carbon\Carbon::parse($validated['tgl_panen'])->startOfDay()->lte(now()->startOfDay())
+            ? 'siap_panen'
+            : 'aktif';
 
-        JadwalTanam::create($validated);
+        $jadwal = JadwalTanam::create($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Jadwal tanam berhasil ditambahkan.',
+                'jadwal' => $jadwal,
+            ], 201);
+        }
 
         return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil ditambahkan.');
     }
@@ -81,8 +103,62 @@ class PetaniController extends Controller
     public function updateJadwal(Request $request, $id)
     {
         $user = Auth::user();
-        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
 
+        if (! $user->hasFeatureAccess('jadwal')) {
+            $message = 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.';
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'message' => $message], 403)
+                : redirect()->route('petani.paket')->with('error', $message);
+        }
+
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+        $validated = $this->validateJadwalRequest($request);
+
+        if ($jadwal->status !== 'dipanen') {
+            $validated['status'] = \Carbon\Carbon::parse($validated['tgl_panen'])->startOfDay()->lte(now()->startOfDay())
+                ? 'siap_panen'
+                : 'aktif';
+        }
+
+        $jadwal->update($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Jadwal tanam berhasil diperbarui.',
+                'jadwal' => $jadwal->fresh(),
+            ]);
+        }
+
+        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil diperbarui.');
+    }
+
+    public function destroyJadwal(Request $request, $id)
+    {
+        $user = Auth::user();
+
+        if (! $user->hasFeatureAccess('jadwal')) {
+            $message = 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.';
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'message' => $message], 403)
+                : redirect()->route('petani.paket')->with('error', $message);
+        }
+
+        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
+        $jadwal->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Jadwal tanam berhasil dihapus.',
+            ]);
+        }
+
+        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil dihapus.');
+    }
+
+    private function validateJadwalRequest(Request $request): array
+    {
         $validated = $request->validate([
             'komoditas' => 'required|string|max:255',
             'blok' => 'required|string|max:255',
@@ -91,23 +167,22 @@ class PetaniController extends Controller
             'jenis_pupuk' => 'required|string|max:255',
             'tgl_panen' => 'required|date|after_or_equal:tgl_tanam',
             'fase_label' => 'required|string|max:255',
-            'pemupukan_detail' => 'nullable|json',
-            'penyemprotan_detail' => 'nullable|json',
-            'fase_detail' => 'nullable|json',
+            'pemupukan_detail' => 'nullable',
+            'penyemprotan_detail' => 'nullable',
+            'fase_detail' => 'nullable',
         ]);
 
-        $jadwal->update($validated);
+        foreach (['pemupukan_detail', 'penyemprotan_detail', 'fase_detail'] as $field) {
+            $raw = $validated[$field] ?? null;
+            if (is_string($raw)) {
+                $decoded = $raw !== '' ? json_decode($raw, true) : null;
+                $validated[$field] = is_array($decoded) ? $decoded : null;
+            } elseif (! is_array($raw)) {
+                $validated[$field] = null;
+            }
+        }
 
-        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil diperbarui.');
-    }
-
-    public function destroyJadwal($id)
-    {
-        $user = Auth::user();
-        $jadwal = JadwalTanam::where('user_id', $user->id)->findOrFail($id);
-        $jadwal->delete();
-
-        return redirect()->route('petani.jadwal')->with('success', 'Jadwal tanam berhasil dihapus.');
+        return $validated;
     }
 
     public function inputPanen($id)
@@ -177,12 +252,12 @@ class PetaniController extends Controller
     {
         $user = Auth::user();
         $userName = trim((string) ($user->name ?? ''));
-        $ownedLahanIds = $this->getOwnedLahanIds($user?->id);
+        $ownedLahanIds = $this->notificationService->getOwnedLahanIds($user?->id);
 
         if (Schema::hasTable('rekomendasis')) {
             $rekomendasi = Rekomendasi::findOrFail($id);
 
-            if (! $this->belongsToPetani(
+            if (! $this->notificationService->belongsToPetani(
                 (string) $rekomendasi->target,
                 $userName,
                 (string) ($rekomendasi->lahan_id ?? ''),
@@ -201,7 +276,7 @@ class PetaniController extends Controller
 
             foreach ($sessionList as &$item) {
                 if ((string) $item['id'] === (string) $id) {
-                    if (! $this->belongsToPetani(
+                    if (! $this->notificationService->belongsToPetani(
                         (string) ($item['target'] ?? ''),
                         $userName,
                         (string) ($item['lahan_id'] ?? ''),
@@ -231,59 +306,51 @@ class PetaniController extends Controller
             ->with('success', 'Catatan penyuluh ditandai sudah diterapkan.');
     }
 
-    private function getRekomendasiForCurrentPetani(): array
+    public function notifications()
+    {
+        return response()->json(
+            $this->notificationService->getNotificationsFor(Auth::user())
+        );
+    }
+
+    public function markNotificationRead(Request $request)
+    {
+        $validated = $request->validate([
+            'key' => ['required', 'string', 'max:120'],
+        ]);
+
+        $user = Auth::user();
+        $this->notificationService->markAsRead($user, $validated['key']);
+        $data = $this->notificationService->getNotificationsFor($user);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'unread_count' => $data['unread_count'],
+            ]);
+        }
+
+        return back();
+    }
+
+    public function markAllNotificationsRead(Request $request)
     {
         $user = Auth::user();
-        $userName = trim((string) ($user->name ?? ''));
-        $ownedLahanIds = $this->getOwnedLahanIds($user?->id);
-        $all = PenyuluhDashboardController::getRekomendasiList();
+        $this->notificationService->markAllAsRead($user);
+        $data = $this->notificationService->getNotificationsFor($user);
 
-        return array_values(array_filter(
-            $all,
-            fn (array $item) => $this->belongsToPetani(
-                (string) ($item['target'] ?? ''),
-                $userName,
-                (string) ($item['lahan_id'] ?? ''),
-                $ownedLahanIds
-            )
-        ));
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'unread_count' => $data['unread_count'],
+            ]);
+        }
+
+        return back()->with('success', 'Semua notifikasi ditandai sudah dibaca.');
     }
 
-    private function getOwnedLahanIds(?int $userId): array
+    private function getRekomendasiForCurrentPetani(): array
     {
-        if (! $userId || ! Schema::hasTable('lahans') || ! class_exists(Lahan::class)) {
-            return [];
-        }
-
-        return Lahan::where('user_id', $userId)
-            ->pluck('id')
-            ->map(fn ($id) => (string) $id)
-            ->toArray();
-    }
-
-    private function belongsToPetani(
-        string $target,
-        string $petaniName,
-        string $lahanId = '',
-        array $ownedLahanIds = []
-    ): bool {
-        if ($petaniName === '') {
-            return true;
-        }
-
-        if ($lahanId !== '' && in_array($lahanId, $ownedLahanIds, true)) {
-            return true;
-        }
-
-        $targetLower = strtolower($target);
-        $nameLower = strtolower($petaniName);
-
-        if (str_contains($targetLower, $nameLower)) {
-            return true;
-        }
-
-        $firstName = explode(' ', $nameLower)[0] ?? '';
-
-        return strlen($firstName) >= 3 && str_contains($targetLower, $firstName);
+        return $this->notificationService->getRekomendasiForPetani(Auth::user());
     }
 }

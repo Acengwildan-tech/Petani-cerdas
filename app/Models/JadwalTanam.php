@@ -53,7 +53,9 @@ class JadwalTanam extends Model
 
     public function isSiapPanen(): bool
     {
-        return $this->status === 'aktif' && $this->tgl_panen <= now()->toDateString();
+        return in_array($this->status, ['aktif', 'siap_panen'], true)
+            && $this->tgl_panen !== null
+            && $this->tgl_panen->copy()->startOfDay()->lte(now()->startOfDay());
     }
 
     public function isDipanen(): bool
