@@ -4,16 +4,17 @@
 
 @section('content')
 @php
-    $userPlan = strtolower(trim((string) (Auth::user()->plan ?? 'free')));
-    // Fitur Kontrol IoT terbuka jika user memiliki paket IoT (atau paket full/enterprise)
-    $hasIotAccess = in_array($userPlan, ['iot', 'premium_iot', 'premium iot', 'pro_iot'], true);
+    $user = Auth::user();
+    $userPlan = strtolower(trim((string) ($user->plan ?? 'free')));
+    $hasIotAccess = $user && method_exists($user, 'hasFeatureAccess')
+        ? $user->hasFeatureAccess('kontrol')
+        : in_array($userPlan, ['iot', 'premium_iot', 'premium iot', 'pro_iot'], true);
 @endphp
 
 <div class="space-y-6">
 
     <!-- 1. Hero Banner -->
     <div class="relative overflow-hidden bg-gradient-to-r from-[#0b9444] to-[#12a150] rounded-2xl p-6 sm:p-8 text-white shadow-xs">
-        <!-- Siluet Daun di Sisi Kanan -->
         <svg class="pointer-events-none absolute right-6 -bottom-4 w-44 h-44 text-white/10" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
         </svg>
@@ -52,8 +53,8 @@
                     <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Monitoring IoT</span>
                     @if ($hasIotAccess)
                         <div class="flex items-center gap-2 mt-1">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                            <span class="text-sm font-bold text-white">Terhubung (Online)</span>
+                            <span id="kontrol-conn-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                            <span id="kontrol-conn-text" class="text-sm font-bold text-white">Memeriksa Perangkat...</span>
                         </div>
                     @else
                         <div class="flex items-center gap-2 mt-1">
@@ -66,7 +67,7 @@
         </div>
     </div>
 
-    <!-- WADAH KONTEN KONTROL IOT (TERKUNCI OTOMATIS JIKA BELUM PAKET IOT) -->
+    <!-- WADAH KONTEN KONTROL IOT -->
     <div class="relative rounded-2xl {{ ! $hasIotAccess ? 'overflow-hidden' : '' }}">
 
         <!-- Overlay Kunci Jika Paket Belum Premium IoT -->
@@ -102,14 +103,19 @@
             </div>
         @endif
 
-        <!-- ISI PANEL KONTROL IOT (Blur & Non-interaktif jika terkunci, normal jika sudah berlangganan) -->
+        <!-- ISI PANEL KONTROL IOT -->
         <div class="space-y-6 {{ ! $hasIotAccess ? 'select-none pointer-events-none blur-[3px] opacity-60' : '' }}">
 
             <!-- 2. Kendali Saklar Relay Dua Jalur -->
             <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
-                <div class="mb-5 pb-4 border-b border-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Kendali Saklar Relay Dua Jalur</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Uji coba respons saklar relay secara langsung untuk masing-masing saluran aktuator.</p>
+                <div class="mb-5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Kendali Saklar Relay Dua Jalur</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Uji coba respons saklar relay secara langsung untuk masing-masing saluran aktuator.</p>
+                    </div>
+                    <span id="kontrol-live-moisture" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-[#0b9444]">
+                        Kelembapan Live: 0% (Raw: 0)
+                    </span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -121,7 +127,7 @@
                                 <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#0b9444] font-bold text-xs flex items-center justify-center shrink-0">01</span>
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-900">Jalur 1 &ndash; Penyiraman Air Bersih</h3>
-                                    <p id="desc-threshold" class="text-xs text-slate-500 mt-0.5">Kanal 1 (Relay A) &bull; Aktif otomatis di bawah 50% s/d 75%</p>
+                                    <p id="desc-threshold" class="text-xs text-slate-500 mt-0.5">Kanal 1 (Pin D1) &bull; Aktif otomatis di bawah 50% s/d 75%</p>
                                 </div>
                             </div>
                             <span id="badge-relay-1" class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0">MATI</span>
@@ -130,7 +136,7 @@
                         <div class="bg-white border border-slate-200/80 px-4 py-3 rounded-xl flex justify-between items-center">
                             <span class="text-xs font-semibold text-slate-700">Mode Penyiraman Otomatis</span>
                             <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" id="toggle-auto-kontrol" checked {{ ! $hasIotAccess ? 'disabled' : '' }} class="sr-only peer">
+                                <input type="checkbox" id="toggle-auto-kontrol" onchange="ubahModeOtomatis(this.checked)" checked {{ ! $hasIotAccess ? 'disabled' : '' }} class="sr-only peer">
                                 <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0b9444]"></div>
                             </label>
                         </div>
@@ -147,7 +153,7 @@
                                 <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">02</span>
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-900">Jalur 2 &ndash; Penyemprotan Pestisida</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">Kanal 2 (Relay B) &bull; Khusus Mode Manual demi keselamatan kerja</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kanal 2 (Pin D2) &bull; Khusus Mode Manual demi keselamatan kerja</p>
                                 </div>
                             </div>
                             <span id="badge-relay-2" class="px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-600 text-[11px] font-bold shrink-0">MATI</span>
@@ -192,26 +198,32 @@
                             <p class="text-xs text-slate-500 mt-0.5">Atur ambang batas otomatis untuk penyiraman air bersih (Jalur 1).</p>
                         </div>
 
-                        <!-- Batas Bawah -->
                         <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
                             <div class="flex justify-between items-center text-xs">
                                 <label for="slider-bawah" class="font-semibold text-slate-700">Batas Bawah (Pompa Nyala Otomatis)</label>
                                 <span id="label-bawah" class="font-extrabold text-[#0b9444] text-sm">50%</span>
                             </div>
-                            <input type="range" id="slider-bawah" min="20" max="65" value="50" oninput="updateThreshold()" {{ ! $hasIotAccess ? 'disabled' : '' }} class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
+                            <input type="range" id="slider-bawah" min="20" max="65" value="50"
+                                onmousedown="sedangGeserSlider = true" ontouchstart="sedangGeserSlider = true"
+                                onchange="sedangGeserSlider = false" oninput="updateThreshold()"
+                                {{ ! $hasIotAccess ? 'disabled' : '' }}
+                                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
                             <div class="flex justify-between text-[11px] text-slate-400">
                                 <span>20% (Sangat Kering)</span>
                                 <span>65%</span>
                             </div>
                         </div>
 
-                        <!-- Batas Atas -->
                         <div class="space-y-2 bg-white border border-slate-200/80 p-4 rounded-xl">
                             <div class="flex justify-between items-center text-xs">
                                 <label for="slider-atas" class="font-semibold text-slate-700">Batas Atas (Pompa Mati Otomatis)</label>
                                 <span id="label-atas" class="font-extrabold text-[#0b9444] text-sm">75%</span>
                             </div>
-                            <input type="range" id="slider-atas" min="60" max="95" value="75" oninput="updateThreshold()" {{ ! $hasIotAccess ? 'disabled' : '' }} class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
+                            <input type="range" id="slider-atas" min="60" max="95" value="75"
+                                onmousedown="sedangGeserSlider = true" ontouchstart="sedangGeserSlider = true"
+                                onchange="sedangGeserSlider = false" oninput="updateThreshold()"
+                                {{ ! $hasIotAccess ? 'disabled' : '' }}
+                                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0b9444]">
                             <div class="flex justify-between text-[11px] text-slate-400">
                                 <span>60%</span>
                                 <span>95% (Basah)</span>
@@ -219,8 +231,8 @@
                         </div>
 
                         <div class="pt-1 flex items-center justify-between gap-3">
-                            <span id="notif-threshold" class="text-xs font-semibold text-[#0b9444] hidden">✓ Konfigurasi tersimpan ke perangkat!</span>
-                            <button type="button" onclick="simpanThreshold()" {{ ! $hasIotAccess ? 'disabled' : '' }} class="ml-auto px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
+                            <span id="notif-threshold" class="text-xs font-semibold text-[#0b9444] hidden">✓ Konfigurasi tersimpan &amp; Mode Otomatis aktif!</span>
+                            <button type="button" id="btn-simpan-threshold" onclick="simpanThreshold()" {{ ! $hasIotAccess ? 'disabled' : '' }} class="ml-auto px-5 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-semibold transition shadow-2xs cursor-pointer">
                                 Simpan Batas Sensor
                             </button>
                         </div>
@@ -235,27 +247,27 @@
 
                         <div class="space-y-2.5">
                             <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                                <span class="font-medium text-slate-700">Mikrokontroler Arduino Uno</span>
-                                <span id="status-mcu" class="font-bold text-[#0b9444]">CONNECTED (192.168.1.105)</span>
+                                <span class="font-medium text-slate-700">Mikrokontroler NodeMCU V3 (ESP8266)</span>
+                                <span id="status-mcu" class="font-bold text-amber-600">MENUNGGU SINKRONISASI...</span>
                             </div>
 
                             <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
                                 <span class="font-medium text-slate-700">Sensor Kelembapan Tanah</span>
-                                <span class="font-bold text-[#0b9444]">AKTIF (FC-28 Analog)</span>
+                                <span id="status-sensor-fc28" class="font-bold text-[#0b9444]">FC-28 Analog (Pin A0)</span>
                             </div>
 
                             <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
                                 <span class="font-medium text-slate-700">Modul Relay 2-Channel (5V)</span>
-                                <span class="font-bold text-[#0b9444]">READY</span>
+                                <span class="font-bold text-[#0b9444]">READY (Pin D1 &amp; Pin D2)</span>
                             </div>
 
                             <div class="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex justify-between items-center text-xs">
-                                <span class="font-medium text-slate-700">Catu Daya &amp; Step-Down LM2596</span>
-                                <span class="font-bold text-slate-800">DC 12V &rarr; 5.0V Stabil</span>
+                                <span class="font-medium text-slate-700">Alamat Server Lokal Laravel</span>
+                                <span class="font-bold text-slate-800">{{ request()->getHttpHost() }}</span>
                             </div>
                         </div>
 
-                        <p id="ping-result" class="text-[11px] text-slate-500 text-right">Latensi terakhir: 24 ms &bull; Terakhir dicek baru saja</p>
+                        <p id="ping-result" class="text-[11px] text-slate-500 text-right">Menunggu paket data pertama dari NodeMCU...</p>
                     </div>
 
                 </div>
@@ -281,9 +293,9 @@
                 <!-- Ringkasan Statistik Singkat Grafik -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kelembapan Rata-Rata</span>
-                        <p id="stat-rata" class="text-xl font-extrabold text-slate-900 mt-1">62.4%</p>
-                        <span class="text-[11px] font-semibold text-[#0b9444]">Kondisi Ideal (50% &ndash; 75%)</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kelembapan Saat Ini</span>
+                        <p id="stat-rata" class="text-xl font-extrabold text-slate-900 mt-1">0%</p>
+                        <span id="stat-target-ideal" class="text-[11px] font-semibold text-[#0b9444]">Target Ideal (50% &ndash; 75%)</span>
                     </div>
                     <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-4">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Frekuensi Pompa Aktif</span>
@@ -314,7 +326,7 @@
 
 @push('scripts')
 @if ($hasIotAccess)
-<!-- Modal Konfirmasi Keamanan Penyemprotan Pestisida (Hanya dirender jika akses IoT aktif) -->
+<!-- Modal Konfirmasi Keamanan Penyemprotan Pestisida -->
 <div id="modal-relay-2" onclick="if (event.target === this) tutupModalRelay2()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-[2px] hidden items-center justify-center z-[999] p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
         <div class="flex items-center gap-3 text-amber-600 mb-3">
@@ -343,27 +355,35 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     const hasIotAccess = @json($hasIotAccess);
+    const urlIotStatus = @json(route('petani.iot.status', [], false));
+    const urlIotControl = @json(route('petani.iot.control', [], false));
+    const fallbackCsrfToken = @json(csrf_token());
+
     let relay1Aktif = false;
     let relay2Aktif = false;
+    let sedangKirimPerintah = false;
+    let sedangGeserSlider = false;
     let chartInstance = null;
+    let rentangAktif = '24jam';
 
-    // Data Grafik
     const dataGrafik = {
         '24jam': {
             labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', 'Sekarang'],
-            kelembapan: [68, 64, 48, 72, 65, 47, 74, 66, 62],
-            rata: '62.4%',
+            kelembapan: [68, 64, 48, 72, 65, 47, 74, 66, 0],
             pompa: '3 Kali Penyiraman',
             pestisida: '1 Kali Siklus'
         },
         '7hari': {
-            labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
-            kelembapan: [61, 58, 65, 63, 59, 64, 62],
-            rata: '61.7%',
+            labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Hari Ini'],
+            kelembapan: [61, 58, 65, 63, 59, 64, 0],
             pompa: '18 Kali Penyiraman',
             pestisida: '2 Kali Siklus'
         }
     };
+
+    function getCsrfToken() {
+        return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || fallbackCsrfToken;
+    }
 
     function initGrafik(rentang = '24jam') {
         const canvas = document.getElementById('grafikKelembapan');
@@ -417,10 +437,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                interaction: {
-                    mode: 'index',
-                    intersect: false
-                },
+                interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: {
                         position: 'top',
@@ -429,17 +446,11 @@
                             boxWidth: 8,
                             font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
                         }
-                    },
-                    tooltip: {
-                        backgroundColor: '#0f172a',
-                        padding: 10,
-                        titleFont: { family: 'Plus Jakarta Sans', size: 12 },
-                        bodyFont: { family: 'Plus Jakarta Sans', size: 11 }
                     }
                 },
                 scales: {
                     y: {
-                        min: 20,
+                        min: 0,
                         max: 100,
                         ticks: {
                             callback: value => value + '%',
@@ -462,6 +473,7 @@
 
     function gantiRentangGrafik(rentang) {
         if (!hasIotAccess) return;
+        rentangAktif = rentang;
         const btn24 = document.getElementById('btn-24jam');
         const btn7 = document.getElementById('btn-7hari');
 
@@ -474,10 +486,8 @@
         }
 
         const ds = dataGrafik[rentang];
-        document.getElementById('stat-rata').textContent = ds.rata;
         document.getElementById('stat-pompa').textContent = ds.pompa;
         document.getElementById('stat-pestisida').textContent = ds.pestisida;
-
         initGrafik(rentang);
     }
 
@@ -501,7 +511,12 @@
 
         document.getElementById('label-bawah').textContent = bawah + '%';
         document.getElementById('label-atas').textContent = atas + '%';
-        document.getElementById('desc-threshold').textContent = `Kanal 1 (Relay A) • Aktif otomatis di bawah ${bawah}% s/d ${atas}%`;
+        document.getElementById('desc-threshold').textContent = `Kanal 1 (Pin D1) • Aktif otomatis di bawah ${bawah}% s/d ${atas}%`;
+
+        const targetIdealEl = document.getElementById('stat-target-ideal');
+        if (targetIdealEl) {
+            targetIdealEl.textContent = `Target Ideal (${bawah}% – ${atas}%)`;
+        }
 
         if (chartInstance) {
             const len = chartInstance.data.labels.length;
@@ -511,31 +526,166 @@
         }
     }
 
-    function simpanThreshold() {
-        if (!hasIotAccess) return;
-        const notif = document.getElementById('notif-threshold');
-        notif.classList.remove('hidden');
-        setTimeout(() => notif.classList.add('hidden'), 3000);
+    async function simpanThreshold() {
+        if (!hasIotAccess || sedangKirimPerintah) return;
+        sedangGeserSlider = false;
+
+        const bawah = parseInt(document.getElementById('slider-bawah').value, 10);
+        const atas = parseInt(document.getElementById('slider-atas').value, 10);
+
+        // Aktifkan mode_auto: 1 sekaligus agar batas sensor baru langsung berlaku
+        const berhasil = await kirimPerintahKontrol({
+            batas_bawah: bawah,
+            batas_atas: atas,
+            mode_auto: 1
+        });
+
+        if (berhasil) {
+            document.getElementById('toggle-auto-kontrol').checked = true;
+            const notif = document.getElementById('notif-threshold');
+            notif.classList.remove('hidden');
+            setTimeout(() => notif.classList.add('hidden'), 3000);
+        }
+    }
+
+    // =========================================================
+    // SINKRONISASI REAL-TIME DENGAN NODEMCU VIA LARAVEL API
+    // =========================================================
+    async function muatStatusKontrolIoT() {
+        if (!hasIotAccess || sedangKirimPerintah) return;
+        try {
+            const tStart = performance.now();
+            const res = await fetch(urlIotStatus, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (sedangKirimPerintah) return;
+
+            const latency = Math.max(1, Math.round(performance.now() - tStart));
+
+            // 1. Update Status Koneksi Banner & Diagnostik
+            const connDot = document.getElementById('kontrol-conn-dot');
+            const connText = document.getElementById('kontrol-conn-text');
+            const statusMcu = document.getElementById('status-mcu');
+            const pingResult = document.getElementById('ping-result');
+
+            if (data.online) {
+                connDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse';
+                connText.textContent = 'Terhubung (Online)';
+                statusMcu.textContent = 'CONNECTED (IOT-KWL-001)';
+                statusMcu.className = 'font-bold text-[#0b9444]';
+            } else {
+                connDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
+                connText.textContent = 'Terputus (Offline)';
+                statusMcu.textContent = 'OFFLINE (CEK NODEMCU)';
+                statusMcu.className = 'font-bold text-rose-600';
+            }
+
+            pingResult.textContent = `Latensi server: ${latency} ms • ${data.last_seen ?? 'Baru saja'}`;
+
+            // 2. Sinkronkan Slider Threshold dari Server (jika tersedia & user tidak sedang menggeser)
+            if (!sedangGeserSlider && data.batas_bawah !== undefined && data.batas_atas !== undefined) {
+                const srvBawah = Number(data.batas_bawah);
+                const srvAtas = Number(data.batas_atas);
+                if (!Number.isNaN(srvBawah) && !Number.isNaN(srvAtas)) {
+                    document.getElementById('slider-bawah').value = srvBawah;
+                    document.getElementById('slider-atas').value = srvAtas;
+                    updateThreshold();
+                }
+            }
+
+            // 3. Update Kelembapan Live & Titik Terakhir Grafik
+            const moisture = Number(data.moisture ?? 0);
+            const rawValue = Number(data.raw_value ?? 0);
+            document.getElementById('kontrol-live-moisture').textContent = `Kelembapan Live: ${moisture}% (Raw: ${rawValue})`;
+            document.getElementById('stat-rata').textContent = moisture + '%';
+
+            dataGrafik['24jam'].kelembapan[dataGrafik['24jam'].kelembapan.length - 1] = moisture;
+            dataGrafik['7hari'].kelembapan[dataGrafik['7hari'].kelembapan.length - 1] = moisture;
+            if (chartInstance) {
+                const ds = chartInstance.data.datasets[0].data;
+                ds[ds.length - 1] = moisture;
+                chartInstance.update('none');
+            }
+
+            // 4. Sinkronkan Toggle Auto & Relay 1 (Air Bersih)
+            document.getElementById('toggle-auto-kontrol').checked = (Number(data.mode_auto) === 1);
+            relay1Aktif = (Number(data.relay_air) === 1);
+            updateRelay1UI();
+
+            // 5. Sinkronkan Relay 2 (Pestisida)
+            relay2Aktif = (Number(data.relay_pestisida) === 1);
+            updateRelay2UI();
+        } catch (err) {
+            console.error('Gagal sinkronisasi kontrol IoT:', err);
+        }
+    }
+
+    async function kirimPerintahKontrol(payload) {
+        if (!hasIotAccess) return false;
+        sedangKirimPerintah = true;
+
+        const btn1 = document.getElementById('btn-relay-1');
+        const btn2 = document.getElementById('btn-relay-2');
+        const btnThreshold = document.getElementById('btn-simpan-threshold');
+        const toggleAuto = document.getElementById('toggle-auto-kontrol');
+
+        if (btn1) btn1.disabled = true;
+        if (btn2) btn2.disabled = true;
+        if (btnThreshold) btnThreshold.disabled = true;
+        if (toggleAuto) toggleAuto.disabled = true;
+
+        try {
+            const res = await fetch(urlIotControl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': getCsrfToken(),
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const errText = await res.text();
+                console.error('Gagal mengirim perintah kontrol:', res.status, errText);
+                alert(`Gagal mengirim perintah ke server (HTTP ${res.status}). Coba muat ulang halaman.`);
+                return false;
+            }
+
+            return true;
+        } catch (err) {
+            console.error('Error jaringan saat mengirim kontrol:', err);
+            alert('Koneksi ke server Laravel terputus. Pastikan HP masih terhubung ke Wi-Fi SERVER_API.');
+            return false;
+        } finally {
+            sedangKirimPerintah = false;
+            if (btn1) btn1.disabled = false;
+            if (btn2) btn2.disabled = false;
+            if (btnThreshold) btnThreshold.disabled = false;
+            if (toggleAuto) toggleAuto.disabled = false;
+            await muatStatusKontrolIoT();
+        }
     }
 
     function ujiPingPerangkat() {
-        if (!hasIotAccess) return;
-        const statusMcu = document.getElementById('status-mcu');
-        const pingResult = document.getElementById('ping-result');
-        statusMcu.textContent = 'MEMERIKSA KONEKSI...';
-        statusMcu.className = 'font-bold text-amber-600';
-
-        setTimeout(() => {
-            const ms = Math.floor(Math.random() * 18) + 16;
-            statusMcu.textContent = 'CONNECTED (192.168.1.105)';
-            statusMcu.className = 'font-bold text-[#0b9444]';
-            pingResult.textContent = `Latensi terakhir: ${ms} ms • Respons Arduino Uno normal`;
-        }, 600);
+        muatStatusKontrolIoT();
     }
 
-    function toggleRelay1() {
-        if (!hasIotAccess) return;
-        relay1Aktif = !relay1Aktif;
+    async function ubahModeOtomatis(isAuto) {
+        if (!hasIotAccess || sedangKirimPerintah) return;
+        const berhasil = await kirimPerintahKontrol({ mode_auto: isAuto ? 1 : 0 });
+        if (!berhasil) {
+            document.getElementById('toggle-auto-kontrol').checked = !isAuto;
+        }
+    }
+
+    function updateRelay1UI() {
         const badge = document.getElementById('badge-relay-1');
         const btn = document.getElementById('btn-relay-1');
 
@@ -552,11 +702,34 @@
         }
     }
 
-    function bukaModalRelay2() {
-        if (!hasIotAccess) return;
+    async function toggleRelay1() {
+        if (!hasIotAccess || sedangKirimPerintah) return;
+        const targetStatus = !relay1Aktif;
+        relay1Aktif = targetStatus;
+        document.getElementById('toggle-auto-kontrol').checked = false;
+        updateRelay1UI();
+
+        const berhasil = await kirimPerintahKontrol({
+            relay_air: targetStatus ? 1 : 0,
+            mode_auto: 0
+        });
+
+        if (!berhasil) {
+            relay1Aktif = !targetStatus;
+            updateRelay1UI();
+        }
+    }
+
+    async function bukaModalRelay2() {
+        if (!hasIotAccess || sedangKirimPerintah) return;
         if (relay2Aktif) {
             relay2Aktif = false;
             updateRelay2UI();
+            const berhasil = await kirimPerintahKontrol({ relay_pestisida: 0 });
+            if (!berhasil) {
+                relay2Aktif = true;
+                updateRelay2UI();
+            }
             return;
         }
         const modal = document.getElementById('modal-relay-2');
@@ -572,11 +745,16 @@
         modal.classList.remove('flex');
     }
 
-    function aktifkanRelay2() {
-        if (!hasIotAccess) return;
+    async function aktifkanRelay2() {
+        if (!hasIotAccess || sedangKirimPerintah) return;
         tutupModalRelay2();
         relay2Aktif = true;
         updateRelay2UI();
+        const berhasil = await kirimPerintahKontrol({ relay_pestisida: 1 });
+        if (!berhasil) {
+            relay2Aktif = false;
+            updateRelay2UI();
+        }
     }
 
     function updateRelay2UI() {
@@ -596,7 +774,10 @@
         }
     }
 
-    // Inisialisasi grafik saat halaman dimuat
     initGrafik('24jam');
+    if (hasIotAccess) {
+        muatStatusKontrolIoT();
+        setInterval(muatStatusKontrolIoT, 5000);
+    }
 </script>
 @endpush

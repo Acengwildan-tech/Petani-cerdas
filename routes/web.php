@@ -7,6 +7,7 @@ use App\Http\Controllers\PetaniController;
 use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 // =========================================================
@@ -93,6 +94,52 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         }
         return app(PetaniController::class)->kontrol();
     })->name('petani.kontrol');
+
+    // --- ENDPOINT LIVE MONITORING & KONTROL SAKELAR IOT ---
+    Route::get('/petani/iot/status', function () {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+
+        $id = 'IOT-KWL-001';
+        $lastTs  = Cache::get("iot_last_seen_ts_{$id}");
+        $lastStr = Cache::get("iot_last_seen_str_{$id}");
+        $isOnline = $lastTs && (now()->timestamp - $lastTs) <= 15;
+
+        return response()->json([
+            'online'          => $isOnline,
+            'last_seen'       => $lastStr ? "Update pukul {$lastStr}" : 'Menunggu data Arduino...',
+            'moisture'        => (int) Cache::get("iot_moisture_{$id}", 0),
+            'raw_value'       => (int) Cache::get("iot_raw_{$id}", 0),
+            'mode_auto'       => (int) Cache::get("iot_mode_auto_{$id}", 1),
+            'relay_air'       => (int) Cache::get("iot_relay1_{$id}", 0),
+            'relay_pestisida' => (int) Cache::get("iot_relay2_{$id}", 0),
+        ]);
+    })->name('petani.iot.status');
+
+    Route::post('/petani/iot/control', function (Request $request) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        if (! Auth::user()->hasFeatureAccess('kontrol')) {
+            return response()->json(['message' => 'Fitur Kontrol IoT terkunci. Silakan upgrade paket Anda.'], 403);
+        }
+
+        $id = 'IOT-KWL-001';
+
+        if ($request->has('mode_auto')) {
+            Cache::put("iot_mode_auto_{$id}", (int) $request->mode_auto, now()->addMinutes(10));
+        }
+        if ($request->has('relay_air')) {
+            Cache::put("iot_mode_auto_{$id}", 0, now()->addMinutes(10));
+            Cache::put("iot_relay1_{$id}", (int) $request->relay_air, now()->addMinutes(10));
+        }
+        if ($request->has('relay_pestisida')) {
+            Cache::put("iot_relay2_{$id}", (int) $request->relay_pestisida, now()->addMinutes(10));
+        }
+
+        return response()->json(['status' => 'updated']);
+    })->name('petani.iot.control');
 
     Route::post('/petani/masalah-iot', function (Request $request) {
         if (Auth::user()->role !== 'petani') {
