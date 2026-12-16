@@ -545,7 +545,7 @@
         <div class="info-content">
             <div class="badge-iot">
                 <span class="badge-dot"></span>
-                Arduino Uno &bull; Sensor FC-28
+                ESP8266
             </div>
 
             <h2>Kendalikan Lahan Pertanian Secara Presisi</h2>
