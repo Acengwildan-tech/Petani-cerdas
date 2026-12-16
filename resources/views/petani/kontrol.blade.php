@@ -54,12 +54,12 @@
                     @if ($hasIotAccess)
                         <div class="flex items-center gap-2 mt-1">
                             <span id="kontrol-conn-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
-                            <span id="kontrol-conn-text" class="text-sm font-bold text-white">Memeriksa Perangkat...</span>
+                            <span id="kontrol-conn-text" class="text-sm font-bold text-white">ESP8622 (Memeriksa...)</span>
                         </div>
                     @else
                         <div class="flex items-center gap-2 mt-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
-                            <span class="text-sm font-bold text-amber-100">Terkunci (Paket {{ strtoupper($userPlan) }})</span>
+                            <span class="text-sm font-bold text-amber-100">ESP8622 (Terkunci)</span>
                         </div>
                     @endif
                 </div>
@@ -575,12 +575,12 @@
 
             if (data.online) {
                 connDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse';
-                connText.textContent = 'Terhubung (Online)';
+                connText.textContent = 'ESP8622 (Online)';
                 statusMcu.textContent = 'CONNECTED (IOT-KWL-001)';
                 statusMcu.className = 'font-bold text-[#0b9444]';
             } else {
                 connDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
-                connText.textContent = 'Terputus (Offline)';
+                connText.textContent = 'ESP8622 (Offline)';
                 statusMcu.textContent = 'OFFLINE (CEK NODEMCU)';
                 statusMcu.className = 'font-bold text-rose-600';
             }

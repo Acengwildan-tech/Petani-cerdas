@@ -1751,7 +1751,7 @@ tbody tr:last-child td {
                 <span class="iot-status-label">Status Perangkat IoT</span>
                 <div class="iot-status-row">
                     <span class="iot-pulse-dot"></span>
-                    <strong>Arduino Uno</strong>
+                    <strong>ESP8622</strong>
                 </div>
             </div>
         </div>

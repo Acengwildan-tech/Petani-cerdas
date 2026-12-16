@@ -52,7 +52,7 @@
                     <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Status Perangkat IoT</p>
                     <div class="flex items-center gap-2 mt-1">
                         <span id="dash-iot-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
-                        <span id="dash-iot-text" class="text-sm font-semibold">Arduino Uno (Menunggu...)</span>
+                        <span id="dash-iot-text" class="text-sm font-semibold">ESP8622 (Menunggu...)</span>
                     </div>
                 </div>
             </div>
@@ -311,8 +311,8 @@
                     ? 'w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse'
                     : 'w-2.5 h-2.5 rounded-full bg-rose-400';
                 textEl.textContent = data.online
-                    ? 'Arduino Uno (Online)'
-                    : 'Arduino Uno (Offline)';
+                    ? 'ESP8622 (Online)'
+                    : 'ESP8622 (Offline)';
             }
 
             // 2. Kartu Kelembapan Tanah

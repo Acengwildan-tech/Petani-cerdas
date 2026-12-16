@@ -52,7 +52,7 @@
                     <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Status Perangkat IoT</span>
                     <div class="flex items-center gap-2 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                        <span class="text-xs font-bold text-white">Arduino Uno</span>
+                        <span class="text-xs font-bold text-white">ESP8622</span>
                     </div>
                 </div>
             </div>
