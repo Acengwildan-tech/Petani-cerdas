@@ -91,8 +91,15 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (! Auth::user()->hasFeatureAccess('kontrol')) {
             return redirect()->route('petani.paket')->with('error', 'Fitur Kontrol IoT terkunci. Silakan upgrade ke paket Premium IoT.');
         }
-        return view('petani.kontrol');
+        return app(PetaniController::class)->kontrol();
     })->name('petani.kontrol');
+
+    Route::post('/petani/masalah-iot', function (Request $request) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->storeIotProblem($request);
+    })->name('petani.iot-problem.store');
 
     Route::get('/petani/laporan', function () {
         if (Auth::user()->role !== 'petani') {
@@ -184,6 +191,27 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         return app(PenyuluhDashboardController::class)->destroyRekomendasi($id);
     })->name('rekomendasi.destroy');
 
+    Route::get('/penyuluh/notifikasi', function () {
+        if (Auth::user()->role !== 'penyuluh') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
+        }
+        return app(PenyuluhDashboardController::class)->notifications();
+    })->name('penyuluh.notifikasi.index');
+
+    Route::post('/penyuluh/notifikasi/baca', function (Request $request) {
+        if (Auth::user()->role !== 'penyuluh') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
+        }
+        return app(PenyuluhDashboardController::class)->markNotificationRead($request);
+    })->name('penyuluh.notifikasi.read');
+
+    Route::post('/penyuluh/notifikasi/baca-semua', function (Request $request) {
+        if (Auth::user()->role !== 'penyuluh') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
+        }
+        return app(PenyuluhDashboardController::class)->markAllNotificationsRead($request);
+    })->name('penyuluh.notifikasi.read-all');
+
     // =========================================================
     // GRUP ROUTE KHUSUS ADMINISTRATOR
     // =========================================================
@@ -191,6 +219,9 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
     Route::post('/admin/users', [AdminDashboardController::class, 'storeUser'])->name('admin.users.store');
     Route::patch('/admin/users/{user}/plan', [AdminDashboardController::class, 'updateUserPlan'])->name('admin.users.update-plan');
     Route::delete('/admin/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('admin.users.destroy');
+    Route::get('/admin/notifikasi', [AdminDashboardController::class, 'notifications'])->name('admin.notifikasi.index');
+    Route::post('/admin/notifikasi/baca', [AdminDashboardController::class, 'markNotificationRead'])->name('admin.notifikasi.read');
+    Route::post('/admin/notifikasi/baca-semua', [AdminDashboardController::class, 'markAllNotificationsRead'])->name('admin.notifikasi.read-all');
 
     Route::get('/admin/pengguna', function () {
         if (Auth::user()->role !== 'admin') {
@@ -206,11 +237,8 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         return view('admin.hardware');
     })->name('admin.hardware');
 
-    Route::get('/admin/log', function () {
-        if (Auth::user()->role !== 'admin') {
-            abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
-        }
-        return view('admin.log');
-    })->name('admin.log');
+    Route::get('/admin/log', [AdminDashboardController::class, 'log'])->name('admin.log');
+    Route::patch('/admin/masalah-iot/{iotProblem}', [AdminDashboardController::class, 'updateIotProblem'])->name('admin.iot-problems.update');
+    Route::delete('/admin/masalah-iot/{iotProblem}', [AdminDashboardController::class, 'destroyIotProblem'])->name('admin.iot-problems.destroy');
 
 });

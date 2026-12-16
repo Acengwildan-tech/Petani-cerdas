@@ -2,13 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\HandlesRoleNotifications;
 use App\Models\Rekomendasi;
 use App\Models\User;
+use App\Services\RoleNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 
 class PenyuluhDashboardController extends Controller
 {
+    use HandlesRoleNotifications;
+
+    public function __construct(
+        private readonly RoleNotificationService $notificationService
+    ) {
+    }
     public const KATEGORI_OPTIONS = [
         'Anjuran Dosis Pemupukan',
         'Saran Penanganan Hama & Pestisida',
@@ -148,6 +156,21 @@ class PenyuluhDashboardController extends Controller
         return redirect()
             ->route('penyuluh.riwayat_anjuran')
             ->with('success', 'Catatan anjuran berhasil dihapus.');
+    }
+
+    public function notifications()
+    {
+        return $this->handleNotificationsIndex($this->notificationService);
+    }
+
+    public function markNotificationRead(Request $request)
+    {
+        return $this->handleMarkNotificationRead($request, $this->notificationService);
+    }
+
+    public function markAllNotificationsRead(Request $request)
+    {
+        return $this->handleMarkAllNotificationsRead($request, $this->notificationService);
     }
 
     public static function getRekomendasiList(): array

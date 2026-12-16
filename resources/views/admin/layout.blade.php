@@ -79,20 +79,26 @@
                 <a href="{{ route('admin.log') }}" 
                    class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors duration-150 {{ request()->routeIs('admin.log') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
-                    Log & Database
+                    Pesan Problem IoT
                 </a>
             </nav>
 
             <!-- Notifikasi, Profil & Logout Kanan -->
             <div class="flex items-center gap-2.5 shrink-0">
-                <button type="button" class="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer" title="Notifikasi">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                    </svg>
-                    <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500"></span>
-                </button>
+                @include('partials.notification-dropdown', [
+                    'items' => $roleNotifications ?? [],
+                    'unreadCount' => $unreadNotificationCount ?? 0,
+                    'dropdownId' => 'adminNotifDropdown',
+                    'readUrl' => route('admin.notifikasi.read'),
+                    'readAllUrl' => route('admin.notifikasi.read-all'),
+                    'footerLeftUrl' => route('admin.pengguna'),
+                    'footerLeftLabel' => 'Kelola Pengguna',
+                    'footerRightUrl' => route('admin.log'),
+                    'footerRightLabel' => 'Pesan Problem IoT →',
+                    'emptyText' => 'Semua aktivitas pengguna dan sistem sudah terbaca.',
+                ])
 
                 <div class="flex items-center gap-2.5 pl-2.5 border-l border-slate-200">
                     <div class="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
@@ -125,7 +131,7 @@
         <nav class="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around bg-slate-50/70 text-[11px] overflow-x-auto gap-1">
             <a href="{{ route('admin.pengguna') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.dashboard', 'admin.pengguna') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pengguna & Langganan</a>
             <a href="{{ route('admin.hardware') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.hardware') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Hardware IoT</a>
-            <a href="{{ route('admin.log') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Log & Database</a>
+            <a href="{{ route('admin.log') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pesan Problem IoT</a>
         </nav>
     </header>
 

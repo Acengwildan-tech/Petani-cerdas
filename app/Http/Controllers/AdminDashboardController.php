@@ -2,13 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\HandlesRoleNotifications;
+use App\Models\IotProblem;
 use App\Models\User;
+use App\Services\RoleNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 class AdminDashboardController extends Controller
 {
+    use HandlesRoleNotifications;
+
+    public function __construct(
+        private readonly RoleNotificationService $notificationService
+    ) {
+    }
     public function index()
     {
         $this->ensureAdmin();
@@ -17,7 +27,61 @@ class AdminDashboardController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('admin.dashboard', compact('users'));
+        $iotProblems = $this->getIotProblems();
+        $pendingProblemsCount = $iotProblems->where('status', 'Menunggu')->count();
+
+        return view('admin.dashboard', compact('users', 'iotProblems', 'pendingProblemsCount'));
+    }
+
+    public function log()
+    {
+        $this->ensureAdmin();
+
+        $iotProblems = $this->getIotProblems();
+        $pendingProblemsCount = $iotProblems->where('status', 'Menunggu')->count();
+
+        return view('admin.log', compact('iotProblems', 'pendingProblemsCount'));
+    }
+
+    public function updateIotProblem(Request $request, IotProblem $iotProblem)
+    {
+        $this->ensureAdmin();
+
+        $validated = $request->validate([
+            'status' => ['required', 'in:Menunggu,Diproses,Selesai'],
+            'catatan_admin' => ['nullable', 'string', 'max:1000'],
+        ], [
+            'status.required' => 'Status penanganan wajib dipilih.',
+            'status.in' => 'Status penanganan tidak valid.',
+        ]);
+
+        $iotProblem->update([
+            'status' => $validated['status'],
+            'catatan_admin' => ($note = trim((string) ($validated['catatan_admin'] ?? ''))) !== '' ? $note : null,
+            'resolved_at' => $validated['status'] === 'Selesai' ? now() : null,
+        ]);
+
+        return back()->with('success', 'Status laporan masalah IoT dari ' . ($iotProblem->user->name ?? 'Petani') . ' berhasil diperbarui.');
+    }
+
+    public function destroyIotProblem(IotProblem $iotProblem)
+    {
+        $this->ensureAdmin();
+
+        $iotProblem->delete();
+
+        return back()->with('success', 'Laporan masalah IoT berhasil dihapus.');
+    }
+
+    private function getIotProblems()
+    {
+        if (! Schema::hasTable('iot_problems')) {
+            return collect();
+        }
+
+        return IotProblem::with('user')
+            ->latest('created_at')
+            ->get();
     }
 
     public function storeUser(Request $request)
@@ -122,6 +186,27 @@ class AdminDashboardController extends Controller
         return redirect()
             ->route('admin.dashboard', ['halaman' => 'pengguna'])
             ->with('success', 'Akun ' . $nama . ' berhasil dihapus.');
+    }
+
+    public function notifications()
+    {
+        $this->ensureAdmin();
+
+        return $this->handleNotificationsIndex($this->notificationService);
+    }
+
+    public function markNotificationRead(Request $request)
+    {
+        $this->ensureAdmin();
+
+        return $this->handleMarkNotificationRead($request, $this->notificationService);
+    }
+
+    public function markAllNotificationsRead(Request $request)
+    {
+        $this->ensureAdmin();
+
+        return $this->handleMarkAllNotificationsRead($request, $this->notificationService);
     }
 
     private function ensureAdmin(): void

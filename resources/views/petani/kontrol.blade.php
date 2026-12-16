@@ -306,6 +306,9 @@
         </div>
     </div>
 
+    <!-- 5. Kirim Pesan Masalah IoT ke Admin -->
+    @include('partials.petani-iot-problem-section', ['myIotProblems' => $myIotProblems ?? collect()])
+
 </div>
 @endsection
 

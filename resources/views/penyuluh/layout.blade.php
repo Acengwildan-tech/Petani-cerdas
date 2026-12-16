@@ -84,8 +84,21 @@
                 </a>
             </nav>
 
-            <!-- Profil & Button Logout Kanan -->
+            <!-- Notifikasi, Profil & Button Logout Kanan -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                @include('partials.notification-dropdown', [
+                    'items' => $roleNotifications ?? [],
+                    'unreadCount' => $unreadNotificationCount ?? 0,
+                    'dropdownId' => 'penyuluhNotifDropdown',
+                    'readUrl' => route('penyuluh.notifikasi.read'),
+                    'readAllUrl' => route('penyuluh.notifikasi.read-all'),
+                    'footerLeftUrl' => route('penyuluh.binaan'),
+                    'footerLeftLabel' => 'Lihat Petani Binaan',
+                    'footerRightUrl' => route('penyuluh.riwayat_anjuran'),
+                    'footerRightLabel' => 'Riwayat Anjuran →',
+                    'emptyText' => 'Semua pembaruan lahan binaan dan anjuran sudah terbaca.',
+                ])
+
                 <div class="flex items-center gap-2 sm:gap-2.5 pl-2 sm:pl-2.5 border-l border-slate-200">
                     <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                         {{ $inisial }}

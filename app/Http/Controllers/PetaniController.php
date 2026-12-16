@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\IotProblem;
 use App\Models\JadwalTanam;
 use App\Models\Panen;
 use App\Models\Rekomendasi;
@@ -29,7 +30,61 @@ class PetaniController extends Controller
                 ->first();
         }
 
-        return view('petani.dashboard', compact('latestRekomendasi', 'nearestJadwal'));
+        $myIotProblems = $this->getMyIotProblems();
+
+        return view('petani.dashboard', compact('latestRekomendasi', 'nearestJadwal', 'myIotProblems'));
+    }
+
+    public function kontrol()
+    {
+        $myIotProblems = $this->getMyIotProblems();
+
+        return view('petani.kontrol', compact('myIotProblems'));
+    }
+
+    public function storeIotProblem(Request $request)
+    {
+        $validated = $request->validate([
+            'perangkat' => ['nullable', 'string', 'max:100'],
+            'lokasi_lahan' => ['nullable', 'string', 'max:120'],
+            'kategori' => ['required', 'string', 'max:100'],
+            'pesan' => ['required', 'string', 'min:5', 'max:2000'],
+        ], [
+            'kategori.required' => 'Kategori masalah IoT wajib dipilih.',
+            'pesan.required' => 'Deskripsi masalah IoT wajib diisi.',
+            'pesan.min' => 'Deskripsi masalah IoT minimal 5 karakter.',
+        ]);
+
+        $problem = IotProblem::create([
+            'user_id' => Auth::id(),
+            'perangkat' => $validated['perangkat'] ?: 'Arduino Uno + ESP8266',
+            'lokasi_lahan' => $validated['lokasi_lahan'] ?: 'Blok A (Cabai Merah)',
+            'kategori' => $validated['kategori'],
+            'pesan' => trim($validated['pesan']),
+            'status' => 'Menunggu',
+        ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Laporan masalah IoT berhasil dikirim ke Admin.',
+                'problem' => $problem,
+            ], 201);
+        }
+
+        return back()->with('success', 'Laporan masalah IoT berhasil dikirim ke Admin.');
+    }
+
+    private function getMyIotProblems()
+    {
+        if (! Schema::hasTable('iot_problems')) {
+            return collect();
+        }
+
+        return IotProblem::where('user_id', Auth::id())
+            ->latest('created_at')
+            ->take(5)
+            ->get();
     }
 
     public function jadwal()
