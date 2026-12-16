@@ -283,9 +283,6 @@
 
     </div>
 
-    <!-- 5. Laporkan Masalah IoT ke Admin -->
-    @include('partials.petani-iot-problem-section', ['myIotProblems' => $myIotProblems ?? collect()])
-
 </div>
 @endsection
 
