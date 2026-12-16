@@ -29,7 +29,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- Navbar Sticky -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
@@ -48,9 +48,9 @@
             </a>
 
             <!-- Menu Navigasi Tengah (Gunakan font-semibold konsisten agar lebar tombol tidak bergeser) -->
-            <nav class="hidden lg:flex items-center gap-1">
+            <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1">
                 <a href="{{ route('petani.dashboard') }}" 
-                   class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors duration-150 {{ request()->routeIs('petani.dashboard') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                   class="flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 {{ request()->routeIs('petani.dashboard') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
                         <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
@@ -280,8 +280,8 @@
                     <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                         {{ strtoupper(substr(Auth::user()->name ?? 'BS', 0, 2)) }}
                     </div>
-                    <div class="hidden sm:block text-left">
-                        <p class="text-xs font-bold text-slate-800 leading-tight">{{ Auth::user()->name ?? 'Budi Santoso' }}</p>
+                    <div class="hidden sm:block text-left min-w-0">
+                        <p class="text-xs font-bold text-slate-800 leading-tight truncate max-w-[130px] xl:max-w-[180px]">{{ Auth::user()->name ?? 'Budi Santoso' }}</p>
                         <div class="flex items-center gap-1 mt-0.5">
                             <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Petani Mandiri</span>
                             <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Paket: {{ Auth::user()->planLabel() }}</span>
@@ -305,7 +305,7 @@
         </div>
 
         <!-- Menu Navigasi Mobile -->
-        <nav class="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around bg-slate-50/70 text-[11px] overflow-x-auto gap-1">
+        <nav class="lg:hidden border-t border-slate-100 px-3 sm:px-4 py-2 flex items-center justify-start sm:justify-center bg-slate-50/70 text-[11px] overflow-x-auto gap-1.5">
             <a href="{{ route('petani.dashboard') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('petani.dashboard') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Dashboard</a>
             <a href="{{ route('petani.jadwal') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('petani.jadwal') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Jadwal Tani</a>
             <a href="{{ route('petani.kontrol') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('petani.kontrol') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Kontrol IoT</a>

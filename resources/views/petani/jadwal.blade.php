@@ -76,7 +76,7 @@
                 </p>
             </div>
 
-            <button type="button" onclick="cekDanBukaModalTambah()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold transition shadow-2xs shrink-0 cursor-pointer">
+            <button type="button" onclick="cekDanBukaModalTambah()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold transition shadow-2xs shrink-0 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -86,7 +86,7 @@
 
         <!-- Tabel Jadwal Tani -->
         <div class="overflow-x-auto mt-2">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full min-w-[760px] text-left border-collapse">
                 <thead>
                     <tr class="border-b border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         <th class="py-3.5 px-3">Komoditas &amp; Lahan</th>

@@ -53,7 +53,7 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-2xs max-w-2xl mx-auto">
         <div class="mb-6">
             <h2 class="text-base font-bold text-slate-900">Detail Tanaman</h2>
-            <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-sm">
                 <div>
                     <p class="text-slate-500">Komoditas</p>
                     <p class="font-semibold text-slate-900">{{ $komoditasNama }}</p>

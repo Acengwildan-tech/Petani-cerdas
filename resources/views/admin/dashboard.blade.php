@@ -24,6 +24,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -140,15 +141,17 @@ body {
     background: rgba(248, 250, 252, 0.7);
     font-size: 11px;
     overflow-x: auto;
-    gap: 4px;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
 }
 
 .mobile-nav a {
-    padding: 4px 8px;
+    padding: 5px 10px;
     border-radius: 6px;
     white-space: nowrap;
+    flex-shrink: 0;
     text-decoration: none;
     color: #475569;
     font-weight: 500;
@@ -527,6 +530,10 @@ body {
     font-weight: 700;
     color: #1e293b;
     line-height: 1.25;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .admin-info .role-badge {
@@ -1371,6 +1378,16 @@ tbody tr:last-child td {
 }
 
 /* RESPONSIVE */
+@media (max-width: 1180px) {
+    .navbar-inner {
+        padding: 0 20px;
+    }
+
+    .nav-menu a {
+        padding: 8px 10px;
+    }
+}
+
 @media (max-width: 1023px) {
     .navbar-inner {
         padding: 0 24px;
@@ -1402,11 +1419,25 @@ tbody tr:last-child td {
     .iot-status {
         align-self: flex-start;
     }
+
+    .problem-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .problem-delete-btn {
+        width: 100%;
+    }
 }
 
 @media (max-width: 639px) {
     .navbar-inner {
-        padding: 0 16px;
+        padding: 0 14px;
+    }
+
+    .mobile-nav {
+        justify-content: flex-start;
+        padding: 8px 14px;
     }
 
     .admin-info {
@@ -1432,7 +1463,7 @@ tbody tr:last-child td {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 155px;
+        max-width: 140px;
     }
 
     .admin {
@@ -1461,11 +1492,11 @@ tbody tr:last-child td {
     }
 
     .container {
-        padding: 16px;
+        padding: 14px;
     }
 
     .hero {
-        padding: 24px;
+        padding: 20px;
     }
 
     .hero-watermark {
@@ -1473,15 +1504,19 @@ tbody tr:last-child td {
     }
 
     .hero h1 {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     .hero p {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .content-box {
-        padding: 20px;
+        padding: 16px;
+    }
+
+    .modal-card {
+        padding: 20px 18px;
     }
 
     .calibration {
@@ -1496,6 +1531,10 @@ tbody tr:last-child td {
 
     .add-button {
         width: 100%;
+    }
+
+    .problem-card {
+        padding: 14px;
     }
 
     .database-row {

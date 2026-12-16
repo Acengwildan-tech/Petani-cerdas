@@ -12,20 +12,20 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- Navbar -->
     <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Brand Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-100 shadow-xs p-0.5">
-                <div>
+            <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain bg-white border border-slate-100 shadow-xs p-0.5 shrink-0">
+                <div class="min-w-0">
                     <div class="flex items-center gap-1 tracking-tight">
-                        <span class="font-bold text-slate-900 text-base">PETANI</span>
-                        <span class="font-bold text-emerald-600 text-base">CERDAS</span>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">PETANI</span>
+                        <span class="font-bold text-emerald-600 text-sm sm:text-base">CERDAS</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 -mt-0.5">Sistem Monitoring & Kontrol IoT</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 -mt-0.5 truncate">Sistem Monitoring & Kontrol IoT</p>
                 </div>
             </a>
 
@@ -36,8 +36,8 @@
             </nav>
 
             <!-- Tombol Login -->
-            <div class="flex items-center gap-3">
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm whitespace-nowrap">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                     </svg>
@@ -49,7 +49,7 @@
 
     <!-- Hero Section -->
     <section class="relative overflow-hidden bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Kiri: Teks Utama -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
@@ -65,7 +65,7 @@
                     Platform terintegrasi untuk memantau kondisi lahan secara <em>real-time</em>, mengotomatisasi penyiraman air bersih, mengatur jadwal budidaya, serta menghubungkan petani dengan penyuluh lapangan.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
                     <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md shadow-emerald-600/20">
                         Mulai Pantau Lahan
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -110,7 +110,7 @@
                     </div>
 
                     <!-- Preview 2 Jalur Relay -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200">
                             <p class="text-xs text-slate-500">Selang 1 (Air Bersih)</p>
                             <p class="text-sm font-bold text-emerald-600 mt-1">Mode Otomatis</p>

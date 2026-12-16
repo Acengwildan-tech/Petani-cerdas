@@ -400,7 +400,14 @@
             text-decoration: underline;
         }
 
-        /* RESPONSIVE MOBILE */
+        /* RESPONSIVE LAPTOP & MOBILE */
+        @media (max-width: 960px) {
+            .info-panel,
+            .login-panel {
+                padding: 34px 28px;
+            }
+        }
+
         @media (max-width: 820px) {
             .auth-container {
                 grid-template-columns: 1fr;
@@ -410,8 +417,42 @@
                 display: none;
             }
             .login-panel {
-                padding: 34px 26px;
+                padding: 32px 24px;
             }
+            .mobile-back-home {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
+            }
+            .auth-container {
+                border-radius: 18px;
+            }
+            .login-panel {
+                padding: 24px 18px;
+            }
+            .modal-card {
+                padding: 22px 18px;
+                border-radius: 18px;
+            }
+        }
+
+        .mobile-back-home {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            color: #047857;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .mobile-back-home:hover {
+            text-decoration: underline;
         }
 
         /* GAYA MODAL POP-UP REGISTER */
@@ -436,6 +477,8 @@
             background: #ffffff;
             width: 100%;
             max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
             border-radius: 22px;
             padding: 28px 30px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
@@ -599,6 +642,7 @@
 
     <!-- PANEL KANAN: FORM LOGIN (EMAIL & PASSWORD) -->
     <div class="login-panel">
+        <a href="{{ url('/') }}" class="mobile-back-home">&larr; Kembali ke Beranda</a>
         <div class="brand-header">
             <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas">
             <div>

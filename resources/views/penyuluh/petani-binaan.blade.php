@@ -93,13 +93,13 @@
         <h2 class="text-lg font-bold text-slate-900">Pemantauan Lahan & Komoditas Petani Binaan</h2>
         <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi data tanam, kelembapan sensor FC-28, serta status fase pertumbuhan lahan binaan.</p>
       </div>
-      <div class="flex items-center gap-2">
-        <input id="searchInput" type="text" placeholder="Cari petani / komoditas..." class="px-3.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+      <div class="w-full sm:w-auto flex items-center gap-2">
+        <input id="searchInput" type="text" placeholder="Cari petani / komoditas..." class="w-full sm:w-64 px-3.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
       </div>
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
+      <table class="w-full min-w-[780px] text-left border-collapse">
         <thead>
           <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <th class="py-3 px-3">Petani & Blok Lahan</th>

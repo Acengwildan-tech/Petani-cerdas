@@ -33,7 +33,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
     @php
         $penyuluhNama = auth()->user()->name ?? 'Ir. Siti Aminah';
@@ -103,8 +103,8 @@
                     <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                         {{ $inisial }}
                     </div>
-                    <div class="hidden sm:block text-left">
-                        <p class="text-xs font-bold text-slate-800 leading-tight">{{ $penyuluhNama }}</p>
+                    <div class="hidden sm:block text-left min-w-0">
+                        <p class="text-xs font-bold text-slate-800 leading-tight truncate max-w-[130px] xl:max-w-[180px]">{{ $penyuluhNama }}</p>
                         <div class="flex items-center gap-1 mt-0.5">
                             <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Penyuluh Pertanian</span>
                         </div>
@@ -127,7 +127,7 @@
         </div>
 
         <!-- Menu Navigasi Mobile -->
-        <nav class="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around bg-slate-50/70 text-[11px] overflow-x-auto gap-1">
+        <nav class="lg:hidden border-t border-slate-100 px-3 sm:px-4 py-2 flex items-center justify-start sm:justify-center bg-slate-50/70 text-[11px] overflow-x-auto gap-1.5">
             <a href="{{ route('penyuluh.dashboard') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('penyuluh.dashboard') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Dashboard</a>
             <a href="{{ route('penyuluh.binaan') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('penyuluh.binaan') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Petani Binaan</a>
             <a href="{{ route('penyuluh.riwayat_anjuran') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('penyuluh.riwayat_anjuran') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Riwayat Anjuran</a>

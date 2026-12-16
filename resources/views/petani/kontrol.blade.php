@@ -310,7 +310,7 @@
                 </div>
 
                 <!-- Canvas Grafik Chart.js -->
-                <div class="relative h-72 w-full">
+                <div class="relative h-60 sm:h-72 w-full">
                     <canvas id="grafikKelembapan"></canvas>
                 </div>
             </div>

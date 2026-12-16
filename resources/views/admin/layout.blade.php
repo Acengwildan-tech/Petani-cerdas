@@ -35,7 +35,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
     @php
         $adminNama = Auth::user()->name ?? 'Administrator';
@@ -47,14 +47,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             
             <!-- Brand Logo -->
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 shrink-0">
-                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-10 h-10 object-contain">
-                <div>
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <img src="{{ asset('images/logo-petani-cerdas.png') }}" alt="Logo Petani Cerdas" class="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0">
+                <div class="min-w-0">
                     <div class="flex items-center gap-1 tracking-tight">
-                        <span class="font-bold text-slate-900 text-base">PETANI</span>
-                        <span class="font-bold text-emerald-600 text-base">CERDAS</span>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">PETANI</span>
+                        <span class="font-bold text-emerald-600 text-sm sm:text-base">CERDAS</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 -mt-0.5">Sistem Monitoring & Kontrol IoT</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 -mt-0.5 truncate">Sistem Monitoring &amp; Kontrol IoT</p>
                 </div>
             </a>
 
@@ -86,7 +86,7 @@
             </nav>
 
             <!-- Notifikasi, Profil & Logout Kanan -->
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 @include('partials.notification-dropdown', [
                     'items' => $roleNotifications ?? [],
                     'unreadCount' => $unreadNotificationCount ?? 0,
@@ -100,12 +100,12 @@
                     'emptyText' => 'Semua aktivitas pengguna dan sistem sudah terbaca.',
                 ])
 
-                <div class="flex items-center gap-2.5 pl-2.5 border-l border-slate-200">
-                    <div class="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 pl-2 sm:pl-2.5 border-l border-slate-200">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-[11px] sm:text-xs flex items-center justify-center shrink-0">
                         {{ $inisial }}
                     </div>
-                    <div class="hidden sm:block text-left">
-                        <p class="text-xs font-bold text-slate-800 leading-tight">{{ $adminNama }}</p>
+                    <div class="hidden sm:block text-left min-w-0">
+                        <p class="text-xs font-bold text-slate-800 leading-tight truncate max-w-[130px] xl:max-w-[180px]">{{ $adminNama }}</p>
                         <div class="flex items-center gap-1 mt-0.5">
                             <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Administrator</span>
                         </div>
@@ -113,9 +113,9 @@
                 </div>
 
                 @if (Route::has('logout'))
-                    <form method="POST" action="{{ route('logout') }}" class="ml-1">
+                    <form method="POST" action="{{ route('logout') }}" class="ml-0.5 sm:ml-1">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition shadow-2xs cursor-pointer">
+                        <button type="submit" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white hover:border-red-600 transition shadow-2xs cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                             </svg>
@@ -128,7 +128,7 @@
         </div>
 
         <!-- Menu Navigasi Mobile -->
-        <nav class="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around bg-slate-50/70 text-[11px] overflow-x-auto gap-1">
+        <nav class="lg:hidden border-t border-slate-100 px-3 sm:px-4 py-2 flex items-center justify-start sm:justify-center bg-slate-50/70 text-[11px] overflow-x-auto gap-1.5">
             <a href="{{ route('admin.pengguna') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.dashboard', 'admin.pengguna') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pengguna & Langganan</a>
             <a href="{{ route('admin.hardware') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.hardware') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Hardware IoT</a>
             <a href="{{ route('admin.log') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pesan Problem IoT</a>
