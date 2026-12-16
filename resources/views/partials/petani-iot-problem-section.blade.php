@@ -35,7 +35,7 @@
                 <div>
                     <label for="iot_perangkat" class="block text-xs font-semibold text-slate-700 mb-1">Perangkat Bermasalah</label>
                     <select id="iot_perangkat" name="perangkat" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
-                        <option value="Arduino Uno + ESP8266" {{ old('perangkat') === 'Arduino Uno + ESP8266' ? 'selected' : '' }}>Arduino Uno + ESP8266</option>
+                        <option value="ESP8266" {{ old('perangkat') === 'ESP8266' ? 'selected' : '' }}>ESP8266</option>
                         <option value="Sensor Kelembapan FC-28" {{ old('perangkat') === 'Sensor Kelembapan FC-28' ? 'selected' : '' }}>Sensor Kelembapan FC-28</option>
                         <option value="Modul Relay 2-Channel" {{ old('perangkat') === 'Modul Relay 2-Channel' ? 'selected' : '' }}>Modul Relay 2-Channel</option>
                         <option value="Pompa Air / Pestisida" {{ old('perangkat') === 'Pompa Air / Pestisida' ? 'selected' : '' }}>Pompa Air / Pestisida</option>
