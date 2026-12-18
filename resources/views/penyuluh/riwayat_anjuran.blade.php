@@ -150,7 +150,14 @@
 
 @push('scripts')
   <!-- MODAL CREATE & EDIT ANJURAN (Diletakkan di luar <main> agar backdrop full-screen tanpa pinggiran putih) -->
-  <div id="modalRekomendasi" onclick="if (event.target === this) tutupModal()" class="{{ $openCreateOnLoad ? 'flex' : 'hidden' }} fixed inset-0 z-[999] items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-4">
+  <div
+    id="modalRekomendasi"
+    data-store-url="{{ route('rekomendasi.store') }}"
+    data-update-url-template="{{ route('rekomendasi.update', ['id' => '__ID__']) }}"
+    data-default-target="{{ $defaultTarget }}"
+    onclick="if (event.target === this) tutupModal()"
+    class="{{ $openCreateOnLoad ? 'flex' : 'hidden' }} fixed inset-0 z-[999] items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-4"
+  >
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
         <h3 id="modalTitle" class="text-base font-bold text-slate-900">
@@ -203,59 +210,5 @@
     </div>
   </div>
 
-<script>
-  const modal = document.getElementById('modalRekomendasi');
-  const form = document.getElementById('formRekomendasi');
-  const storeUrl = "{{ route('rekomendasi.store') }}";
-  const updateUrlTemplate = "{{ route('rekomendasi.update', ['id' => '__ID__']) }}";
-  const defaultTarget = @json($defaultTarget);
-
-  function ensureSelectOption(selectEl, value) {
-    if (!value) return;
-    const exists = Array.from(selectEl.options).some((opt) => opt.value === value);
-    if (!exists) {
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = value;
-      selectEl.appendChild(option);
-    }
-    selectEl.value = value;
-  }
-
-  function bukaModalTambah() {
-    document.getElementById('modalTitle').innerText = 'Kirim Catatan & Anjuran Baru';
-    document.getElementById('btnSubmitModal').innerText = 'Kirim ke Petani';
-    document.getElementById('editId').value = '';
-    document.getElementById('formMethod').value = 'POST';
-    ensureSelectOption(document.getElementById('inputTarget'), defaultTarget);
-    document.getElementById('inputKategori').selectedIndex = 0;
-    document.getElementById('inputPesan').value = '';
-    form.action = storeUrl;
-
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  function bukaModalEdit(button) {
-    const { id, target, kategori, pesan } = button.dataset;
-
-    document.getElementById('modalTitle').innerText = 'Edit Catatan Penyuluh';
-    document.getElementById('btnSubmitModal').innerText = 'Simpan Perubahan';
-    document.getElementById('editId').value = id;
-    document.getElementById('formMethod').value = 'PUT';
-
-    ensureSelectOption(document.getElementById('inputTarget'), target);
-    ensureSelectOption(document.getElementById('inputKategori'), kategori);
-    document.getElementById('inputPesan').value = pesan || '';
-    form.action = updateUrlTemplate.replace('__ID__', encodeURIComponent(id));
-
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  function tutupModal() {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-</script>
+@vite(['resources/js/penyuluh-riwayat.js'])
 @endpush

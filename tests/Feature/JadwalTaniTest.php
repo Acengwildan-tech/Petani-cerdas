@@ -17,7 +17,7 @@ class JadwalTaniTest extends TestCase
         return User::create([
             'name' => 'Budi Santoso',
             'username' => $username,
-            'email' => $username . '@petanicerdas.id',
+            'email' => $username.'@petanicerdas.id',
             'password' => Hash::make('123456'),
             'role' => 'petani',
             'plan' => $plan,
@@ -59,7 +59,7 @@ class JadwalTaniTest extends TestCase
         $pageResponse = $this->actingAs($petani)->get(route('petani.jadwal'));
         $pageResponse->assertOk();
         $pageResponse->assertSee('Bawang Merah (Blok Bawang)');
-        $pageResponse->assertSee('"tgl_tanam":"' . now()->toDateString() . '"', false);
+        $pageResponse->assertSee('"tgl_tanam":"'.now()->toDateString().'"', false);
 
         // Update via JSON
         $updateResponse = $this->actingAs($petani)->putJson(route('petani.jadwal.update', $jadwal->id), [
@@ -95,7 +95,7 @@ class JadwalTaniTest extends TestCase
             JadwalTanam::create([
                 'user_id' => $freePetani->id,
                 'komoditas' => 'cabai_merah',
-                'blok' => 'Blok ' . $i,
+                'blok' => 'Blok '.$i,
                 'tgl_tanam' => now()->toDateString(),
                 'tgl_pupuk' => now()->addDays(7)->toDateString(),
                 'jenis_pupuk' => 'Urea',
@@ -120,7 +120,7 @@ class JadwalTaniTest extends TestCase
         for ($i = 1; $i <= 3; $i++) {
             $this->actingAs($paidPetani)->postJson(route('petani.jadwal.store'), [
                 'komoditas' => 'cabai_merah',
-                'blok' => 'Blok IoT ' . $i,
+                'blok' => 'Blok IoT '.$i,
                 'tgl_tanam' => now()->toDateString(),
                 'tgl_pupuk' => now()->addDays(7)->toDateString(),
                 'jenis_pupuk' => 'Urea',
@@ -132,7 +132,7 @@ class JadwalTaniTest extends TestCase
         $this->actingAs($paidPetani)
             ->get(route('petani.jadwal'))
             ->assertOk()
-            ->assertSee('const isFreeTrial = false', false);
+            ->assertSee("data-free-trial='false'", false);
     }
 
     public function test_siap_panen_schedule_can_be_harvested(): void

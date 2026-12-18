@@ -37,6 +37,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->dashboard();
     })->name('petani.dashboard');
 
@@ -47,6 +48,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (! Auth::user()->hasFeatureAccess('jadwal')) {
             return redirect()->route('petani.paket')->with('error', 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.');
         }
+
         return app(PetaniController::class)->jadwal();
     })->name('petani.jadwal');
 
@@ -54,6 +56,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->storeJadwal($request);
     })->name('petani.jadwal.store');
 
@@ -61,6 +64,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->updateJadwal($request, $id);
     })->name('petani.jadwal.update');
 
@@ -68,6 +72,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->destroyJadwal($request, $id);
     })->name('petani.jadwal.destroy');
 
@@ -75,6 +80,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->inputPanen($id);
     })->name('petani.jadwal.panen');
 
@@ -82,6 +88,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->storePanen($request, $id);
     })->name('petani.jadwal.panen.store');
 
@@ -92,6 +99,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (! Auth::user()->hasFeatureAccess('kontrol')) {
             return redirect()->route('petani.paket')->with('error', 'Fitur Kontrol IoT terkunci. Silakan upgrade ke paket Premium IoT.');
         }
+
         return app(PetaniController::class)->kontrol();
     })->name('petani.kontrol');
 
@@ -102,17 +110,17 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         }
 
         $id = 'IOT-KWL-001';
-        $lastTs  = Cache::get("iot_last_seen_ts_{$id}");
+        $lastTs = Cache::get("iot_last_seen_ts_{$id}");
         $lastStr = Cache::get("iot_last_seen_str_{$id}");
         $isOnline = $lastTs && (now()->timestamp - $lastTs) <= 15;
 
         return response()->json([
-            'online'          => $isOnline,
-            'last_seen'       => $lastStr ? "Update pukul {$lastStr}" : 'Menunggu data Arduino...',
-            'moisture'        => (int) Cache::get("iot_moisture_{$id}", 0),
-            'raw_value'       => (int) Cache::get("iot_raw_{$id}", 0),
-            'mode_auto'       => (int) Cache::get("iot_mode_auto_{$id}", 1),
-            'relay_air'       => (int) Cache::get("iot_relay1_{$id}", 0),
+            'online' => $isOnline,
+            'last_seen' => $lastStr ? "Update pukul {$lastStr}" : 'Menunggu data Arduino...',
+            'moisture' => (int) Cache::get("iot_moisture_{$id}", 0),
+            'raw_value' => (int) Cache::get("iot_raw_{$id}", 0),
+            'mode_auto' => (int) Cache::get("iot_mode_auto_{$id}", 1),
+            'relay_air' => (int) Cache::get("iot_relay1_{$id}", 0),
             'relay_pestisida' => (int) Cache::get("iot_relay2_{$id}", 0),
         ]);
     })->name('petani.iot.status');
@@ -145,6 +153,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->storeIotProblem($request);
     })->name('petani.iot-problem.store');
 
@@ -152,9 +161,10 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
-        if (! Auth::user()->hasFeatureAccess('laporan')) {
-            return redirect()->route('petani.paket')->with('error', 'Fitur Laporan terkunci. Silakan upgrade ke paket Premium Basic atau Premium IoT.');
+        if (Auth::user()->isTrialExpired()) {
+            return redirect()->route('petani.paket')->with('error', 'Masa trial gratis 7 hari Anda telah berakhir. Silakan pilih paket langganan untuk melanjutkan.');
         }
+
         return app(PetaniController::class)->laporan();
     })->name('petani.laporan');
 
@@ -162,6 +172,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->tandaiDiterapkan($id);
     })->name('petani.rekomendasi.terapkan');
 
@@ -169,6 +180,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return view('petani.paket');
     })->name('petani.paket');
 
@@ -176,6 +188,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->notifications();
     })->name('petani.notifikasi.index');
 
@@ -183,6 +196,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->markNotificationRead($request);
     })->name('petani.notifikasi.read');
 
@@ -190,6 +204,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
+
         return app(PetaniController::class)->markAllNotificationsRead($request);
     })->name('petani.notifikasi.read-all');
 
@@ -200,6 +215,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->index();
     })->name('penyuluh.dashboard');
 
@@ -207,6 +223,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->petaniBinaan();
     })->name('penyuluh.binaan');
 
@@ -214,6 +231,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->riwayatAnjuran();
     })->name('penyuluh.riwayat_anjuran');
 
@@ -221,6 +239,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->storeRekomendasi($request);
     })->name('rekomendasi.store');
 
@@ -228,6 +247,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->updateRekomendasi($request, $id);
     })->name('rekomendasi.update');
 
@@ -235,6 +255,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->destroyRekomendasi($id);
     })->name('rekomendasi.destroy');
 
@@ -242,6 +263,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->notifications();
     })->name('penyuluh.notifikasi.index');
 
@@ -249,6 +271,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->markNotificationRead($request);
     })->name('penyuluh.notifikasi.read');
 
@@ -256,6 +279,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'penyuluh') {
             abort(403, 'Akses ditolak. Halaman ini khusus Penyuluh.');
         }
+
         return app(PenyuluhDashboardController::class)->markAllNotificationsRead($request);
     })->name('penyuluh.notifikasi.read-all');
 
@@ -274,6 +298,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
         }
+
         return view('admin.pengguna');
     })->name('admin.pengguna');
 
@@ -281,6 +306,7 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         if (Auth::user()->role !== 'admin') {
             abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
         }
+
         return view('admin.hardware');
     })->name('admin.hardware');
 

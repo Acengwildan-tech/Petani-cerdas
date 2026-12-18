@@ -43,6 +43,35 @@ class AdminUserManagementTest extends TestCase
         $response->assertSee($admin->name);
         $response->assertSee($petani->name);
         $response->assertSee('Tambah Akun Baru');
+        $response->assertSee('id="adminUserSearch"', false);
+        $response->assertSee('id="adminUserSearchClear"', false);
+    }
+
+    public function test_login_accepts_username_and_email_case_insensitively(): void
+    {
+        $petani = User::create([
+            'name' => 'Budi Santoso',
+            'username' => 'petani-budi',
+            'email' => 'budi@petanicerdas.id',
+            'password' => Hash::make('123456'),
+            'role' => 'petani',
+            'plan' => 'free',
+            'status' => 'Aktif',
+        ]);
+
+        $this->post(route('login.process'), [
+            'email' => 'PETANI-BUDI',
+            'password' => '123456',
+        ])->assertRedirect(route('petani.dashboard'));
+
+        $this->post(route('logout'));
+
+        $this->post(route('login.process'), [
+            'email' => 'BUDI@PETANICERDAS.ID',
+            'password' => '123456',
+        ])->assertRedirect(route('petani.dashboard'));
+
+        $this->assertAuthenticatedAs($petani);
     }
 
     public function test_non_admin_cannot_access_admin_user_endpoints(): void

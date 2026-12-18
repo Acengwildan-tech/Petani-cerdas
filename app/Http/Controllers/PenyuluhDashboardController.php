@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\HandlesRoleNotifications;
+use App\Models\JadwalTanam;
+use App\Models\Lahan;
 use App\Models\Rekomendasi;
 use App\Models\User;
 use App\Services\RoleNotificationService;
@@ -15,8 +17,8 @@ class PenyuluhDashboardController extends Controller
 
     public function __construct(
         private readonly RoleNotificationService $notificationService
-    ) {
-    }
+    ) {}
+
     public const KATEGORI_OPTIONS = [
         'Anjuran Dosis Pemupukan',
         'Saran Penanganan Hama & Pestisida',
@@ -70,7 +72,7 @@ class PenyuluhDashboardController extends Controller
         } else {
             $sessionList = self::ensureSessionRekomendasi();
             array_unshift($sessionList, [
-                'id' => 'sess-' . uniqid(),
+                'id' => 'sess-'.uniqid(),
                 'lahan_id' => $lahanId,
                 'target' => $validated['target'],
                 'waktu' => 'Baru saja',
@@ -85,7 +87,7 @@ class PenyuluhDashboardController extends Controller
 
         return redirect()
             ->route('penyuluh.riwayat_anjuran')
-            ->with('success', 'Catatan dan rekomendasi berhasil dikirim untuk ' . $validated['target'] . '.');
+            ->with('success', 'Catatan dan rekomendasi berhasil dikirim untuk '.$validated['target'].'.');
     }
 
     public function updateRekomendasi(Request $request, $id)
@@ -94,7 +96,7 @@ class PenyuluhDashboardController extends Controller
         $lahanId = $validated['lahan_id'] ?? $this->resolveLahanId($validated['target']);
 
         if (Schema::hasTable('rekomendasis')) {
-            $rekomendasi = Rekomendasi::findOrFail($id);
+            $rekomendasi = Rekomendasi::where('user_id', auth()->id())->findOrFail($id);
             $rekomendasi->update([
                 'lahan_id' => $lahanId ?? $rekomendasi->lahan_id,
                 'target' => $validated['target'],
@@ -129,13 +131,13 @@ class PenyuluhDashboardController extends Controller
 
         return redirect()
             ->route('penyuluh.riwayat_anjuran')
-            ->with('success', 'Catatan dan rekomendasi untuk ' . $validated['target'] . ' berhasil diperbarui.');
+            ->with('success', 'Catatan dan rekomendasi untuk '.$validated['target'].' berhasil diperbarui.');
     }
 
     public function destroyRekomendasi($id)
     {
         if (Schema::hasTable('rekomendasis')) {
-            $rekomendasi = Rekomendasi::findOrFail($id);
+            $rekomendasi = Rekomendasi::where('user_id', auth()->id())->findOrFail($id);
             $rekomendasi->delete();
         } else {
             $sessionList = self::ensureSessionRekomendasi();
@@ -248,7 +250,7 @@ class PenyuluhDashboardController extends Controller
     private function resolveLahanId(string $target): ?string
     {
         foreach ($this->getLahanBinaan() as $lahan) {
-            $label = $lahan['petani'] . ' (' . $lahan['blok'] . ' - ' . $lahan['komoditas'] . ')';
+            $label = $lahan['petani'].' ('.$lahan['blok'].' - '.$lahan['komoditas'].')';
             if ($label === $target) {
                 return (string) $lahan['id'];
             }
@@ -260,17 +262,17 @@ class PenyuluhDashboardController extends Controller
     private function getTargetOptions(array $lahanBinaan): array
     {
         $options = collect($lahanBinaan)
-            ->map(fn (array $item) => $item['petani'] . ' (' . $item['blok'] . ' - ' . $item['komoditas'] . ')')
+            ->map(fn (array $item) => $item['petani'].' ('.$item['blok'].' - '.$item['komoditas'].')')
             ->values();
 
         if (Schema::hasTable('users')) {
             $petaniNames = User::where('role', 'petani')->pluck('name');
             foreach ($petaniNames as $name) {
                 $alreadyListed = $options->contains(
-                    fn (string $opt) => str_starts_with(strtolower($opt), strtolower($name) . ' (')
+                    fn (string $opt) => str_starts_with(strtolower($opt), strtolower($name).' (')
                 );
                 if (! $alreadyListed) {
-                    $options->push($name . ' (Lahan Utama)');
+                    $options->push($name.' (Lahan Utama)');
                 }
             }
         }
@@ -280,8 +282,8 @@ class PenyuluhDashboardController extends Controller
 
     private function getLahanBinaan(): array
     {
-        if (Schema::hasTable('jadwal_tanams') && class_exists(\App\Models\JadwalTanam::class)) {
-            $jadwalRows = \App\Models\JadwalTanam::with('user')
+        if (Schema::hasTable('jadwal_tanams') && class_exists(JadwalTanam::class)) {
+            $jadwalRows = JadwalTanam::with('user')
                 ->where('status', '!=', 'dipanen')
                 ->orderBy('tgl_panen', 'asc')
                 ->get();
@@ -290,14 +292,14 @@ class PenyuluhDashboardController extends Controller
                 return $jadwalRows->map(function ($jadwal, $idx) {
                     $isTomat = strtolower((string) $jadwal->komoditas) === 'tomat';
                     $tglPupukFormatted = $jadwal->tgl_pupuk
-                        ? $jadwal->tgl_pupuk->format('d M Y') . ($jadwal->jenis_pupuk ? ' (' . $jadwal->jenis_pupuk . ')' : '')
+                        ? $jadwal->tgl_pupuk->format('d M Y').($jadwal->jenis_pupuk ? ' ('.$jadwal->jenis_pupuk.')' : '')
                         : ($jadwal->jenis_pupuk ?? '-');
 
                     return [
                         'id' => (string) $jadwal->id,
                         'petani' => $jadwal->user->name ?? 'Petani Binaan',
                         'blok' => $jadwal->blok,
-                        'perangkat' => 'Arduino #' . str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+                        'perangkat' => 'Arduino #'.str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
                         'komoditas' => $jadwal->komoditas,
                         'warna_dot' => $isTomat ? 'bg-blue-500' : 'bg-emerald-500',
                         'tgl_tanam' => $jadwal->tgl_tanam ? $jadwal->tgl_tanam->format('d M Y') : '-',
@@ -313,8 +315,8 @@ class PenyuluhDashboardController extends Controller
         }
 
         // Jika tabel 'lahans' dan relasi 'user' sudah siap, ambil dari database
-        if (Schema::hasTable('lahans') && class_exists(\App\Models\Lahan::class)) {
-            $rows = \App\Models\Lahan::with('petani')->get();
+        if (Schema::hasTable('lahans') && class_exists(Lahan::class)) {
+            $rows = Lahan::with('petani')->get();
             if ($rows->isNotEmpty()) {
                 return $rows->map(function ($lahan) {
                     $kelembapan = (int) ($lahan->kelembapan ?? 0);

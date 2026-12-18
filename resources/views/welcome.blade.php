@@ -6,11 +6,8 @@
     <title>Petani Cerdas - Sistem Pertanian Presisi Berbasis IoT</title>
     <!-- Favicon Tab Browser -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo-petani-cerdas.png') }}">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+    @vite(['resources/css/app.css'])
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 

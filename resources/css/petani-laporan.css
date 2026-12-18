@@ -1,0 +1,24 @@
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #log-aktivitas-section,
+    #log-aktivitas-section * {
+        visibility: visible;
+    }
+
+    #log-aktivitas-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

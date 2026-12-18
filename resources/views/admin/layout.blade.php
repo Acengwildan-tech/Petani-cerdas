@@ -5,35 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Administrator') - Petani Cerdas</title>
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.tailwindcss.com"></script>
-    @endif
+    @vite(['resources/css/app.css', 'resources/css/layout-common.css', 'resources/js/app.js', 'resources/js/layout-common.js'])
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            opacity: 0;
-            transition: opacity 0.18s ease-in-out;
-        }
-        body.ready {
-            opacity: 1;
-        }
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .page-transition {
-            animation: fadeSlideUp 0.22s ease-out forwards;
-        }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen overflow-x-hidden">
 
@@ -82,6 +55,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
                     Pesan Problem IoT
+                    @if (($pendingProblemsCount ?? 0) > 0)
+                        <span class="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold leading-none text-red-700" aria-label="{{ $pendingProblemsCount }} pesan baru">
+                            <span class="h-1.5 w-1.5 rounded-full bg-red-600" aria-hidden="true"></span>
+                            {{ $pendingProblemsCount }} Baru
+                        </span>
+                    @endif
                 </a>
             </nav>
 
@@ -131,7 +110,14 @@
         <nav class="lg:hidden border-t border-slate-100 px-3 sm:px-4 py-2 flex items-center justify-start sm:justify-center bg-slate-50/70 text-[11px] overflow-x-auto gap-1.5">
             <a href="{{ route('admin.pengguna') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.dashboard', 'admin.pengguna') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pengguna & Langganan</a>
             <a href="{{ route('admin.hardware') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.hardware') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Hardware IoT</a>
-            <a href="{{ route('admin.log') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pesan Problem IoT</a>
+            <a href="{{ route('admin.log') }}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">
+                Pesan Problem IoT
+                @if (($pendingProblemsCount ?? 0) > 0)
+                    <span class="inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-[9px] font-bold leading-none text-red-700" aria-label="{{ $pendingProblemsCount }} pesan baru">
+                        {{ $pendingProblemsCount }} Baru
+                    </span>
+                @endif
+            </a>
         </nav>
     </header>
 
@@ -159,11 +145,6 @@
         </div>
     </footer>
 
-    <script>
-        requestAnimationFrame(() => {
-            document.body.classList.add('ready');
-        });
-    </script>
     @stack('scripts')
 </body>
 </html>

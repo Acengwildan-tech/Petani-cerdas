@@ -17,7 +17,7 @@ class CatatanPenyuluhTest extends TestCase
         return User::create([
             'name' => $name,
             'username' => $username,
-            'email' => $username . '@petanicerdas.id',
+            'email' => $username.'@petanicerdas.id',
             'password' => bcrypt('123456'),
             'role' => $role,
             'plan' => $role === 'penyuluh' ? 'pro' : 'free',
@@ -112,6 +112,37 @@ class CatatanPenyuluhTest extends TestCase
         $response->assertRedirect(route('penyuluh.riwayat_anjuran'));
         $response->assertSessionHasErrors('pesan');
         $this->assertDatabaseCount('rekomendasis', 0);
+    }
+
+    public function test_penyuluh_cannot_update_or_delete_another_penyuluh_catatan(): void
+    {
+        $owner = $this->createUser('penyuluh', 'Ir. Siti Aminah', 'penyuluh-siti');
+        $other = $this->createUser('penyuluh', 'Ir. Ahmad', 'penyuluh-ahmad');
+        $rekomendasi = Rekomendasi::create([
+            'user_id' => $owner->id,
+            'target' => 'Budi Santoso (Blok A - Cabai Merah)',
+            'kategori' => 'Anjuran Dosis Pemupukan',
+            'pesan' => 'Catatan milik penyuluh pemilik.',
+        ]);
+
+        $this->actingAs($other)
+            ->put(route('rekomendasi.update', $rekomendasi->id), [
+                'target' => 'Dedi Supriadi (Blok C - Cabai Rawit)',
+                'kategori' => 'Evaluasi Kelembapan & Penyiraman',
+                'pesan' => 'Percobaan ubah catatan orang lain.',
+            ])
+            ->assertNotFound();
+
+        $this->actingAs($other)
+            ->delete(route('rekomendasi.destroy', $rekomendasi->id))
+            ->assertNotFound();
+
+        $rekomendasi->refresh();
+        $this->assertSame('Catatan milik penyuluh pemilik.', $rekomendasi->pesan);
+        $this->assertDatabaseHas('rekomendasis', [
+            'id' => $rekomendasi->id,
+            'user_id' => $owner->id,
+        ]);
     }
 
     public function test_non_penyuluh_cannot_access_penyuluh_catatan_routes(): void

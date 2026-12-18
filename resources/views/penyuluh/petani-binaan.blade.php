@@ -54,6 +54,12 @@
 
     $totalBlok = count($daftarLahan);
     $blokKering = collect($daftarLahan)->where('kelembapan', '<', 50)->count();
+    $daftarKomoditas = collect($daftarLahan)
+      ->pluck('komoditas')
+      ->filter()
+      ->unique(fn ($kom) => strtolower($kom))
+      ->sort()
+      ->values();
   @endphp
 
   <!-- HERO BANNER HIJAU (Khusus Halaman Petani Binaan) -->
@@ -87,92 +93,196 @@
   </section>
 
   <!-- TABEL PEMANTAUAN LAHAN & KOMODITAS BINAAN -->
-  <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-      <div>
-        <h2 class="text-lg font-bold text-slate-900">Pemantauan Lahan & Komoditas Petani Binaan</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi data tanam, kelembapan sensor FC-28, serta status fase pertumbuhan lahan binaan.</p>
-      </div>
-      <div class="w-full sm:w-auto flex items-center gap-2">
-        <input id="searchInput" type="text" placeholder="Cari petani / komoditas..." class="w-full sm:w-64 px-3.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-      </div>
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+    <!-- Header Judul -->
+    <div class="px-6 pt-6 pb-4">
+      <h2 class="text-lg font-bold text-slate-900">Pemantauan Lahan & Komoditas Petani Binaan</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi data tanam, kelembapan sensor FC-28, serta status fase pertumbuhan lahan binaan.</p>
     </div>
 
-    <div class="overflow-x-auto">
-      <table class="w-full min-w-[780px] text-left border-collapse">
-        <thead>
-          <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            <th class="py-3 px-3">Petani & Blok Lahan</th>
-            <th class="py-3 px-3">Komoditas</th>
-            <th class="py-3 px-3">Tgl Tanam & Fase</th>
-            <th class="py-3 px-3">Kelembapan Tanah</th>
-            <th class="py-3 px-3">Jadwal Pemupukan</th>
-            <th class="py-3 px-3">Estimasi Panen</th>
-            <th class="py-3 px-3 text-right">Aksi Penyuluh</th>
-          </tr>
-        </thead>
-        <tbody id="lahanTableBody" class="divide-y divide-slate-100 text-sm">
-          @foreach ($daftarLahan as $item)
-            @php
-              $isKering = $item['kelembapan'] < 50;
-              $isBasah = $item['kelembapan'] > 80;
-              $statusLabel = $isKering ? 'Kering' : ($isBasah ? 'Basah' : 'Ideal');
-              $textColor = $isKering ? 'text-amber-600' : ($isBasah ? 'text-blue-600' : 'text-emerald-600');
-              $badgeBg = $isKering ? 'bg-amber-50 text-amber-700' : ($isBasah ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700');
-              $barBg = $isKering ? 'bg-amber-500' : ($isBasah ? 'bg-blue-500' : 'bg-emerald-500');
-            @endphp
-            <tr class="hover:bg-slate-50/80 transition">
-              <td class="py-3.5 px-3">
-                <p class="font-semibold text-slate-800">{{ $item['petani'] }}</p>
-                <p class="text-xs text-slate-500">{{ $item['blok'] }} • {{ $item['perangkat'] }}</p>
-              </td>
-              <td class="py-3.5 px-3">
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                  <span class="w-2 h-2 rounded-full {{ $item['warna_dot'] }}"></span> {{ $item['komoditas'] }}
-                </span>
-              </td>
-              <td class="py-3.5 px-3">
-                <p class="text-xs font-medium text-slate-700">{{ $item['tgl_tanam'] }}</p>
-                <span class="inline-block mt-1 px-2 py-0.5 rounded-md {{ $item['badge_fase'] }} text-[11px] font-medium">{{ $item['fase'] }}</span>
-              </td>
-              <td class="py-3.5 px-3">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold {{ $textColor }}">{{ $item['kelembapan'] }}%</span>
-                  <span class="px-2 py-0.5 rounded-full {{ $badgeBg }} text-[11px] font-medium">{{ $statusLabel }}</span>
+    <!-- Toolbar Pencarian & Filter (Rata Kiri di Atas Tabel) -->
+    <div class="px-6 py-3.5 bg-slate-50/70 border-y border-slate-200/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto">
+        <!-- Input Cari + Ikon + Tombol Hapus -->
+        <div class="relative w-full sm:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            aria-label="Cari petani, blok lahan, Arduino, atau komoditas"
+            placeholder="Cari petani, blok, Arduino, atau komoditas..."
+            class="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Hapus kata kunci pencarian"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filter Status Kelembapan -->
+        <select
+          id="statusFilter"
+          aria-label="Filter status kelembapan"
+          class="w-full sm:w-auto px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition"
+        >
+          <option value="">Semua Status</option>
+          <option value="kering">Kering (Perlu Air)</option>
+          <option value="ideal">Ideal</option>
+          <option value="basah">Basah</option>
+        </select>
+
+        <!-- Filter Komoditas (Otomatis dari Data Lahan) -->
+        <select
+          id="komoditasFilter"
+          aria-label="Filter komoditas"
+          class="w-full sm:w-auto px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition"
+        >
+          <option value="">Semua Komoditas</option>
+          @foreach ($daftarKomoditas as $komoditas)
+            <option value="{{ strtolower($komoditas) }}">
+              {{ ucwords(str_replace('_', ' ', $komoditas)) }}
+            </option>
+          @endforeach
+        </select>
+
+        <!-- Tombol Reset Filter (Muncul Saat Ada Filter Aktif) -->
+        <button
+          id="resetFilterBtn"
+          type="button"
+          class="hidden px-3 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition"
+        >
+          Reset
+        </button>
+      </div>
+
+      <!-- Info Jumlah Hasil -->
+      <p class="text-xs text-slate-500 shrink-0">
+        Menampilkan <span id="visibleCount" class="font-semibold text-slate-800">{{ $totalBlok }}</span> dari {{ $totalBlok }} blok lahan
+      </p>
+    </div>
+
+    <!-- Tabel Data -->
+    <div class="px-6 pt-2 pb-5">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[780px] text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-3">Petani & Blok Lahan</th>
+              <th class="py-3 px-3">Komoditas</th>
+              <th class="py-3 px-3">Tgl Tanam & Fase</th>
+              <th class="py-3 px-3">Kelembapan Tanah</th>
+              <th class="py-3 px-3">Jadwal Pemupukan</th>
+              <th class="py-3 px-3">Estimasi Panen</th>
+              <th class="py-3 px-3 text-right">Aksi Penyuluh</th>
+            </tr>
+          </thead>
+          <tbody id="lahanTableBody" class="divide-y divide-slate-100 text-sm">
+            @foreach ($daftarLahan as $item)
+              @php
+                $isKering = $item['kelembapan'] < 50;
+                $isBasah = $item['kelembapan'] > 80;
+                $statusKey = $isKering ? 'kering' : ($isBasah ? 'basah' : 'ideal');
+                $statusLabel = $isKering ? 'Kering' : ($isBasah ? 'Basah' : 'Ideal');
+                $textColor = $isKering ? 'text-amber-600' : ($isBasah ? 'text-blue-600' : 'text-emerald-600');
+                $badgeBg = $isKering ? 'bg-amber-50 text-amber-700' : ($isBasah ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700');
+                $barBg = $isKering ? 'bg-amber-500' : ($isBasah ? 'bg-blue-500' : 'bg-emerald-500');
+                $komoditasRaw = $item['komoditas'] ?? '';
+                $searchIndex = strtolower(
+                  ($item['petani'] ?? '') . ' ' .
+                  ($item['blok'] ?? '') . ' ' .
+                  ($item['perangkat'] ?? '') . ' ' .
+                  $komoditasRaw . ' ' .
+                  str_replace('_', ' ', $komoditasRaw) . ' ' .
+                  ($item['fase'] ?? '') . ' ' .
+                  ($item['jadwal_pupuk'] ?? '')
+                );
+              @endphp
+              <tr
+                class="hover:bg-slate-50/80 transition"
+                data-search="{{ $searchIndex }}"
+                data-status="{{ $statusKey }}"
+                data-komoditas="{{ strtolower($komoditasRaw) }}"
+              >
+                <td class="py-3.5 px-3">
+                  <p class="font-semibold text-slate-800">{{ $item['petani'] }}</p>
+                  <p class="text-xs text-slate-500">{{ $item['blok'] }} • {{ $item['perangkat'] }}</p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                    <span class="w-2 h-2 rounded-full {{ $item['warna_dot'] }}"></span> {{ $item['komoditas'] }}
+                  </span>
+                </td>
+                <td class="py-3.5 px-3">
+                  <p class="text-xs font-medium text-slate-700">{{ $item['tgl_tanam'] }}</p>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-md {{ $item['badge_fase'] }} text-[11px] font-medium">{{ $item['fase'] }}</span>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold {{ $textColor }}">{{ $item['kelembapan'] }}%</span>
+                    <span class="px-2 py-0.5 rounded-full {{ $badgeBg }} text-[11px] font-medium">{{ $statusLabel }}</span>
+                  </div>
+                  <div class="w-24 h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+                    <div class="h-full {{ $barBg }} rounded-full" style="width: {{ min($item['kelembapan'], 100) }}%"></div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="px-2.5 py-1 rounded-md {{ $item['pupuk_selesai'] ? 'bg-slate-100 text-slate-600' : 'bg-amber-50 text-amber-800' }} text-xs font-medium">
+                    {{ $item['jadwal_pupuk'] }}
+                  </span>
+                </td>
+                <td class="py-3.5 px-3 text-xs font-medium text-slate-700">{{ $item['estimasi_panen'] }}</td>
+                <td class="py-3.5 px-3 text-right">
+                  <a
+                    href="{{ route('penyuluh.riwayat_anjuran', ['petani' => $item['petani'], 'lahan' => $item['blok'] . ' - ' . $item['komoditas']]) }}"
+                    class="inline-block px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition shadow-2xs"
+                  >
+                    + Beri Catatan
+                  </a>
+                </td>
+              </tr>
+            @endforeach
+
+            <!-- Tampilan Saat Data Kosong / Hasil Pencarian Tidak Ada -->
+            <tr id="emptyStateRow" class="{{ $totalBlok === 0 ? '' : 'hidden' }}">
+              <td colspan="7" class="py-10 px-4 text-center">
+                <div class="flex flex-col items-center">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+                    </svg>
+                  </div>
+                  <p id="emptyStateText" class="text-sm font-semibold text-slate-700">
+                    {{ $totalBlok === 0 ? 'Belum ada data lahan binaan.' : 'Data petani atau blok lahan tidak ditemukan.' }}
+                  </p>
+                  <p id="emptyStateSub" class="text-xs text-slate-500 mt-1">
+                    {{ $totalBlok === 0 ? 'Data lahan milik petani binaan akan otomatis tampil di sini.' : 'Coba ubah kata kunci pencarian atau pilih ulang filter.' }}
+                  </p>
+                  <button
+                    id="emptyResetBtn"
+                    type="button"
+                    class="{{ $totalBlok === 0 ? 'hidden' : '' }} mt-3 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
+                  >
+                    Reset Pencarian
+                  </button>
                 </div>
-                <div class="w-24 h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
-                  <div class="h-full {{ $barBg }} rounded-full" style="width: {{ min($item['kelembapan'], 100) }}%"></div>
-                </div>
-              </td>
-              <td class="py-3.5 px-3">
-                <span class="px-2.5 py-1 rounded-md {{ $item['pupuk_selesai'] ? 'bg-slate-100 text-slate-600' : 'bg-amber-50 text-amber-800' }} text-xs font-medium">
-                  {{ $item['jadwal_pupuk'] }}
-                </span>
-              </td>
-              <td class="py-3.5 px-3 text-xs font-medium text-slate-700">{{ $item['estimasi_panen'] }}</td>
-              <td class="py-3.5 px-3 text-right">
-                <a
-                  href="{{ route('penyuluh.riwayat_anjuran', ['petani' => $item['petani'], 'lahan' => $item['blok'] . ' - ' . $item['komoditas']]) }}"
-                  class="inline-block px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition shadow-2xs"
-                >
-                  + Beri Catatan
-                </a>
               </td>
             </tr>
-          @endforeach
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 @endsection
 
 @push('scripts')
-<script>
-  document.getElementById('searchInput').addEventListener('input', function(e) {
-    const keyword = e.target.value.toLowerCase();
-    document.querySelectorAll('#lahanTableBody tr').forEach(row => {
-      row.style.display = row.innerText.toLowerCase().includes(keyword) ? '' : 'none';
-    });
-  });
-</script>
+@vite(['resources/js/penyuluh-binaan.js'])
 @endpush

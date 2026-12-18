@@ -1,0 +1,565 @@
+﻿        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* KONTAINER UTAMA 2 KOLOM */
+        .auth-container {
+            width: 100%;
+            max-width: 980px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            overflow: hidden;
+        }
+
+        /* PANEL KIRI: VISUAL & INFORMASI SISTEM */
+        .info-panel {
+            background: linear-gradient(155deg, #064e3b 0%, #047857 55%, #059669 100%);
+            color: #ffffff;
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            top: -80px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .info-panel::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -70px;
+            left: -60px;
+            pointer-events: none;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #d1fae5;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            width: fit-content;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            transition: background 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .info-content {
+            margin: 32px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge-iot {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6ee7b7;
+        }
+
+        .info-content h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .info-content p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #ecfdf5;
+            opacity: 0.92;
+            margin-bottom: 26px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 12px 14px;
+            border-radius: 14px;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon svg {
+            width: 17px;
+            height: 17px;
+            stroke: #ffffff;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .feature-text h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .feature-text span {
+            font-size: 0.76rem;
+            color: #d1fae5;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .info-footer {
+            font-size: 0.75rem;
+            color: #a7f3d0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* PANEL KANAN: FORM LOGIN */
+        .login-panel {
+            padding: 42px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .brand-header img {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+            padding: 3px;
+            background: #ffffff;
+        }
+
+        .brand-header h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-header h1 span {
+            color: #059669;
+        }
+
+        .brand-header p {
+            font-size: 0.76rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .welcome-text {
+            margin-bottom: 22px;
+        }
+
+        .welcome-text h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .welcome-text p {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .alert {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box > svg {
+            position: absolute;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            stroke: #64748b;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: none;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-box input:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-password-btn:hover {
+            color: #059669;
+        }
+
+        .toggle-password-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 6px;
+            padding: 13px 18px;
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .login-button:hover {
+            background: #047857;
+        }
+
+        .login-button:active {
+            transform: scale(0.99);
+        }
+
+        .login-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .register {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .register a {
+            color: #059669;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE LAPTOP & MOBILE */
+        @media (max-width: 960px) {
+            .info-panel,
+            .login-panel {
+                padding: 34px 28px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+            .info-panel {
+                display: none;
+            }
+            .login-panel {
+                padding: 32px 24px;
+            }
+            .mobile-back-home {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
+            }
+            .auth-container {
+                border-radius: 18px;
+            }
+            .login-panel {
+                padding: 24px 18px;
+            }
+            .modal-card {
+                padding: 22px 18px;
+                border-radius: 18px;
+            }
+        }
+
+        .mobile-back-home {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            color: #047857;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .mobile-back-home:hover {
+            text-decoration: underline;
+        }
+
+        /* GAYA MODAL POP-UP REGISTER */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 28, 21, 0.65);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 22px;
+            padding: 28px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .modal-header p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            line-height: 1;
+            color: #64748b;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 8px;
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .modal-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .modal-group label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .modal-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: #059669;
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .modal-submit:hover {
+            background: #047857;
+        }
+
+        .modal-submit:active {
+            transform: scale(0.99);
+        }
+
+        .modal-alert {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            margin-bottom: 16px;
+            text-align: left;
+            font-weight: 500;
+        }

@@ -138,7 +138,7 @@
     </div>
 
     <!-- 3. Tabel Riwayat Aktivitas & Panen (Terkunci jika Paket Gratis, Terbuka jika Berbayar) -->
-    <div id="log-aktivitas-section" class="relative bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs {{ ! $hasLaporanAccess ? 'overflow-hidden' : '' }}">
+    <div id="log-aktivitas-section" data-has-laporan-access="@json($hasLaporanAccess)" class="relative bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs {{ ! $hasLaporanAccess ? 'overflow-hidden' : '' }}">
 
         <!-- Overlay Kunci Jika Paket Masih Gratis -->
         @if (! $hasLaporanAccess)
@@ -340,83 +340,7 @@
 
 @push('scripts')
 @if ($hasLaporanAccess)
-<style>
-    @media print {
-        body * {
-            visibility: hidden;
-        }
-        #log-aktivitas-section,
-        #log-aktivitas-section * {
-            visibility: visible;
-        }
-        #log-aktivitas-section {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            border: none !important;
-            box-shadow: none !important;
-            padding: 0 !important;
-        }
-        .no-print {
-            display: none !important;
-        }
-    }
-</style>
+    @vite(['resources/css/petani-laporan.css'])
 @endif
-<script>
-    const hasLaporanAccess = @json($hasLaporanAccess);
-
-    function hitungRingkasanLog() {
-        const baris = document.querySelectorAll('#tabelLogBody tr:not(.hidden)');
-        let jumlahPenyiraman = 0;
-        let jumlahPestisida = 0;
-        let totalKelembapan = 0;
-        let jumlahSampel = 0;
-
-        baris.forEach(tr => {
-            if (tr.dataset.saluran === 'Selang 1') jumlahPenyiraman++;
-            if (tr.dataset.saluran === 'Selang 2') jumlahPestisida++;
-
-            const cellKelembapan = tr.children[4];
-            if (cellKelembapan) {
-                const angka = cellKelembapan.textContent.match(/\d+/g);
-                if (angka && angka.length > 0) {
-                    angka.forEach(val => {
-                        totalKelembapan += parseInt(val, 10);
-                        jumlahSampel++;
-                    });
-                }
-            }
-        });
-
-        document.getElementById('stat-penyiraman').textContent = `${jumlahPenyiraman} Kali`;
-        document.getElementById('stat-pestisida').textContent = `${jumlahPestisida} Kali`;
-        const rataRata = jumlahSampel > 0 ? Math.round(totalKelembapan / jumlahSampel) : 0;
-        document.getElementById('stat-kelembapan').textContent = `${rataRata}%`;
-
-        let totalPanenKg = 0;
-        document.querySelectorAll('#tabelPanenBody tr').forEach(tr => {
-            const hasil = parseFloat(tr.dataset.hasil || '0');
-            if (!isNaN(hasil)) totalPanenKg += hasil;
-        });
-        document.getElementById('stat-panen').textContent = `${totalPanenKg.toLocaleString('id-ID')} kg`;
-    }
-
-    function filterLog() {
-        if (!hasLaporanAccess) return;
-        const nilai = document.getElementById('filterSaluran').value;
-        const baris = document.querySelectorAll('#tabelLogBody tr');
-        baris.forEach(tr => {
-            if (nilai === '' || tr.dataset.saluran === nilai) {
-                tr.classList.remove('hidden');
-            } else {
-                tr.classList.add('hidden');
-            }
-        });
-        hitungRingkasanLog();
-    }
-
-    document.addEventListener('DOMContentLoaded', hitungRingkasanLog);
-</script>
+@vite(['resources/js/petani-laporan.js'])
 @endpush

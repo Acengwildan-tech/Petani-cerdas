@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\IotProblem;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -12,12 +13,36 @@ class IotProblemTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_iot_sync_returns_and_persists_pesticide_relay_status(): void
+    {
+        Cache::flush();
+
+        $this->postJson('/api/iot/sync', [
+            'device_id' => 'IOT-KWL-TEST',
+            'moisture' => 72,
+            'raw_value' => 510,
+            'pompa_air' => 1,
+            'pompa_pest' => 1,
+            'mode_auto' => 0,
+        ])
+            ->assertOk()
+            ->assertJson([
+                'status' => 'ok',
+                'moisture' => 72,
+                'mode_auto' => 0,
+                'relay_air' => 1,
+                'relay_pestisida' => 1,
+            ]);
+
+        $this->assertSame(1, Cache::get('iot_relay2_IOT-KWL-TEST'));
+    }
+
     private function createUser(string $role, string $username, string $name, string $plan = 'iot'): User
     {
         return User::create([
             'name' => $name,
             'username' => $username,
-            'email' => $username . '@petanicerdas.id',
+            'email' => $username.'@petanicerdas.id',
             'password' => Hash::make('123456'),
             'role' => $role,
             'plan' => $plan,
@@ -64,6 +89,7 @@ class IotProblemTest extends TestCase
             ->get(route('admin.dashboard', ['halaman' => 'log']))
             ->assertOk()
             ->assertSee('Pesan Problem IoT dari Petani')
+            ->assertSee('1 Baru')
             ->assertSee('Pembacaan Sensor Tidak Akurat')
             ->assertSee('Sensor FC-28 menampilkan angka 0% terus sejak pagi.')
             ->assertSee('Budi Santoso');
@@ -72,7 +98,13 @@ class IotProblemTest extends TestCase
             ->get(route('admin.log'))
             ->assertOk()
             ->assertSee('Pesan Problem IoT dari Petani')
+            ->assertSee('1 Baru')
             ->assertSee('Sensor FC-28 menampilkan angka 0% terus sejak pagi.');
+
+        $this->actingAs($admin)
+            ->get(route('admin.pengguna'))
+            ->assertOk()
+            ->assertSee('1 Baru');
 
         // Admin juga mendapat notifikasi Problem IoT
         $this->actingAs($admin)
@@ -110,6 +142,11 @@ class IotProblemTest extends TestCase
         $this->assertSame('Selesai', $problem->status);
         $this->assertNotNull($problem->resolved_at);
         $this->assertSame('Sudah dikonfigurasi ulang SSID dan IP perangkat.', $problem->catatan_admin);
+
+        $this->actingAs($admin)
+            ->get(route('admin.log'))
+            ->assertOk()
+            ->assertDontSee('1 Baru');
 
         // Petani melihat tanggapan Admin di dashboard & notifikasinya
         $this->actingAs($petani)

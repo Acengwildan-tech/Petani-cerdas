@@ -11,12 +11,12 @@ class IoTController extends Controller
     public function sync(Request $request)
     {
         $validated = $request->validate([
-            'device_id'  => 'required|string',
-            'moisture'   => 'required|numeric|min:0|max:100',
-            'raw_value'  => 'nullable|numeric',
-            'pompa_air'  => 'nullable|integer',
+            'device_id' => 'required|string',
+            'moisture' => 'required|numeric|min:0|max:100',
+            'raw_value' => 'nullable|numeric',
+            'pompa_air' => 'nullable|integer',
             'pompa_pest' => 'nullable|integer',
-            'mode_auto'  => 'nullable|integer',
+            'mode_auto' => 'nullable|integer',
         ]);
 
         $id = $validated['device_id'];
@@ -33,14 +33,17 @@ class IoTController extends Controller
             Cache::put("iot_relay1_{$id}", (int) $validated['pompa_air'], now()->addMinutes(10));
         }
 
-        $relayAir       = (int) Cache::get("iot_relay1_{$id}", $validated['pompa_air'] ?? 0);
+        $relayAir = (int) Cache::get("iot_relay1_{$id}", $validated['pompa_air'] ?? 0);
+        if (isset($validated['pompa_pest'])) {
+            Cache::put("iot_relay2_{$id}", (int) $validated['pompa_pest'], now()->addMinutes(10));
+        }
         $relayPestisida = (int) Cache::get("iot_relay2_{$id}", $validated['pompa_pest'] ?? 0);
 
         return response()->json([
-            'status'          => 'ok',
-            'moisture'        => (int) $validated['moisture'],
-            'mode_auto'       => $modeAuto,
-            'relay_air'       => $relayAir,
+            'status' => 'ok',
+            'moisture' => (int) $validated['moisture'],
+            'mode_auto' => $modeAuto,
+            'relay_air' => $relayAir,
             'relay_pestisida' => $relayPestisida,
         ]);
     }

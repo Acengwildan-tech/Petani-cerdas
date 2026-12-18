@@ -28,20 +28,29 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
+        $request->validate([
+            'email' => 'required|string',
             'password' => 'required',
         ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
+            'email.required' => 'Email atau Username wajib diisi.',
             'password.required' => 'Password wajib diisi.',
         ]);
+
+        $loginInput = trim((string) $request->input('email'));
+        $isEmail = filter_var($loginInput, FILTER_VALIDATE_EMAIL) !== false;
+        $loginField = $isEmail ? 'email' : 'username';
+
+        $credentials = [
+            $loginField => strtolower($loginInput),
+            'password' => $request->password,
+        ];
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
 
             if ($user->status !== 'Aktif') {
                 Auth::logout();
+
                 return back()->with('error', 'Akun Anda dinonaktifkan oleh Admin.');
             }
 
@@ -51,17 +60,23 @@ class AuthController extends Controller
         }
 
         return back()
-            ->with('error', 'Email atau password salah!')
+            ->with('error', 'Username/Email atau password salah!')
             ->onlyInput('email');
     }
 
     public function register(Request $request)
     {
+        $request->merge([
+            'username' => strtolower(trim((string) $request->input('username'))),
+            'email' => strtolower(trim((string) $request->input('email'))),
+        ]);
+
         $validator = Validator::make($request->all(), [
             'username' => [
                 'required',
                 'string',
                 'max:100',
+                'regex:/^[a-zA-Z0-9._@-]+$/',
                 'unique:users,username',
             ],
             'email' => [
@@ -75,6 +90,7 @@ class AuthController extends Controller
         ], [
             'username.required' => 'Username wajib diisi.',
             'username.unique' => 'Username sudah dipakai, silakan gunakan nama lain.',
+            'username.regex' => 'Username hanya boleh berisi huruf, angka, titik, garis bawah, tanda hubung, atau @.',
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'email.unique' => 'Email sudah terdaftar, silakan gunakan email lain atau langsung login.',

@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\IotProblem;
 use App\Services\RoleNotificationService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,9 +38,20 @@ class AppServiceProvider extends ServiceProvider
                     $data = app(RoleNotificationService::class)->getNotificationsFor($user);
                     $view->with('roleNotifications', $data['items']);
                     $view->with('unreadNotificationCount', $data['unread_count']);
+                    if ($expectedRole === 'admin') {
+                        $pendingProblemsCount = $view->getData()['pendingProblemsCount'] ?? null;
+                        if ($pendingProblemsCount === null) {
+                            $pendingProblemsCount = Schema::hasTable('iot_problems')
+                                ? IotProblem::where('status', 'Menunggu')->count()
+                                : 0;
+                        }
+
+                        $view->with('pendingProblemsCount', (int) $pendingProblemsCount);
+                    }
                     if ($expectedRole === 'petani') {
                         $view->with('petaniNotifications', $data['items']);
                     }
+
                     return;
                 }
 
