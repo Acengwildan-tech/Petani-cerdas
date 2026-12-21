@@ -1,4 +1,3 @@
-﻿
 <!DOCTYPE html>
 <html lang="id" style="overflow-y: scroll;">
 <head>
@@ -9,7 +8,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-@vite(['resources/css/admin-dashboard.css', 'resources/js/admin-dashboard.js'])
+@vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/admin-dashboard.js'])
 </head>
 
 <body>
@@ -64,7 +63,8 @@
             <a href="?halaman=log"
                class="{{ $halaman === 'log' ? 'active' : '' }}">
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
                 </svg>
                 Pemeliharaan Sistem
                 @if (($pendingProblemsCount ?? 0) > 0)

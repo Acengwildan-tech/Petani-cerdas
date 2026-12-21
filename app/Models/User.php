@@ -86,14 +86,25 @@ class User extends Authenticatable
     {
         if ($this->plan === 'free') {
             return $this->isTrialExpired()
-                ? 'Trial Habis (Terkunci)'
-                : 'Gratis (Trial ' . $this->trialDaysRemaining() . ' Hari)';
+                ? 'Trial Habis (Kedaluwarsa)'
+                : 'Gratis Trial (Sisa ' . $this->trialDaysRemaining() . ' hari)';
         }
 
-        return match ($this->plan) {
+        $base = match ($this->plan) {
             'basic' => 'Premium Basic',
             'iot', 'pro' => 'Premium IoT',
-            default => 'Gratis (Trial Dasar)',
+            default => 'Gratis Trial',
         };
+
+        if ($this->plan_expires_at) {
+            if ($this->plan_expires_at->isPast()) {
+                return $base . ' (Kedaluwarsa)';
+            }
+
+            $days = max(0, (int) now()->startOfDay()->diffInDays($this->plan_expires_at->copy()->startOfDay(), false));
+            return $base . ' (Sisa ' . $days . ' hari)';
+        }
+
+        return $base;
     }
 }

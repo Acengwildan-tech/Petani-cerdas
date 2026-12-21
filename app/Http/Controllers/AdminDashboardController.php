@@ -51,6 +51,8 @@ class AdminDashboardController extends Controller
         $pendingProblemsCount = $iotProblems->where('status', 'Menunggu')->count();
         $databaseSummary = [];
         $maintenanceLogs = collect();
+        $petaniList = collect();
+        $activeIotDevices = collect();
 
         if (request()->query('halaman') === 'log') {
             $databaseSummary = $this->databaseMaintenance->overview();
@@ -59,12 +61,47 @@ class AdminDashboardController extends Controller
                 : collect();
         }
 
+        if (request()->query('halaman') === 'hardware' && Schema::hasTable('iot_devices')) {
+            $petaniList = User::where('role', 'petani')->orderBy('name')->get();
+
+            // Sinkronisasi otomatis: petani paket iot/pro yang belum punya kode IoT
+            $premiumUsers = $petaniList->whereIn('plan', ['iot', 'pro']);
+            foreach ($premiumUsers as $pUser) {
+                $existing = IotDevice::where('user_id', $pUser->id)->first();
+                if (! $existing) {
+                    IotDevice::create([
+                        'user_id' => $pUser->id,
+                        'device_id' => $this->generateNextDeviceCode(),
+                        'api_token' => Str::random(64),
+                        'name' => 'NodeMCU ESP8266 (' . $pUser->name . ')',
+                        'expires_at' => $pUser->plan_expires_at ?? now()->addMonth(),
+                    ]);
+                }
+            }
+
+            $activeIotDevices = IotDevice::with('user')
+                ->where(function ($query) {
+                    $query->whereNull('expires_at')
+                        ->orWhere('expires_at', '>', now());
+                })
+                ->where(function ($query) {
+                    $query->whereNull('user_id')
+                        ->orWhereHas('user', function ($u) {
+                            $u->whereIn('plan', ['iot', 'pro']);
+                        });
+                })
+                ->latest('id')
+                ->get();
+        }
+
         return view('admin.dashboard', compact(
             'users',
             'iotProblems',
             'pendingProblemsCount',
             'databaseSummary',
-            'maintenanceLogs'
+            'maintenanceLogs',
+            'petaniList',
+            'activeIotDevices'
         ));
     }
 
@@ -405,7 +442,7 @@ class AdminDashboardController extends Controller
             'user_id' => $validated['user_id'] ?? null,
             'device_id' => $deviceId,
             'api_token' => Str::random(64),
-            'name' => $validated['name'] ?: 'NodeMCU ESP8266',
+            'name' => ! empty($validated['name']) ? $validated['name'] : 'NodeMCU ESP8266',
             'expires_at' => now()->addMonth(),
         ]);
 
