@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="id" style="overflow-y: scroll;">
 <head>
@@ -66,7 +66,7 @@
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                 </svg>
-                Pesan Problem IoT
+                Pemeliharaan Sistem
                 @if (($pendingProblemsCount ?? 0) > 0)
                     <span class="nav-message-badge" aria-label="{{ $pendingProblemsCount }} pesan baru">
                         {{ $pendingProblemsCount }} Baru
@@ -553,6 +553,8 @@
         $diprosesCount = $problems->where('status', 'Diproses')->count();
         $selesaiCount = $problems->where('status', 'Selesai')->count();
     @endphp
+
+    @include('admin.partials.database-maintenance-dashboard')
 
     <section class="content-box">
 

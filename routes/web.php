@@ -311,6 +311,9 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
     })->name('admin.hardware');
 
     Route::get('/admin/log', [AdminDashboardController::class, 'log'])->name('admin.log');
+    Route::post('/admin/pemeliharaan/cadangan', [AdminDashboardController::class, 'backupDatabase'])->name('admin.maintenance.backup');
+    Route::post('/admin/pemeliharaan/bersihkan-log', [AdminDashboardController::class, 'cleanOldLogs'])->name('admin.maintenance.logs.clean');
+    Route::post('/admin/pemeliharaan/bersihkan-cache', [AdminDashboardController::class, 'clearSystemCache'])->name('admin.maintenance.cache.clear');
     Route::patch('/admin/masalah-iot/{iotProblem}', [AdminDashboardController::class, 'updateIotProblem'])->name('admin.iot-problems.update');
     Route::delete('/admin/masalah-iot/{iotProblem}', [AdminDashboardController::class, 'destroyIotProblem'])->name('admin.iot-problems.destroy');
 
