@@ -54,7 +54,7 @@
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
-                    Pesan Problem IoT
+                    Pemeliharaan Sistem
                     @if (($pendingProblemsCount ?? 0) > 0)
                         <span class="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold leading-none text-red-700" aria-label="{{ $pendingProblemsCount }} pesan baru">
                             <span class="h-1.5 w-1.5 rounded-full bg-red-600" aria-hidden="true"></span>
@@ -75,7 +75,7 @@
                     'footerLeftUrl' => route('admin.pengguna'),
                     'footerLeftLabel' => 'Kelola Pengguna',
                     'footerRightUrl' => route('admin.log'),
-                    'footerRightLabel' => 'Pesan Problem IoT →',
+                    'footerRightLabel' => 'Pemeliharaan Sistem →',
                     'emptyText' => 'Semua aktivitas pengguna dan sistem sudah terbaca.',
                 ])
 
@@ -111,7 +111,7 @@
             <a href="{{ route('admin.pengguna') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.dashboard', 'admin.pengguna') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Pengguna & Langganan</a>
             <a href="{{ route('admin.hardware') }}" class="px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.hardware') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">Hardware IoT</a>
             <a href="{{ route('admin.log') }}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md whitespace-nowrap {{ request()->routeIs('admin.log') ? 'bg-emerald-100 text-emerald-700 font-semibold' : 'text-slate-600' }}">
-                Pesan Problem IoT
+                Pemeliharaan Sistem
                 @if (($pendingProblemsCount ?? 0) > 0)
                     <span class="inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-[9px] font-bold leading-none text-red-700" aria-label="{{ $pendingProblemsCount }} pesan baru">
                         {{ $pendingProblemsCount }} Baru
@@ -127,6 +127,12 @@
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
                 <span>{{ session('success') }}</span>
                 <button onclick="this.parentElement.remove()" class="font-bold text-emerald-700 cursor-pointer">×</button>
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-center justify-between">
+                <span>{{ session('error') }}</span>
+                <button onclick="this.parentElement.remove()" class="font-bold text-red-700 cursor-pointer">×</button>
             </div>
         @endif
 
