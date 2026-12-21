@@ -84,9 +84,9 @@ class IotProblemTest extends TestCase
         $this->assertSame($petani->id, $problem->user_id);
         $this->assertSame('Menunggu', $problem->status);
 
-        // Admin menerima pesan di /admin/dashboard?halaman=log dan /admin/log
+        // Admin menerima pesan di Hardware IoT dan halaman Pemeliharaan Sistem.
         $this->actingAs($admin)
-            ->get(route('admin.dashboard', ['halaman' => 'log']))
+            ->get(route('admin.dashboard', ['halaman' => 'hardware']))
             ->assertOk()
             ->assertSee('Pesan Problem IoT dari Petani')
             ->assertSee('1 Baru')
@@ -130,12 +130,12 @@ class IotProblemTest extends TestCase
 
         // Admin menanggapi dan menyelesaikan laporan
         $this->actingAs($admin)
-            ->from(route('admin.dashboard', ['halaman' => 'log']))
+            ->from(route('admin.dashboard', ['halaman' => 'hardware']))
             ->patch(route('admin.iot-problems.update', $problem), [
                 'status' => 'Selesai',
                 'catatan_admin' => 'Sudah dikonfigurasi ulang SSID dan IP perangkat.',
             ])
-            ->assertRedirect(route('admin.dashboard', ['halaman' => 'log']))
+            ->assertRedirect(route('admin.dashboard', ['halaman' => 'hardware']))
             ->assertSessionHas('success');
 
         $problem->refresh();

@@ -557,7 +557,8 @@
     </section>
 
 
-    <!-- PESAN PROBLEM IOT DARI PETANI (DI BAWAH DAFTAR KODE IOT) -->
+    <!-- PESAN PROBLEM IOT DARI PETANI (DI HALAMAN HARDWARE IOT) -->
+
     @php
         $problems = $iotProblems ?? (\Illuminate\Support\Facades\Schema::hasTable('iot_problems')
             ? \App\Models\IotProblem::with('user')->latest('created_at')->get()
@@ -566,8 +567,6 @@
         $diprosesCount = $problems->where('status', 'Diproses')->count();
         $selesaiCount = $problems->where('status', 'Selesai')->count();
     @endphp
-
-    @include('admin.partials.database-maintenance-dashboard')
 
     <section class="content-box">
 
@@ -670,6 +669,11 @@
         </div>
 
     </section>
+
+    <!-- HALAMAN 3: PEMELIHARAAN SISTEM -->
+    @elseif($halaman === 'log')
+
+    @include('admin.partials.database-maintenance-dashboard')
 
     @endif
 

@@ -40,13 +40,20 @@ class DatabaseMaintenanceTest extends TestCase
         $admin = $this->createUser('admin', 'admin-dashboard-maintenance');
 
         $this->actingAs($admin)
+            ->get(route('admin.dashboard', ['halaman' => 'hardware']))
+            ->assertOk()
+            ->assertSee('Daftar Kode IoT Petani')
+            ->assertSee('Pesan Problem IoT dari Petani')
+            ->assertDontSee('Pemeliharaan Basis Data');
+
+        $this->actingAs($admin)
             ->get(route('admin.dashboard', ['halaman' => 'log']))
             ->assertOk()
             ->assertSee('Pemeliharaan Basis Data')
             ->assertSee('Backup & Unduh SQL')
             ->assertSee('Bersihkan Cache Sistem')
             ->assertSee('Riwayat Pemeliharaan')
-            ->assertSee('Pesan Problem IoT dari Petani');
+            ->assertDontSee('Pesan Problem IoT dari Petani');
     }
 
     public function test_non_admin_cannot_access_database_maintenance_routes(): void
