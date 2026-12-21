@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Throwable;
@@ -378,6 +379,62 @@ class AdminDashboardController extends Controller
         if (! Auth::check() || Auth::user()->role !== 'admin') {
             abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
         }
+    }
+
+    public function storeIotDevice(Request $request)
+    {
+        $this->ensureAdmin();
+
+        $validated = $request->validate([
+            'device_id' => ['nullable', 'string', 'max:64', 'unique:iot_devices,device_id'],
+            'user_id' => ['nullable', 'exists:users,id'],
+            'name' => ['nullable', 'string', 'max:100'],
+        ], [
+            'device_id.unique' => 'Kode perangkat IoT sudah digunakan.',
+        ]);
+
+        $deviceId = ! empty($validated['device_id'])
+            ? strtoupper(trim($validated['device_id']))
+            : $this->generateNextDeviceCode();
+
+        if (! empty($validated['user_id'])) {
+            IotDevice::where('user_id', $validated['user_id'])->update(['user_id' => null]);
+        }
+
+        $device = IotDevice::create([
+            'user_id' => $validated['user_id'] ?? null,
+            'device_id' => $deviceId,
+            'api_token' => Str::random(64),
+            'name' => $validated['name'] ?: 'NodeMCU ESP8266',
+            'expires_at' => now()->addMonth(),
+        ]);
+
+        return redirect()
+            ->route('admin.dashboard', ['halaman' => 'hardware'])
+            ->with('success', 'Kode perangkat IoT ' . $device->device_id . ' berhasil dibuat (berlaku 1 bulan).');
+    }
+
+    public function destroyIotDevice(IotDevice $iotDevice)
+    {
+        $this->ensureAdmin();
+
+        $code = $iotDevice->device_id;
+        $iotDevice->delete();
+
+        return redirect()
+            ->route('admin.dashboard', ['halaman' => 'hardware'])
+            ->with('success', 'Kode perangkat IoT ' . $code . ' berhasil dihapus.');
+    }
+
+    private function generateNextDeviceCode(): string
+    {
+        $num = IotDevice::count() + 1;
+        do {
+            $code = 'PC-' . str_pad((string) $num, 2, '0', STR_PAD_LEFT);
+            $num++;
+        } while (IotDevice::where('device_id', $code)->exists());
+
+        return $code;
     }
 
     private function recordMaintenance(string $action, string $description, string $status): void
