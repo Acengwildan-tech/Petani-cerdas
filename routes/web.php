@@ -103,18 +103,50 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         return app(PetaniController::class)->kontrol();
     })->name('petani.kontrol');
 
+    // --- ENDPOINT KLAIM & LEPAS TAUTAN PERANGKAT IOT ---
+    Route::post('/petani/iot/claim', function (Request $request) {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->claimDevice($request);
+    })->name('petani.iot.claim');
+
+    Route::post('/petani/iot/unbind', function () {
+        if (Auth::user()->role !== 'petani') {
+            abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
+        }
+        return app(PetaniController::class)->unbindDevice();
+    })->name('petani.iot.unbind');
+
     // --- ENDPOINT LIVE MONITORING & KONTROL SAKELAR IOT ---
     Route::get('/petani/iot/status', function () {
         if (Auth::user()->role !== 'petani') {
             abort(403, 'Akses ditolak. Halaman ini khusus Petani.');
         }
 
-        $id = 'IOT-KWL-001';
+        $device = \App\Models\IotDevice::where('user_id', Auth::id())->first();
+        if (! $device || $device->isExpired()) {
+            return response()->json([
+                'linked' => false,
+                'expired' => $device ? $device->isExpired() : false,
+                'online' => false,
+                'last_seen' => $device && $device->isExpired() ? 'Masa aktif habis' : 'Belum ada perangkat tertaut',
+                'moisture' => 0,
+                'raw_value' => 0,
+                'mode_auto' => 1,
+                'relay_air' => 0,
+                'relay_pestisida' => 0,
+            ]);
+        }
+
+        $id = $device->device_id;
         $lastTs = Cache::get("iot_last_seen_ts_{$id}");
         $lastStr = Cache::get("iot_last_seen_str_{$id}");
         $isOnline = $lastTs && (now()->timestamp - $lastTs) <= 15;
 
         return response()->json([
+            'linked' => true,
+            'device_id' => $id,
             'online' => $isOnline,
             'last_seen' => $lastStr ? "Update pukul {$lastStr}" : 'Menunggu data Arduino...',
             'moisture' => (int) Cache::get("iot_moisture_{$id}", 0),
@@ -133,7 +165,15 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
             return response()->json(['message' => 'Fitur Kontrol IoT terkunci. Silakan upgrade paket Anda.'], 403);
         }
 
-        $id = 'IOT-KWL-001';
+        $device = \App\Models\IotDevice::where('user_id', Auth::id())->first();
+        if (! $device) {
+            return response()->json(['message' => 'Belum ada perangkat IoT yang tertaut ke akun Anda.'], 403);
+        }
+        if ($device->isExpired()) {
+            return response()->json(['message' => 'Masa aktif paket Premium IoT Anda telah berakhir, kontrol relay dinonaktifkan.'], 403);
+        }
+
+        $id = $device->device_id;
 
         if ($request->has('mode_auto')) {
             Cache::put("iot_mode_auto_{$id}", (int) $request->mode_auto, now()->addMinutes(10));
@@ -144,6 +184,12 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
         }
         if ($request->has('relay_pestisida')) {
             Cache::put("iot_relay2_{$id}", (int) $request->relay_pestisida, now()->addMinutes(10));
+        }
+        if ($request->has('moisture_min') && $request->has('moisture_max')) {
+            $device->update([
+                'moisture_min' => (int) $request->moisture_min,
+                'moisture_max' => (int) $request->moisture_max,
+            ]);
         }
 
         return response()->json(['status' => 'updated']);
@@ -290,6 +336,8 @@ Route::middleware(['auth', PreventBackHistory::class])->group(function () {
     Route::post('/admin/users', [AdminDashboardController::class, 'storeUser'])->name('admin.users.store');
     Route::patch('/admin/users/{user}/plan', [AdminDashboardController::class, 'updateUserPlan'])->name('admin.users.update-plan');
     Route::delete('/admin/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('admin.users.destroy');
+    Route::post('/admin/iot-devices', [AdminDashboardController::class, 'storeIotDevice'])->name('admin.iot.store');
+    Route::delete('/admin/iot-devices/{iotDevice}', [AdminDashboardController::class, 'destroyIotDevice'])->name('admin.iot.destroy');
     Route::get('/admin/notifikasi', [AdminDashboardController::class, 'notifications'])->name('admin.notifikasi.index');
     Route::post('/admin/notifikasi/baca', [AdminDashboardController::class, 'markNotificationRead'])->name('admin.notifikasi.read');
     Route::post('/admin/notifikasi/baca-semua', [AdminDashboardController::class, 'markAllNotificationsRead'])->name('admin.notifikasi.read-all');

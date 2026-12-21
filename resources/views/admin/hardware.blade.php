@@ -27,7 +27,7 @@
             <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Koneksi Node IoT</p>
             <div class="flex items-center gap-2 mt-1">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span class="text-sm font-semibold">ESP8622</span>
+                <span class="text-sm font-semibold">ESP8266</span>
             </div>
         </div>
     </div>
@@ -59,8 +59,8 @@
                 type="text"
                 id="device_id"
                 name="device_id"
-                value="IOT-MIL-001"
-                placeholder="Masukkan ID perangkat"
+                value="PC-01"
+                placeholder="Contoh: PC-01"
                 class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
             >
         </div>

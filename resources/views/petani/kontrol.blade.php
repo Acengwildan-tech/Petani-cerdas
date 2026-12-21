@@ -73,8 +73,58 @@
         </div>
     </div>
 
+    <!-- STATUS PERANGKAT TERTAUT / FORM KLAIM PERANGKAT (KHUSUS USER DENGAN AKSES IOT) -->
+    @if ($hasIotAccess)
+        @if (! ($iotDevice ?? null))
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-6 shadow-2xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-2">
+                            Belum Ada Perangkat Tertaut
+                        </span>
+                        <h2 class="text-base font-bold text-slate-900">Tautkan Perangkat IoT Anda</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            1 rangkaian perangkat IoT hanya dapat digunakan oleh 1 akun pengguna. Masukkan ID perangkat (contoh: <strong>PC-01</strong>) untuk mulai memantau dan mengontrol lahan.
+                        </p>
+                    </div>
+                    <form method="POST" action="{{ route('petani.iot.claim') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                        @csrf
+                        <input
+                            type="text"
+                            name="device_id"
+                            value="{{ old('device_id') }}"
+                            placeholder="Contoh: PC-01"
+                            required
+                            class="px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 uppercase"
+                        >
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0b9444] hover:bg-[#097a38] text-white text-xs font-bold shadow-xs transition cursor-pointer whitespace-nowrap">
+                            Tautkan Perangkat
+                        </button>
+                    </form>
+                </div>
+            </div>
+        @else
+            <div class="bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-slate-600">Perangkat Tertaut:</span>
+                    <strong class="text-slate-900 font-bold">{{ $iotDevice->device_id }}</strong>
+                    @if ($iotDevice->name)
+                        <span class="text-slate-400">&bull; {{ $iotDevice->name }}</span>
+                    @endif
+                </div>
+                <form method="POST" action="{{ route('petani.iot.unbind') }}" onsubmit="return confirm('Lepaskan tautan perangkat {{ $iotDevice->device_id }} dari akun Anda?')">
+                    @csrf
+                    <button type="submit" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-semibold transition cursor-pointer">
+                        Lepas Tautan Perangkat
+                    </button>
+                </form>
+            </div>
+        @endif
+    @endif
+
     <!-- WADAH KONTEN KONTROL IOT -->
-    <div class="relative rounded-2xl {{ ! $hasIotAccess ? 'overflow-hidden' : '' }}">
+    <div class="relative rounded-2xl {{ (! $hasIotAccess || ! ($iotDevice ?? null)) ? 'overflow-hidden' : '' }}">
 
         <!-- Overlay Kunci Jika Paket Belum Premium IoT -->
         @if (! $hasIotAccess)
@@ -110,7 +160,7 @@
         @endif
 
         <!-- ISI PANEL KONTROL IOT -->
-        <div class="space-y-6 {{ ! $hasIotAccess ? 'select-none pointer-events-none blur-[3px] opacity-60' : '' }}">
+        <div class="space-y-6 {{ (! $hasIotAccess || ! ($iotDevice ?? null)) ? 'select-none pointer-events-none blur-[3px] opacity-60' : '' }}">
 
             <!-- 2. Kendali Saklar Relay Dua Jalur -->
             <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-2xs">

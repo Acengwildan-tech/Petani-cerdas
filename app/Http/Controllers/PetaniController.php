@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\IotDevice;
 use App\Models\IotProblem;
 use App\Models\JadwalTanam;
 use App\Models\Panen;
@@ -38,8 +39,65 @@ class PetaniController extends Controller
     public function kontrol()
     {
         $myIotProblems = $this->getMyIotProblems();
+        $iotDevice = Schema::hasTable('iot_devices')
+            ? IotDevice::where('user_id', Auth::id())->first()
+            : null;
 
-        return view('petani.kontrol', compact('myIotProblems'));
+        return view('petani.kontrol', compact('myIotProblems', 'iotDevice'));
+    }
+
+    public function claimDevice(Request $request)
+    {
+        $validated = $request->validate([
+            'device_id' => ['required', 'string', 'max:64'],
+        ], [
+            'device_id.required' => 'ID Perangkat wajib diisi.',
+        ]);
+
+        $deviceId = strtoupper(trim($validated['device_id']));
+        $device = IotDevice::where('device_id', $deviceId)->first();
+
+        if (! $device) {
+            return back()
+                ->with('error', 'Perangkat dengan ID "' . $deviceId . '" tidak ditemukan.')
+                ->withInput();
+        }
+
+        if ($device->isExpired()) {
+            return back()
+                ->with('error', 'Masa aktif paket Premium IoT Anda telah berakhir, kode perangkat tidak berlaku.')
+                ->withInput();
+        }
+
+        if ($device->user_id !== null && (int) $device->user_id !== (int) Auth::id()) {
+            return back()
+                ->with('error', 'Perangkat ini sudah terhubung dengan akun pengguna lain.')
+                ->withInput();
+        }
+
+        $alreadyHasOtherDevice = IotDevice::where('user_id', Auth::id())
+            ->where('id', '!=', $device->id)
+            ->exists();
+
+        if ($alreadyHasOtherDevice) {
+            return back()
+                ->with('error', 'Akun Anda sudah terhubung dengan perangkat lain. Lepaskan tautan perangkat lama terlebih dahulu.');
+        }
+
+        $device->update(['user_id' => Auth::id()]);
+
+        return redirect()
+            ->route('petani.kontrol')
+            ->with('success', 'Perangkat ' . $device->device_id . ' berhasil ditautkan ke akun Anda.');
+    }
+
+    public function unbindDevice()
+    {
+        IotDevice::where('user_id', Auth::id())->update(['user_id' => null]);
+
+        return redirect()
+            ->route('petani.kontrol')
+            ->with('success', 'Tautan perangkat IoT berhasil dilepaskan.');
     }
 
     public function storeIotProblem(Request $request)

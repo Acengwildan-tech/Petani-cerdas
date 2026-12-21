@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\HandlesRoleNotifications;
+use App\Models\IotDevice;
 use App\Models\IotProblem;
 use App\Models\User;
 use App\Services\RoleNotificationService;
@@ -10,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class AdminDashboardController extends Controller
 {
@@ -23,6 +25,14 @@ class AdminDashboardController extends Controller
     {
         $this->ensureAdmin();
 
+        if (Schema::hasColumn('users', 'plan_expires_at')) {
+            User::where('role', 'petani')
+                ->whereNotNull('plan_expires_at')
+                ->where('plan_expires_at', '<', now())
+                ->where('status', 'Aktif')
+                ->update(['status' => 'Non-Aktif']);
+        }
+
         $users = User::orderByRaw('CASE WHEN id = ? THEN 0 ELSE 1 END', [Auth::id()])
             ->orderBy('id')
             ->get();
@@ -30,7 +40,22 @@ class AdminDashboardController extends Controller
         $iotProblems = $this->getIotProblems();
         $pendingProblemsCount = $iotProblems->where('status', 'Menunggu')->count();
 
-        return view('admin.dashboard', compact('users', 'iotProblems', 'pendingProblemsCount'));
+        $activeIotDevices = Schema::hasTable('iot_devices')
+            ? IotDevice::with('user')
+                ->where(function ($q) {
+                    $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+                })
+                ->where(function ($q) {
+                    $q->whereNull('user_id')
+                        ->orWhereHas('user', fn ($u) => $u->whereIn('plan', ['iot', 'pro']));
+                })
+                ->orderBy('id')
+                ->get()
+            : collect();
+
+        $petaniList = $users->where('role', 'petani')->values();
+
+        return view('admin.dashboard', compact('users', 'iotProblems', 'pendingProblemsCount', 'activeIotDevices', 'petaniList'));
     }
 
     public function log()
@@ -161,13 +186,92 @@ class AdminDashboardController extends Controller
             'plan' => ['required', 'in:free,basic,pro,iot'],
         ]);
 
+        $isPaidPlan = in_array($validated['plan'], ['basic', 'iot', 'pro'], true);
+
         $user->update([
             'plan' => $validated['plan'],
+            'plan_expires_at' => $isPaidPlan ? now()->addMonth() : null,
+            'status' => 'Aktif',
         ]);
+
+        if (Schema::hasTable('iot_devices')) {
+            $device = IotDevice::where('user_id', $user->id)->first();
+            if (in_array($validated['plan'], ['iot', 'pro'], true)) {
+                if ($device) {
+                    $device->update(['expires_at' => now()->addMonth()]);
+                } else {
+                    IotDevice::create([
+                        'user_id' => $user->id,
+                        'device_id' => $this->generateNextDeviceCode(),
+                        'api_token' => Str::random(64),
+                        'name' => 'NodeMCU ESP8266 (' . $user->name . ')',
+                        'expires_at' => now()->addMonth(),
+                    ]);
+                }
+            } elseif ($device) {
+                $device->update(['expires_at' => now()->subMinute()]);
+            }
+        }
 
         return redirect()
             ->route('admin.dashboard', ['halaman' => 'pengguna'])
             ->with('success', 'Paket langganan ' . $user->name . ' berhasil diperbarui.');
+    }
+
+    public function storeIotDevice(Request $request)
+    {
+        $this->ensureAdmin();
+
+        $validated = $request->validate([
+            'device_id' => ['nullable', 'string', 'max:64', 'unique:iot_devices,device_id'],
+            'user_id' => ['nullable', 'exists:users,id'],
+            'name' => ['nullable', 'string', 'max:100'],
+        ], [
+            'device_id.unique' => 'Kode perangkat IoT sudah digunakan.',
+        ]);
+
+        $deviceId = ! empty($validated['device_id'])
+            ? strtoupper(trim($validated['device_id']))
+            : $this->generateNextDeviceCode();
+
+        if (! empty($validated['user_id'])) {
+            IotDevice::where('user_id', $validated['user_id'])->update(['user_id' => null]);
+        }
+
+        $device = IotDevice::create([
+            'user_id' => $validated['user_id'] ?? null,
+            'device_id' => $deviceId,
+            'api_token' => Str::random(64),
+            'name' => $validated['name'] ?: 'NodeMCU ESP8266',
+            'expires_at' => now()->addMonth(),
+        ]);
+
+        return redirect()
+            ->route('admin.dashboard', ['halaman' => 'hardware'])
+            ->with('success', 'Kode perangkat IoT ' . $device->device_id . ' berhasil dibuat (berlaku 1 bulan).');
+    }
+
+    public function destroyIotDevice(IotDevice $iotDevice)
+    {
+        $this->ensureAdmin();
+
+        $code = $iotDevice->device_id;
+        $iotDevice->delete();
+
+        return redirect()
+            ->route('admin.dashboard', ['halaman' => 'hardware'])
+            ->with('success', 'Kode perangkat IoT ' . $code . ' berhasil dihapus.');
+    }
+
+    private function generateNextDeviceCode(): string
+    {
+        $num = IotDevice::count() + 1;
+        do {
+            $code = 'PC-' . str_pad((string) $num, 2, '0', STR_PAD_LEFT);
+            $num++;
+        } while (IotDevice::where('device_id', $code)->exists());
+
+        return $code;
     }
 
     public function destroyUser(User $user)

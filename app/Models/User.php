@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -17,6 +18,7 @@ class User extends Authenticatable
         'password',
         'role',
         'plan',
+        'plan_expires_at',
         'status',
     ];
 
@@ -29,8 +31,14 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'plan_expires_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function iotDevice(): HasOne
+    {
+        return $this->hasOne(IotDevice::class);
     }
 
     public function isTrialExpired(): bool

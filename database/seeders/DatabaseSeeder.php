@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\IotDevice;
 use App\Models\Rekomendasi;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -67,6 +68,28 @@ class DatabaseSeeder extends Seeder
                 'sudah_diterapkan' => true,
                 'diterapkan_at' => now()->subDay(),
             ]);
+            if (Schema::hasTable('iot_devices')) {
+            IotDevice::where('device_id', 'IOT-KWL-001')->delete();
+            IotDevice::updateOrCreate(
+                ['device_id' => 'PC-01'],
+                [
+                    'name' => 'NodeMCU ESP8266 #01',
+                    'api_token' => 'petanicerdas_iot_pc_01_token_9f8e7d6c5b4a3210fedcba9876543210ab',
+                    'expires_at' => now()->addMonth(),
+                ]
+            );
+        }
+    }
+        if (Schema::hasTable('iot_devices')) {
+            IotDevice::where('device_id', 'IOT-KWL-001')->delete();
+            IotDevice::updateOrCreate(
+                ['device_id' => 'PC-01'],
+                [
+                    'name' => 'NodeMCU ESP8266 #01',
+                    'api_token' => 'petanicerdas_iot_pc_01_token_9f8e7d6c5b4a3210fedcba9876543210ab',
+                    'expires_at' => now()->addMonth(),
+                ]
+            );
         }
     }
 }

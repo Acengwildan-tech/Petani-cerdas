@@ -265,7 +265,7 @@
                 <span class="iot-status-label">Status Perangkat IoT</span>
                 <div class="iot-status-row">
                     <span class="iot-pulse-dot"></span>
-                    <strong>ESP8622</strong>
+                    <strong>ESP8266</strong>
                 </div>
             </div>
         </div>
@@ -399,6 +399,18 @@
                                             <option value="iot" {{ $user->plan === 'iot' ? 'selected' : '' }}>Premium IoT</option>
                                         </select>
                                     </form>
+                                    @if($user->plan === 'free')
+                                        <small style="display: block; margin-top: 4px; font-size: 10px; color: {{ $user->isTrialExpired() ? '#dc2626' : '#64748b' }};">
+                                            {{ $user->isTrialExpired() ? 'Trial habis' : 'Trial: ' . $user->trialDaysRemaining() . ' hari lagi' }}
+                                        </small>
+                                    @elseif($user->plan_expires_at)
+                                        @php
+                                            $sisaHariPaket = max(0, (int) now()->startOfDay()->diffInDays($user->plan_expires_at->copy()->startOfDay(), false));
+                                        @endphp
+                                        <small style="display: block; margin-top: 4px; font-size: 10px; color: {{ $sisaHariPaket <= 3 ? '#dc2626' : '#047857' }};">
+                                            Berlaku s/d {{ $user->plan_expires_at->format('d M Y') }} ({{ $sisaHariPaket }} hari lagi)
+                                        </small>
+                                    @endif
                                 @else
                                     <span class="internal">Akses Internal</span>
                                 @endif
@@ -455,96 +467,97 @@
     <!-- HALAMAN 2: HARDWARE -->
     @elseif($halaman === 'hardware')
 
+    <!-- DAFTAR KODE IOT PETANI (PREMIUM AKTIF) -->
     <section class="content-box">
+        <div class="management-header" style="margin-bottom: 18px;">
+            <div>
+                <h2>Daftar Kode IoT Petani (Premium Aktif)</h2>
+                <p>Hanya menampilkan kode perangkat dengan masa aktif 1 bulan yang masih berlaku dan paket Premium IoT aktif.</p>
+            </div>
+        </div>
 
-        <h2>Konfigurasi Perangkat & Kalibrasi Sensor IoT</h2>
-
-        <p class="description">
-            Registrasi ID perangkat Arduino Uno dan
-            kalibrasi batas nilai sensor FC-28.
-        </p>
-
-        <form action="#" method="POST">
+        <form action="{{ route('admin.iot.store') }}" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; margin-bottom: 22px; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
             @csrf
-
-            <div class="form-group">
-
-                <label for="device_id">
-                    ID Perangkat Mikrokontroler
-                </label>
-
-                <input
-                    type="text"
-                    id="device_id"
-                    name="device_id"
-                    value="IOT-MIL-001"
-                    placeholder="Masukkan ID perangkat"
-                >
-
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="gen_user_id">Tautkan ke Petani (Opsional)</label>
+                <select id="gen_user_id" name="user_id">
+                    <option value="">-- Belum Ditautkan --</option>
+                    @foreach($petaniList ?? [] as $p)
+                        <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->username }})</option>
+                    @endforeach
+                </select>
             </div>
-
-            <div class="form-group">
-
-                <label for="ip_address">
-                    Alamat IP Lokal Arduino Uno
-                </label>
-
-                <input
-                    type="text"
-                    id="ip_address"
-                    name="ip_address"
-                    value="192.168.1.105"
-                    placeholder="Contoh: 192.168.1.105"
-                >
-
-            </div>
-
-            <div class="calibration">
-
-                <div class="form-group">
-
-                    <label for="dry_value">
-                        Kalibrasi Kering (%)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="dry_value"
-                        name="dry_value"
-                        value="50"
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="ideal_value">
-                        Kalibrasi Ideal (%)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="ideal_value"
-                        name="ideal_value"
-                        value="75"
-                    >
-
-                </div>
-
-            </div>
-
-            <button type="submit" class="save-button">
-                Simpan Konfigurasi Perangkat
+            <button type="submit" class="add-button" style="height: 42px;">
+                + Tambah / Generate Kode IoT
             </button>
-
         </form>
 
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NAMA PETANI</th>
+                        <th>KODE PERANGKAT IOT</th>
+                        <th>STATUS TAUTAN</th>
+                        <th>BERLAKU SAMPAI</th>
+                        <th class="text-right">AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($activeIotDevices ?? [] as $dev)
+                        <tr>
+                            <td>
+                                @if($dev->user)
+                                    <div class="user">
+                                        <strong>{{ $dev->user->name }}</strong>
+                                        <small>{{ $dev->user->username }}</small>
+                                    </div>
+                                @else
+                                    <span class="internal">Belum diklaim petani</span>
+                                @endif
+                            </td>
+                            <td>
+                                <strong style="color: #047857; font-size: 13px;">{{ $dev->device_id }}</strong>
+                            </td>
+                            <td>
+                                @if($dev->user_id)
+                                    <span class="status">Aktif / Tertaut</span>
+                                @else
+                                    <span class="status" style="background: #fef3c7; color: #92400e;">Belum Ditautkan</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if($dev->expires_at)
+                                    <div class="user">
+                                        <strong>{{ $dev->expires_at->format('d M Y') }}</strong>
+                                        <small>{{ max(0, (int) now()->startOfDay()->diffInDays($dev->expires_at->copy()->startOfDay(), false)) }} hari tersisa</small>
+                                    </div>
+                                @else
+                                    <span class="internal">Tidak terbatas</span>
+                                @endif
+                            </td>
+                            <td class="text-right">
+                                <form action="{{ route('admin.iot.destroy', $dev) }}" method="POST" onsubmit="return confirm('Hapus kode perangkat {{ $dev->device_id }}?')" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="delete">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #8492a2; padding: 24px;">
+                                Belum ada kode perangkat IoT aktif. Klik "+ Tambah / Generate Kode IoT" untuk membuat kode baru.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </section>
 
 
-    <!-- HALAMAN 3: PESAN PROBLEM IOT DARI PETANI -->
-    @elseif($halaman === 'log')
-
+    <!-- PESAN PROBLEM IOT DARI PETANI (DI BAWAH DAFTAR KODE IOT) -->
     @php
         $problems = $iotProblems ?? (\Illuminate\Support\Facades\Schema::hasTable('iot_problems')
             ? \App\Models\IotProblem::with('user')->latest('created_at')->get()
@@ -554,7 +567,7 @@
         $selesaiCount = $problems->where('status', 'Selesai')->count();
     @endphp
 
-    <section class="content-box">
+    <section class="content-box" style="margin-top: 24px;">
 
         @if(session('success'))
             <div class="alert-banner alert-success">
